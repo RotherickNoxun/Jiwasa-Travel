@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Mountain, ShieldCheck, Heart, Users2, Sprout, Footprints } from "lucide-react";
+import { ShieldCheck, MapPin, Award } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { TRANSLATIONS } from "@/data/translations";
 
@@ -10,17 +11,16 @@ export default function WhyChooseUs() {
   const { lang } = useLanguage();
   const t = TRANSLATIONS[lang].whyChooseUs;
 
-  const icons = [Mountain, Heart, Sprout, Users2, ShieldCheck, Footprints];
-
   return (
-    <section className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-24 bg-gradient-to-b from-white via-jiwasa-bg to-white relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.span
             initial={{ opacity: 0, y: -10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-xs font-bold uppercase tracking-wider text-jiwasa-teal bg-jiwasa-lime-soft px-3 py-1 rounded-full border border-jiwasa-lime/30"
+            className="text-xs font-bold uppercase tracking-wider text-jiwasa-teal bg-jiwasa-lime-soft px-3.5 py-1 rounded-full border border-jiwasa-lime/30"
           >
             {t.badge}
           </motion.span>
@@ -43,31 +43,45 @@ export default function WhyChooseUs() {
           </motion.p>
         </div>
 
+        {/* REQ-10: Humanized Cards with Real Photographs */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {t.pillars.map((pillar, idx) => {
-            const Icon = icons[idx] || Mountain;
-            return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1, duration: 0.4 }}
-                whileHover={{ y: -6 }}
-                className="p-8 rounded-2xl bg-jiwasa-bg hover:bg-jiwasa-lime-soft/40 border border-jiwasa-lightgray/50 hover:border-jiwasa-teal/40 shadow-sm hover:shadow-jiwasa transition-all duration-300 group"
-              >
-                <div className="w-12 h-12 rounded-xl bg-jiwasa-teal text-white flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-jiwasa-darkteal transition-all">
-                  <Icon className="w-6 h-6 text-jiwasa-lime" />
+          {t.pillars.map((pillar, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.1, duration: 0.4 }}
+              whileHover={{ y: -6 }}
+              className="rounded-2xl overflow-hidden bg-white border border-jiwasa-lightgray/50 shadow-jiwasa hover:shadow-jiwasa-hover transition-all duration-300 flex flex-col group"
+            >
+              {/* Photo Header */}
+              <div className="relative h-48 w-full overflow-hidden bg-jiwasa-darkteal">
+                <Image
+                  src={pillar.image}
+                  alt={pillar.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                <span className="absolute bottom-3 left-4 text-xs font-bold px-3 py-1 rounded-full bg-jiwasa-darkteal/80 backdrop-blur-md text-jiwasa-lime border border-white/20">
+                  {pillar.tag}
+                </span>
+              </div>
+
+              {/* Text Description */}
+              <div className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-lg font-bold text-jiwasa-darkteal mb-2.5 group-hover:text-jiwasa-teal transition-colors">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-jiwasa-charcoal text-xs sm:text-sm leading-relaxed">
+                    {pillar.desc}
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold text-jiwasa-darkteal mb-2.5">
-                  {pillar.title}
-                </h3>
-                <p className="text-jiwasa-charcoal text-sm leading-relaxed">
-                  {pillar.desc}
-                </p>
-              </motion.div>
-            );
-          })}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

@@ -16,7 +16,7 @@ export default function HistorySection() {
   const milestoneIcons = [Compass, HeartHandshake, Calendar, Sparkles];
 
   return (
-    <section id="historia" className="py-24 bg-white relative overflow-hidden">
+    <section id="historia" className="py-24 bg-gradient-to-b from-jiwasa-bg via-white to-jiwasa-bg relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Title */}
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -24,7 +24,7 @@ export default function HistorySection() {
             initial={{ opacity: 0, y: -10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-xs font-bold uppercase tracking-wider text-jiwasa-teal bg-jiwasa-lime-soft px-3 py-1 rounded-full border border-jiwasa-lime/30"
+            className="text-xs font-bold uppercase tracking-wider text-jiwasa-teal bg-jiwasa-lime-soft px-3.5 py-1 rounded-full border border-jiwasa-lime/30"
           >
             {t.history.badge}
           </motion.span>
@@ -63,7 +63,7 @@ export default function HistorySection() {
             <p>{historyParagraphs[1]}</p>
             <p>{historyParagraphs[2]}</p>
             <p>{historyParagraphs[3]}</p>
-            <p className="bg-jiwasa-bg p-5 rounded-xl border border-jiwasa-lightgray/50 shadow-sm text-jiwasa-darkteal italic font-medium">
+            <p className="bg-jiwasa-lime-soft/40 p-5 rounded-2xl border border-jiwasa-lime/30 shadow-xs text-jiwasa-darkteal italic font-medium">
               &quot;{historyParagraphs[4]}&quot;
             </p>
           </motion.div>
@@ -83,7 +83,7 @@ export default function HistorySection() {
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-jiwasa-darkteal/95 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-jiwasa-darkteal/95 via-jiwasa-darkteal/30 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white">
                 <span className="text-xs uppercase tracking-widest text-jiwasa-lime font-bold">
                   {t.history.cardBadge}
@@ -116,7 +116,7 @@ export default function HistorySection() {
           </motion.div>
         </div>
 
-        {/* Timeline bar */}
+        {/* REQ-11: Timeline with Archival Photographs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8 border-t border-jiwasa-lightgray/40">
           {t.history.milestones.map((m, idx) => {
             const Icon = milestoneIcons[idx] || Sparkles;
@@ -127,22 +127,35 @@ export default function HistorySection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1, duration: 0.4 }}
-                className="bg-jiwasa-bg p-6 rounded-xl border border-jiwasa-lightgray/50 shadow-sm hover:shadow-jiwasa transition group"
+                className="bg-white rounded-2xl overflow-hidden border border-jiwasa-lightgray/50 shadow-sm hover:shadow-jiwasa transition group flex flex-col"
               >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-2xl font-black text-jiwasa-teal group-hover:text-jiwasa-lime transition-colors">
+                {/* Photo thumbnail */}
+                <div className="relative h-36 w-full overflow-hidden bg-jiwasa-darkteal">
+                  <Image
+                    src={m.image}
+                    alt={m.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute top-3 left-3 bg-jiwasa-darkteal/90 backdrop-blur-md px-2.5 py-1 rounded-full text-jiwasa-lime font-black text-xs border border-white/20">
                     {m.year}
-                  </span>
-                  <div className="p-2 rounded-lg bg-jiwasa-lime-soft text-jiwasa-forest group-hover:bg-jiwasa-teal group-hover:text-white transition">
+                  </div>
+                  <div className="absolute bottom-3 right-3 p-1.5 rounded-lg bg-white/20 backdrop-blur-md text-white">
                     <Icon className="w-4 h-4" />
                   </div>
                 </div>
-                <h4 className="font-bold text-jiwasa-darkteal mb-1.5 text-sm">
-                  {m.title}
-                </h4>
-                <p className="text-jiwasa-charcoal text-xs leading-relaxed">
-                  {m.desc}
-                </p>
+
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h4 className="font-bold text-jiwasa-darkteal mb-1.5 text-sm group-hover:text-jiwasa-teal transition-colors">
+                      {m.title}
+                    </h4>
+                    <p className="text-jiwasa-charcoal text-xs leading-relaxed">
+                      {m.desc}
+                    </p>
+                  </div>
+                </div>
               </motion.div>
             );
           })}

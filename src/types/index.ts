@@ -2,11 +2,22 @@ export interface Experience {
   id: string;
   title: string;
   subtitle: string;
-  category: 'conservacion' | 'montana' | 'biodiversidad' | 'cultural';
+  category: 'conservacion' | 'aventura' | 'naturaleza' | 'cultura' | 'montana' | 'biodiversidad';
   duration: string;
   difficulty: 'Fácil' | 'Moderado' | 'Desafiante' | 'Para toda la familia';
   location: string;
   image: string;
+  images: string[]; // Carousel of high-res photos
+  videoUrl?: string; // Video preview on hover
+  videoTestimonial?: {
+    touristName: string;
+    country: string;
+    quote: string;
+    videoThumbnail: string;
+    videoUrl?: string;
+  };
+  altitude?: string;
+  priceFrom?: string;
   description: string;
   highlights: string[];
   includes: string[];
