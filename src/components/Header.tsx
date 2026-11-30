@@ -6,18 +6,15 @@ import Link from "next/link";
 import { Menu, X, Phone, MessageCircle, Compass } from "lucide-react";
 import { COMPANY_INFO } from "@/data/jiwasaData";
 import { useLanguage } from "@/context/LanguageContext";
+import { useNavigation } from "@/context/NavigationContext";
 import { TRANSLATIONS } from "@/data/translations";
 import LanguageSwitcher from "./LanguageSwitcher";
 
-interface HeaderProps {
-  activeTab?: string;
-  onTabChange?: (tabId: string) => void;
-}
-
-export default function Header({ activeTab = "inicio", onTabChange }: HeaderProps) {
+export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { lang } = useLanguage();
+  const { activeTab, setActiveTab } = useNavigation();
   const t = TRANSLATIONS[lang];
 
   useEffect(() => {
@@ -40,11 +37,9 @@ export default function Header({ activeTab = "inicio", onTabChange }: HeaderProp
     { id: "faq", name: t.nav.faq, href: "#faq" },
   ];
 
-  const handleLinkClick = (id: string, href: string) => {
+  const handleLinkClick = (id: string, e?: React.MouseEvent) => {
     setIsMobileMenuOpen(false);
-    if (onTabChange) {
-      onTabChange(id);
-    }
+    setActiveTab(id);
   };
 
   return (
@@ -97,7 +92,7 @@ export default function Header({ activeTab = "inicio", onTabChange }: HeaderProp
             {/* Logo */}
             <Link
               href="#inicio"
-              onClick={() => handleLinkClick("inicio", "#inicio")}
+              onClick={(e) => handleLinkClick("inicio", e)}
               className="flex items-center gap-3 shrink-0 group"
             >
               <div className="relative h-11 w-40 sm:h-12 sm:w-48">
@@ -119,7 +114,7 @@ export default function Header({ activeTab = "inicio", onTabChange }: HeaderProp
                   <Link
                     key={link.id}
                     href={link.href}
-                    onClick={() => handleLinkClick(link.id, link.href)}
+                    onClick={(e) => handleLinkClick(link.id, e)}
                     className={`text-[13px] 2xl:text-sm font-medium whitespace-nowrap transition-colors relative py-1 ${
                       isActive
                         ? "text-jiwasa-teal font-bold after:w-full"
@@ -137,8 +132,12 @@ export default function Header({ activeTab = "inicio", onTabChange }: HeaderProp
               <LanguageSwitcher variant="header" />
               <Link
                 href="#arma-tu-viaje"
-                onClick={() => handleLinkClick("arma-tu-viaje", "#arma-tu-viaje")}
-                className="inline-flex items-center gap-1.5 bg-jiwasa-teal hover:bg-jiwasa-darkteal text-white text-xs font-semibold px-4 py-2 rounded-full shadow-xs hover:shadow transition-all whitespace-nowrap transform hover:-translate-y-0.5"
+                onClick={(e) => handleLinkClick("arma-tu-viaje", e)}
+                className={`inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full shadow-xs hover:shadow transition-all whitespace-nowrap transform hover:-translate-y-0.5 ${
+                  activeTab === "arma-tu-viaje"
+                    ? "bg-jiwasa-darkteal text-white ring-2 ring-jiwasa-lime"
+                    : "bg-jiwasa-teal hover:bg-jiwasa-darkteal text-white"
+                }`}
               >
                 <Compass className="w-3.5 h-3.5 text-jiwasa-lime shrink-0" />
                 <span>{t.nav.planTrip}</span>
@@ -171,7 +170,7 @@ export default function Header({ activeTab = "inicio", onTabChange }: HeaderProp
                 <Link
                   key={link.id}
                   href={link.href}
-                  onClick={() => handleLinkClick(link.id, link.href)}
+                  onClick={(e) => handleLinkClick(link.id, e)}
                   className={`py-2 px-3 rounded-lg text-sm font-medium transition-colors ${
                     activeTab === link.id
                       ? "bg-jiwasa-lime-soft/60 text-jiwasa-teal font-bold"
@@ -184,7 +183,7 @@ export default function Header({ activeTab = "inicio", onTabChange }: HeaderProp
               <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
                 <Link
                   href="#arma-tu-viaje"
-                  onClick={() => handleLinkClick("arma-tu-viaje", "#arma-tu-viaje")}
+                  onClick={(e) => handleLinkClick("arma-tu-viaje", e)}
                   className="flex items-center justify-center gap-2 bg-jiwasa-teal text-white py-2.5 rounded-full font-semibold text-sm shadow-xs"
                 >
                   <Compass className="w-4 h-4 text-jiwasa-lime" />

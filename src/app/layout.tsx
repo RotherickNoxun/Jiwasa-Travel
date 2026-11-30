@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { NavigationProvider } from "@/context/NavigationContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -49,10 +50,12 @@ export default function RootLayout({
     <html lang="es" className="scroll-smooth">
       <body className="antialiased selection:bg-jiwasa-lime selection:text-jiwasa-darkteal">
         <LanguageProvider>
-          <Header />
-          {children}
-          <Footer />
-          <FloatingWhatsApp />
+          <NavigationProvider>
+            <Header />
+            {children}
+            <Footer />
+            <FloatingWhatsApp />
+          </NavigationProvider>
         </LanguageProvider>
       </body>
     </html>
