@@ -38,7 +38,7 @@ export default function FaqSection() {
             return (
               <div
                 key={idx}
-                className="bg-white/92 backdrop-blur-md rounded-2xl border border-white/60 overflow-hidden shadow-sm transition"
+                className="bg-white rounded-2xl border border-jiwasa-lightgray/50 overflow-hidden shadow-sm transition"
               >
                 <button
                   onClick={() => toggle(idx)}

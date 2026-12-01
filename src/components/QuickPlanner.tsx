@@ -21,7 +21,7 @@ export default function QuickPlanner() {
 
   return (
     <section id="planificador" className="relative -mt-10 z-20 max-w-6xl mx-auto px-4 sm:px-6">
-      <div className="bg-white/92 backdrop-blur-md rounded-2xl shadow-jiwasa border border-white/60 p-5 sm:p-7">
+      <div className="bg-white rounded-2xl shadow-jiwasa border border-jiwasa-lightgray/50 p-5 sm:p-7">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 pb-3 border-b border-jiwasa-lightgray/40">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-jiwasa-teal">

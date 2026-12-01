@@ -42,7 +42,7 @@ export default function ReviewsSection() {
             return (
               <div
                 key={item.id}
-                className="bg-white/92 backdrop-blur-md border border-white/60 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:shadow-jiwasa hover:border-jiwasa-lime/60 transition-all duration-300 group"
+                className="bg-white border border-jiwasa-lightgray/50 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:shadow-jiwasa hover:border-jiwasa-lime/60 transition-all duration-300 group"
               >
                 <div>
                   {/* 5 Golden Stars */}

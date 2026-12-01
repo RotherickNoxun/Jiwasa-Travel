@@ -117,7 +117,7 @@ export default function BiodiversityShowcase() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -25 }}
             transition={{ duration: 0.4 }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white/5 border border-white/15 rounded-3xl p-6 sm:p-10 backdrop-blur-xl shadow-jiwasa"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-jiwasa-darkteal border border-jiwasa-teal/40 rounded-3xl p-6 sm:p-10 shadow-jiwasa"
           >
             {/* Visual media preview (7 cols) */}
             <div className="lg:col-span-7 relative group">
@@ -185,7 +185,7 @@ export default function BiodiversityShowcase() {
               </p>
 
               {/* Eco Fact Highlight */}
-              <div className="p-4 rounded-xl bg-white/5 border-l-4 border-jiwasa-lime text-xs sm:text-sm text-white">
+              <div className="p-4 rounded-xl bg-jiwasa-darkteal-dark border-l-4 border-jiwasa-lime text-xs sm:text-sm text-white">
                 <strong className="flex items-center gap-1.5 text-jiwasa-lime font-bold mb-1">
                   <Lightbulb className="w-4 h-4 shrink-0" />
                   <span>{t.ecoFactTitle}</span>

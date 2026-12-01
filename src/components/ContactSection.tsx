@@ -121,7 +121,7 @@ export default function ContactSection() {
           {/* Info Side (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
             {/* Office Card */}
-            <div className="bg-white/92 backdrop-blur-md rounded-3xl p-8 border border-white/60 shadow-jiwasa space-y-6">
+            <div className="bg-white rounded-3xl p-8 border border-jiwasa-lightgray/50 shadow-jiwasa space-y-6">
               <h3 className="text-xl font-bold text-jiwasa-darkteal flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-jiwasa-lime" />
                 {t.infoTitle}
@@ -231,7 +231,7 @@ export default function ContactSection() {
           </div>
 
           {/* Form Side (7 cols) - REQ-14: Dual submission (EmailJS & WhatsApp) */}
-          <div className="lg:col-span-7 bg-white/92 backdrop-blur-md rounded-3xl border border-white/60 p-8 sm:p-10 shadow-jiwasa">
+          <div className="lg:col-span-7 bg-white rounded-3xl border border-jiwasa-lightgray/50 p-8 sm:p-10 shadow-jiwasa">
             <h3 className="text-2xl font-extrabold text-jiwasa-darkteal mb-2">
               {t.formTitle}
             </h3>

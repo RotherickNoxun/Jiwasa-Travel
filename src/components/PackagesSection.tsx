@@ -99,7 +99,7 @@ export default function PackagesSection() {
               className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
                 activeCategory === cat.id
                   ? "text-white"
-                  : "text-jiwasa-darkteal hover:text-jiwasa-forest bg-white/85 backdrop-blur-md hover:bg-white border border-white/50 shadow-xs"
+                  : "text-jiwasa-darkteal hover:text-jiwasa-forest bg-white hover:bg-jiwasa-lime-soft border border-jiwasa-lightgray/60 shadow-xs"
               }`}
             >
               {activeCategory === cat.id && (
@@ -133,7 +133,7 @@ export default function PackagesSection() {
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.35 }}
                   whileHover={{ y: -6 }}
-                  className="bg-white/92 backdrop-blur-md rounded-2xl overflow-hidden shadow-jiwasa hover:shadow-jiwasa-hover transition-all duration-300 flex flex-col group border border-white/60"
+                  className="bg-white rounded-2xl overflow-hidden shadow-jiwasa hover:shadow-jiwasa-hover transition-all duration-300 flex flex-col group border border-jiwasa-lightgray/50"
                 >
                   {/* Card Image with Interactive Carousel (REQ-07) & Hover Video Badge (REQ-08) */}
                   <div

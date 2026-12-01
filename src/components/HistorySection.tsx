@@ -64,7 +64,7 @@ export default function HistorySection() {
         </div>
 
         {/* Proposal 3 & REQ-11: Connected Timeline (Horizontal on Desktop, Vertical on Mobile) */}
-        <div className="mb-16 bg-white/92 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-white/60 shadow-jiwasa">
+        <div className="mb-16 bg-white rounded-3xl p-6 sm:p-10 border border-jiwasa-lightgray/50 shadow-jiwasa">
           {/* Desktop Horizontal Timeline */}
           <div className="hidden lg:block relative">
             {/* Horizontal connecting line through node centers */}
@@ -209,7 +209,7 @@ export default function HistorySection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-7 space-y-5 text-jiwasa-charcoal leading-relaxed text-sm sm:text-base bg-white/92 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-white/60 shadow-jiwasa"
+            className="lg:col-span-7 space-y-5 text-jiwasa-charcoal leading-relaxed text-sm sm:text-base bg-white p-6 sm:p-8 rounded-3xl border border-jiwasa-lightgray/50 shadow-jiwasa"
           >
             <p className="font-semibold text-jiwasa-darkteal text-base sm:text-lg border-l-4 border-jiwasa-lime pl-4">
               {historyParagraphs[0]}
@@ -217,7 +217,7 @@ export default function HistorySection() {
             <p>{historyParagraphs[1]}</p>
             <p>{historyParagraphs[2]}</p>
             <p>{historyParagraphs[3]}</p>
-            <p className="bg-white/90 p-5 rounded-2xl border border-jiwasa-lime/35 shadow-xs text-jiwasa-darkteal italic font-medium">
+            <p className="bg-jiwasa-lime-soft p-5 rounded-2xl border border-jiwasa-lime/35 shadow-xs text-jiwasa-darkteal italic font-medium">
               &quot;{historyParagraphs[4]}&quot;
             </p>
           </motion.div>

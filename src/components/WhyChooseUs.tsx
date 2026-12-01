@@ -53,7 +53,7 @@ export default function WhyChooseUs() {
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1, duration: 0.4 }}
               whileHover={{ y: -6 }}
-              className="rounded-2xl overflow-hidden bg-white/92 backdrop-blur-md border border-white/60 shadow-jiwasa hover:shadow-jiwasa-hover transition-all duration-300 flex flex-col group"
+              className="rounded-2xl overflow-hidden bg-white border border-jiwasa-lightgray/50 shadow-jiwasa hover:shadow-jiwasa-hover transition-all duration-300 flex flex-col group"
             >
               {/* Photo Header */}
               <div className="relative h-48 w-full overflow-hidden bg-jiwasa-darkteal">

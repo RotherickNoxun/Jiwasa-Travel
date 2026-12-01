@@ -135,10 +135,10 @@ export default function MissionVisionSection() {
                   }
                 }}
                 aria-expanded={isOpen}
-                className={`rounded-2xl p-5 cursor-pointer transition-all duration-300 select-none backdrop-blur-md ${
+                className={`rounded-2xl p-5 cursor-pointer transition-all duration-300 select-none bg-white ${
                   isOpen
-                    ? "bg-white border-2 border-jiwasa-lime shadow-xl"
-                    : "bg-white/88 hover:bg-white border border-white/60 shadow-sm"
+                    ? "border-2 border-jiwasa-lime shadow-xl"
+                    : "border border-jiwasa-lightgray/60 hover:border-jiwasa-teal/50 shadow-sm"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-3.5">

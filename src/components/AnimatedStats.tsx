@@ -63,7 +63,7 @@ export default function AnimatedStats() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-jiwasa-darkteal via-jiwasa-forest to-jiwasa-darkteal-dark text-white shadow-jiwasa border border-white/15 backdrop-blur-xl relative overflow-hidden"
+        className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-jiwasa-darkteal via-jiwasa-forest to-jiwasa-darkteal-dark text-white shadow-jiwasa border border-jiwasa-teal/40 relative overflow-hidden"
       >
         {/* Ambient lighting */}
         <div className="absolute -top-12 -left-12 w-48 h-48 bg-jiwasa-lime/20 rounded-full blur-3xl pointer-events-none" />
