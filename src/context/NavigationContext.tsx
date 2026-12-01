@@ -9,51 +9,62 @@ interface NavigationContextType {
 
 const NavigationContext = createContext<NavigationContextType | undefined>(undefined);
 
+const normalizeTab = (hash: string): string | null => {
+  const clean = hash.replace("#", "");
+  if (
+    [
+      "inicio",
+      "destinos",
+      "paquetes",
+      "experiencias",
+      "biodiversidad",
+      "historia",
+      "mision",
+      "resenas",
+      "testimonios",
+      "faq",
+      "arma-tu-viaje",
+      "contacto",
+    ].includes(clean)
+  ) {
+    if (clean === "paquetes" || clean === "experiencias") return "destinos";
+    if (clean === "testimonios") return "resenas";
+    if (clean === "contacto") return "arma-tu-viaje";
+    return clean;
+  }
+  return null;
+};
+
 export function NavigationProvider({ children }: { children: React.ReactNode }) {
   const [activeTab, setActiveTabState] = useState<string>("inicio");
 
   const setActiveTab = (tab: string) => {
-    setActiveTabState(tab);
+    const normalized = normalizeTab(tab) || "inicio";
+    setActiveTabState(normalized);
     if (typeof window !== "undefined") {
-      window.location.hash = tab;
+      if (window.location.hash !== `#${normalized}`) {
+        window.history.pushState(null, "", `#${normalized}`);
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
   useEffect(() => {
     const handleHash = () => {
-      const hash = window.location.hash.replace("#", "");
-      if (
-        [
-          "inicio",
-          "destinos",
-          "paquetes",
-          "experiencias",
-          "biodiversidad",
-          "historia",
-          "mision",
-          "resenas",
-          "testimonios",
-          "faq",
-          "arma-tu-viaje",
-          "contacto",
-        ].includes(hash)
-      ) {
-        if (hash === "paquetes" || hash === "experiencias") {
-          setActiveTabState("destinos");
-        } else if (hash === "testimonios") {
-          setActiveTabState("resenas");
-        } else if (hash === "contacto") {
-          setActiveTabState("arma-tu-viaje");
-        } else {
-          setActiveTabState(hash);
-        }
+      const normalized = normalizeTab(window.location.hash);
+      if (normalized) {
+        setActiveTabState(normalized);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     };
 
     handleHash();
     window.addEventListener("hashchange", handleHash);
-    return () => window.removeEventListener("hashchange", handleHash);
+    window.addEventListener("popstate", handleHash);
+    return () => {
+      window.removeEventListener("hashchange", handleHash);
+      window.removeEventListener("popstate", handleHash);
+    };
   }, []);
 
   return (

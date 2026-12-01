@@ -4,7 +4,8 @@ import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { TRANSLATIONS } from "@/data/translations";
 import { BILINGUAL_REVIEWS, COMPANY_INFO } from "@/data/jiwasaData";
-import { Star, Quote, ExternalLink, Award, CheckCircle } from "lucide-react";
+import { Star, ExternalLink, ArrowRight } from "lucide-react";
+import { SiTripadvisor } from "react-icons/si";
 
 export default function ReviewsSection() {
   const { lang } = useLanguage();
@@ -12,16 +13,19 @@ export default function ReviewsSection() {
   const reviews = BILINGUAL_REVIEWS[lang] || BILINGUAL_REVIEWS.es;
 
   return (
-    <section id="resenas" className="py-24 bg-white relative overflow-hidden">
+    <section
+      id="resenas"
+      className="py-20 sm:py-24 bg-gradient-to-b from-jiwasa-teal-soft/40 via-jiwasa-bg to-jiwasa-lime-soft/30 relative overflow-hidden"
+    >
       {/* Anchor alias for old links */}
       <span id="testimonios" className="absolute -top-24" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Header - REQ-12: 'Reseñas' distinction */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-jiwasa-lime-soft border border-jiwasa-lime/30 text-jiwasa-forest text-xs font-bold uppercase tracking-wider mb-3">
-            <Award className="w-4 h-4 text-jiwasa-lime" />
-            {t.reviews.badge}
+        {/* Header - Proposal 6 & REQ-12: Clear TripAdvisor provenance */}
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jiwasa-teal-soft border border-jiwasa-teal/20 text-jiwasa-darkteal text-xs font-bold uppercase tracking-wider mb-4">
+            <SiTripadvisor className="w-4 h-4 text-[#00AA6C]" />
+            <span>{t.reviews.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-jiwasa-darkteal tracking-tight mb-4">
             {t.reviews.title}
@@ -31,62 +35,68 @@ export default function ReviewsSection() {
           </p>
         </div>
 
-        {/* Reviews Cards Grid */}
+        {/* Reviews Cards Grid: each card links directly to TripAdvisor */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {reviews.map((item) => (
-            <div
-              key={item.id}
-              className="bg-jiwasa-bg border border-jiwasa-lightgray/50 rounded-2xl p-7 flex flex-col justify-between hover:shadow-jiwasa hover:border-jiwasa-teal/30 transition-all duration-300 group"
-            >
-              <div>
-                {/* Rating stars & TripAdvisor Badge */}
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-1 text-amber-500">
+          {reviews.map((item) => {
+            const targetUrl = item.reviewUrl || COMPANY_INFO.socials.tripadvisor.url;
+            return (
+              <div
+                key={item.id}
+                className="bg-white border border-jiwasa-teal/15 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-jiwasa hover:border-jiwasa-teal/40 transition-all duration-300 group"
+              >
+                <div>
+                  {/* 5 Golden Stars */}
+                  <div className="flex items-center gap-1 text-amber-500 mb-4" aria-label={`${item.rating} / 5`}>
                     {[...Array(item.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />
+                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
-                  <span className="text-[10px] font-bold bg-white px-2 py-0.5 rounded-full border border-jiwasa-lightgray/50 text-jiwasa-teal flex items-center gap-1">
-                    <CheckCircle className="w-3 h-3 text-jiwasa-lime" />
-                    TripAdvisor
-                  </span>
-                </div>
 
-                {/* Quote */}
-                <Quote className="w-7 h-7 text-jiwasa-teal/20 mb-2 group-hover:text-jiwasa-teal/40 transition-colors" />
-                <p className="text-jiwasa-charcoal text-xs sm:text-sm leading-relaxed italic mb-6">
-                  &quot;{item.quote}&quot;
-                </p>
-              </div>
-
-              {/* Author info */}
-              <div className="pt-4 border-t border-jiwasa-lightgray/40 flex items-center justify-between">
-                <div>
-                  <h4 className="font-bold text-jiwasa-darkteal text-xs sm:text-sm">
-                    {item.author}
-                  </h4>
-                  <p className="text-[11px] text-jiwasa-charcoal font-medium">
-                    {item.country} • {item.experience}
+                  {/* Quote */}
+                  <p className="text-jiwasa-charcoal text-xs sm:text-sm leading-relaxed italic mb-6">
+                    &quot;{item.quote}&quot;
                   </p>
                 </div>
-                <span className="text-[10px] text-jiwasa-charcoal/70 font-medium">
-                  {item.date}
-                </span>
+
+                {/* Author, Country · Date & Verifiable TripAdvisor Link */}
+                <div className="pt-4 border-t border-slate-100 space-y-3">
+                  <div>
+                    <h4 className="font-bold text-jiwasa-darkteal text-sm">
+                      {item.author}
+                    </h4>
+                    <p className="text-xs text-jiwasa-charcoal/85 mt-0.5">
+                      {item.country} · {item.date}
+                    </p>
+                    <p className="text-[11px] text-jiwasa-teal font-medium mt-0.5">
+                      {item.experience}
+                    </p>
+                  </div>
+
+                  <a
+                    href={targetUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-jiwasa-teal hover:text-jiwasa-darkteal transition-colors group/link"
+                  >
+                    <span>{t.reviews.readOnTripadvisor}</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 transition-transform" />
+                  </a>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* TripAdvisor Official Banner Callout - REQ-12 */}
+        {/* TripAdvisor Official Banner Callout */}
         <div className="bg-gradient-to-r from-jiwasa-darkteal via-jiwasa-forest to-jiwasa-darkteal rounded-3xl p-6 sm:p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-jiwasa border border-white/10">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center shrink-0 border border-white/20">
-              <Award className="w-8 h-8 text-jiwasa-lime" />
+            <div className="w-14 h-14 rounded-2xl bg-[#34E0A1]/15 backdrop-blur-sm flex items-center justify-center shrink-0 border border-[#34E0A1]/30">
+              <SiTripadvisor className="w-8 h-8 text-[#34E0A1]" />
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-bold text-jiwasa-lime uppercase tracking-widest">
-                  TripAdvisor Travellers&apos; Choice
+                <span className="text-xs font-bold text-[#34E0A1] uppercase tracking-widest">
+                  TripAdvisor
                 </span>
                 <span className="text-amber-400 font-bold text-xs">★★★★★ 5.0</span>
               </div>
@@ -103,7 +113,7 @@ export default function ReviewsSection() {
             href={COMPANY_INFO.socials.tripadvisor.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-jiwasa-lime hover:bg-jiwasa-lime-hover text-jiwasa-darkteal font-bold px-6 py-3 rounded-full text-xs sm:text-sm shadow-md transition whitespace-nowrap"
+            className="inline-flex items-center gap-2 bg-jiwasa-lime hover:bg-jiwasa-lime-hover text-white font-bold px-6 py-3 rounded-full text-xs sm:text-sm shadow-md transition whitespace-nowrap"
           >
             <span>{t.reviews.tripadvisorBtn}</span>
             <ExternalLink className="w-4 h-4" />

@@ -776,6 +776,7 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       date: "Octubre 2024",
       experience: "Santuario Senda Verde & Cotapata",
       quote: "Viajar con Jiwasa no es solo hacer turismo; es aprender a ver la naturaleza con otros ojos. Su respeto por los animales y la pasión del guía al explicarnos sobre las mariposas y aves fue extraordinaria. Totalmente recomendados.",
+      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
     {
       id: "2",
@@ -785,6 +786,7 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       date: "Agosto 2024",
       experience: "Trekking Takesi & Aventura",
       quote: "Conocimos a Jiwasa en su oficina de la calle Sagárnaga. Desde el primer minuto nos transmitieron una seguridad impecable gracias a su trayectoria como montañistas. La comida, la logística y la calidez humana fueron insuperables.",
+      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
     {
       id: "3",
@@ -794,6 +796,7 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       date: "Diciembre 2024",
       experience: "Ruta de Mariposas y Abejas Nativas",
       quote: "Llevé a mi familia y a mis hijos. Ver a los niños fascinados con las abejas nativas sin aguijón y las orquídeas fue el mejor regalo. Es un orgullo ver una operadora boliviana con tanto compromiso de conservación.",
+      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
     {
       id: "4",
@@ -803,6 +806,7 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       date: "Enero 2025",
       experience: "Copacabana & Isla del Sol",
       quote: "Un servicio de primer nivel. El respeto por las comunidades locales y el conocimiento histórico de nuestro guía en la Isla del Sol hicieron del viaje algo mágico. Gracias Jiwasa.",
+      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
   ],
   en: [
@@ -814,6 +818,7 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       date: "October 2024",
       experience: "Senda Verde Sanctuary & Cotapata",
       quote: "Traveling with Jiwasa is not just sightseeing; it is learning to see nature through completely different eyes. Their genuine respect for animals and the guide's passion when explaining cloud forest butterflies was unmatched. Highly recommended.",
+      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
     {
       id: "2",
@@ -823,6 +828,7 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       date: "August 2024",
       experience: "Takesi Inca Trail & Trekking",
       quote: "We met Jiwasa in their office on Sagárnaga Street. From minute one, they transmitted total safety thanks to their background as certified mountaineers. The food, camp logistics, and human warmth were second to none.",
+      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
     {
       id: "3",
@@ -832,6 +838,7 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       date: "December 2024",
       experience: "Butterflies & Native Stingless Bees",
       quote: "I took my wife and young children. Watching the kids fascinated by native stingless bees and wild orchids was priceless. It is truly inspiring to see a Bolivian operator with such serious conservation ethics.",
+      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
     {
       id: "4",
@@ -841,6 +848,7 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       date: "January 2025",
       experience: "Copacabana & Sun Island",
       quote: "A truly first-rate experience. Their deep respect for local indigenous communities and our guide's historical knowledge made Lake Titicaca come alive. Thank you Jiwasa Travel.",
+      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
   ],
 };

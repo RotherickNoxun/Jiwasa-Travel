@@ -2,7 +2,6 @@
 
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { Globe } from "lucide-react";
 
 interface LanguageSwitcherProps {
   variant?: "topbar" | "header" | "mobile";
@@ -13,24 +12,27 @@ export default function LanguageSwitcher({ variant = "header" }: LanguageSwitche
 
   if (variant === "topbar") {
     return (
-      <div className="inline-flex items-center bg-white/10 rounded-full p-0.5 border border-white/15 text-[11px]">
+      <div className="inline-flex items-center gap-1.5 text-xs">
         <button
+          type="button"
           onClick={() => setLang("es")}
-          className={`px-2 py-0.5 rounded-full transition-all duration-200 ${
+          className={`transition-colors ${
             lang === "es"
-              ? "bg-jiwasa-lime text-jiwasa-darkteal font-bold shadow-xs"
-              : "text-white/80 hover:text-white"
+              ? "text-jiwasa-lime font-bold"
+              : "text-white/75 hover:text-white font-medium"
           }`}
           aria-label="Cambiar a Español"
         >
           ES
         </button>
+        <span className="text-white/40 select-none">|</span>
         <button
+          type="button"
           onClick={() => setLang("en")}
-          className={`px-2 py-0.5 rounded-full transition-all duration-200 ${
+          className={`transition-colors ${
             lang === "en"
-              ? "bg-jiwasa-lime text-jiwasa-darkteal font-bold shadow-xs"
-              : "text-white/80 hover:text-white"
+              ? "text-jiwasa-lime font-bold"
+              : "text-white/75 hover:text-white font-medium"
           }`}
           aria-label="Switch to English"
         >
@@ -40,36 +42,42 @@ export default function LanguageSwitcher({ variant = "header" }: LanguageSwitche
     );
   }
 
-  // Modern, sleek segmented pill for Header and Mobile
+  // Clean, minimalist ES | EN switcher for single-bar Header & Mobile
   return (
-    <div className="inline-flex items-center bg-slate-100/90 hover:bg-slate-100 rounded-full p-0.5 border border-slate-200/90 transition-all shadow-xs">
-      <div className="pl-1.5 pr-0.5 text-jiwasa-teal" title={lang === "es" ? "Idioma" : "Language"}>
-        <Globe className="w-3.5 h-3.5" />
-      </div>
-      <div className="flex items-center gap-0.5">
-        <button
-          onClick={() => setLang("es")}
-          className={`px-2 py-1 rounded-full text-xs transition-all duration-200 select-none ${
-            lang === "es"
-              ? "bg-white text-jiwasa-darkteal font-bold shadow-sm"
-              : "text-slate-500 hover:text-jiwasa-darkteal font-medium"
-          }`}
-          aria-label="Español"
-        >
-          ES
-        </button>
-        <button
-          onClick={() => setLang("en")}
-          className={`px-2 py-1 rounded-full text-xs transition-all duration-200 select-none ${
-            lang === "en"
-              ? "bg-white text-jiwasa-darkteal font-bold shadow-sm"
-              : "text-slate-500 hover:text-jiwasa-darkteal font-medium"
-          }`}
-          aria-label="English"
-        >
-          EN
-        </button>
-      </div>
+    <div
+      className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] tracking-wide select-none"
+      role="group"
+      aria-label={lang === "es" ? "Selector de idioma" : "Language selector"}
+    >
+      <button
+        type="button"
+        onClick={() => setLang("es")}
+        className={`px-1 py-0.5 transition-colors ${
+          lang === "es"
+            ? "text-jiwasa-darkteal font-extrabold"
+            : "text-slate-400 hover:text-jiwasa-teal font-medium"
+        }`}
+        aria-label="Español"
+        aria-pressed={lang === "es"}
+      >
+        ES
+      </button>
+      <span className="text-slate-300 font-light" aria-hidden="true">
+        |
+      </span>
+      <button
+        type="button"
+        onClick={() => setLang("en")}
+        className={`px-1 py-0.5 transition-colors ${
+          lang === "en"
+            ? "text-jiwasa-darkteal font-extrabold"
+            : "text-slate-400 hover:text-jiwasa-teal font-medium"
+        }`}
+        aria-label="English"
+        aria-pressed={lang === "en"}
+      >
+        EN
+      </button>
     </div>
   );
 }

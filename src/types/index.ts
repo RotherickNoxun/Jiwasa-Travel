@@ -43,6 +43,7 @@ export interface Testimonial {
   date: string;
   experience: string;
   quote: string;
+  reviewUrl?: string;
 }
 
 export interface FAQItem {

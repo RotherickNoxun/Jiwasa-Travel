@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, ShieldCheck, Volume2, MessageCircle } from "lucide-react";
+import { Sparkles, ShieldCheck, Volume2, MessageCircle, MapPin, Lightbulb } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { TRANSLATIONS } from "@/data/translations";
 
@@ -12,6 +12,13 @@ const SPECIES_IMAGES: Record<string, string> = {
   abejas: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?q=80&w=1200&auto=format&fit=crop",
   aves: "https://images.unsplash.com/photo-1444464666168-49d633b86797?q=80&w=1200&auto=format&fit=crop",
   mamiferos: "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
+};
+
+const SPECIES_THUMBS: Record<string, string> = {
+  mariposas: "https://images.unsplash.com/photo-1551893478-d726eaf0442c?q=80&w=160&auto=format&fit=crop",
+  abejas: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?q=80&w=160&auto=format&fit=crop",
+  aves: "https://images.unsplash.com/photo-1444464666168-49d633b86797?q=80&w=160&auto=format&fit=crop",
+  mamiferos: "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=160&auto=format&fit=crop",
 };
 
 export default function BiodiversityShowcase() {
@@ -24,14 +31,14 @@ export default function BiodiversityShowcase() {
   const currentImage = SPECIES_IMAGES[activeTab];
 
   return (
-    <section id="biodiversidad" className="py-24 bg-jiwasa-darkteal-dark text-white relative overflow-hidden">
+    <section id="biodiversidad" className="py-20 sm:py-24 bg-jiwasa-darkteal-dark text-white relative overflow-hidden">
       {/* Background ambient lighting */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-jiwasa-teal/20 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-jiwasa-lime/15 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-12">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -60,29 +67,46 @@ export default function BiodiversityShowcase() {
           </motion.p>
         </div>
 
-        {/* Tab selection */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
-          {t.tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`relative px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
-                activeTab === tab.id
-                  ? "text-jiwasa-darkteal"
-                  : "text-jiwasa-lightgray hover:text-white bg-white/5 hover:bg-white/10 border border-white/10"
-              }`}
-            >
-              {activeTab === tab.id && (
-                <motion.div
-                  layoutId="activeBioTab"
-                  className="absolute inset-0 bg-jiwasa-lime rounded-full shadow-lg"
-                  transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
-                />
-              )}
-              <span className="relative z-10 text-base">{tab.icon}</span>
-              <span className="relative z-10">{tab.label}</span>
-            </button>
-          ))}
+        {/* Proposal 4: Round species photo thumbnails instead of emojis */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+          {t.tabs.map((tab) => {
+            const isActive = activeTab === tab.id;
+            const thumbSrc = SPECIES_THUMBS[tab.id] || SPECIES_IMAGES[tab.id];
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`relative pl-2 pr-5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-2.5 ${
+                  isActive
+                    ? "text-white"
+                    : "text-jiwasa-lightgray hover:text-white bg-white/5 hover:bg-white/10 border border-white/15"
+                }`}
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="activeBioTab"
+                    className="absolute inset-0 bg-jiwasa-lime rounded-full shadow-lg"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
+                  />
+                )}
+                <span
+                  className={`relative z-10 w-8 h-8 rounded-full overflow-hidden shrink-0 ring-2 transition-all ${
+                    isActive ? "ring-white/90" : "ring-white/35"
+                  }`}
+                >
+                  <Image
+                    src={thumbSrc}
+                    alt={tab.label}
+                    fill
+                    sizes="32px"
+                    className="object-cover"
+                  />
+                </span>
+                <span className="relative z-10">{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Main Interactive Showcase Card */}
@@ -113,7 +137,8 @@ export default function BiodiversityShowcase() {
                 </span>
 
                 {/* Audio visualizer simulation */}
-                <div
+                <button
+                  type="button"
                   onClick={() => setIsPlayingAudio(!isPlayingAudio)}
                   className="absolute top-4 right-4 bg-white/15 backdrop-blur-md hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20 flex items-center gap-2 cursor-pointer transition select-none"
                   title="Habitat soundscape simulation"
@@ -129,15 +154,16 @@ export default function BiodiversityShowcase() {
                       <span className="w-1 h-2 bg-jiwasa-lime rounded-full animate-pulse delay-150" />
                     </div>
                   )}
-                </div>
+                </button>
 
                 {/* Subtitle on image */}
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <p className="text-xs text-jiwasa-lime font-mono italic">
                     {current.scientificName}
                   </p>
-                  <p className="text-xs text-jiwasa-lightgray mt-1">
-                    📍 {current.location}
+                  <p className="text-xs text-jiwasa-lightgray mt-1 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-jiwasa-lime shrink-0" />
+                    <span>{current.location}</span>
                   </p>
                 </div>
               </div>
@@ -160,8 +186,9 @@ export default function BiodiversityShowcase() {
 
               {/* Eco Fact Highlight */}
               <div className="p-4 rounded-xl bg-white/5 border-l-4 border-jiwasa-lime text-xs sm:text-sm text-white">
-                <strong className="block text-jiwasa-lime font-bold mb-1">
-                  {t.ecoFactTitle}
+                <strong className="flex items-center gap-1.5 text-jiwasa-lime font-bold mb-1">
+                  <Lightbulb className="w-4 h-4 shrink-0" />
+                  <span>{t.ecoFactTitle}</span>
                 </strong>
                 {current.ecoFact}
               </div>
@@ -180,9 +207,9 @@ export default function BiodiversityShowcase() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-jiwasa-lime hover:bg-jiwasa-lime-hover text-jiwasa-darkteal font-bold px-6 py-3 rounded-full text-xs sm:text-sm shadow-jiwasa transition"
+                  className="inline-flex items-center justify-center gap-2 bg-jiwasa-lime hover:bg-jiwasa-lime-hover text-white font-bold px-6 py-3 rounded-full text-xs sm:text-sm shadow-jiwasa transition"
                 >
-                  <MessageCircle className="w-4 h-4 text-jiwasa-darkteal" />
+                  <MessageCircle className="w-4 h-4 text-white" />
                   <span>{t.consultBtn}</span>
                 </a>
               </div>

@@ -1,33 +1,53 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { TRANSLATIONS } from "@/data/translations";
 import { BILINGUAL_MISSION, BILINGUAL_VISION, BILINGUAL_OBJECTIVES } from "@/data/jiwasaData";
-import { Target, Eye, Compass, Leaf, Sparkles, Users, ShieldCheck } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+
+const SHORT_OBJECTIVE_TITLES: Record<"es" | "en", string[]> = {
+  es: [
+    "Ecoturismo especializado",
+    "Conservación de la fauna",
+    "Viaje responsable",
+    "Comunidades anfitrionas",
+    "Seguridad y confianza",
+  ],
+  en: [
+    "Specialized ecotourism",
+    "Wildlife conservation",
+    "Responsible travel",
+    "Host communities",
+    "Safety & trust",
+  ],
+};
 
 export default function MissionVisionSection() {
   const { lang } = useLanguage();
   const t = TRANSLATIONS[lang];
+  const [activeObjective, setActiveObjective] = useState<number>(0);
 
   const missionText = BILINGUAL_MISSION[lang] || BILINGUAL_MISSION.es;
   const visionText = BILINGUAL_VISION[lang] || BILINGUAL_VISION.es;
   const objectives = BILINGUAL_OBJECTIVES[lang] || BILINGUAL_OBJECTIVES.es;
+  const shortTitles = SHORT_OBJECTIVE_TITLES[lang] || SHORT_OBJECTIVE_TITLES.es;
 
-  const iconMap: Record<string, React.ElementType> = {
-    compass: Compass,
-    leaf: Leaf,
-    sparkles: Sparkles,
-    users: Users,
-    "shield-check": ShieldCheck,
+  const toggleObjective = (idx: number) => {
+    setActiveObjective((prev) => (prev === idx ? -1 : idx));
   };
 
   return (
-    <section id="mision" className="py-24 bg-jiwasa-bg">
+    <section
+      id="mision"
+      className="py-20 sm:py-24 bg-gradient-to-b from-jiwasa-teal-soft/55 via-[#eef5f3] to-jiwasa-lime-soft/45"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-jiwasa-teal bg-jiwasa-lime-soft px-3 py-1 rounded-full border border-jiwasa-lime/30">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="text-xs font-bold uppercase tracking-wider text-jiwasa-teal bg-white/80 px-3.5 py-1 rounded-full border border-jiwasa-teal/20 shadow-2xs">
             {t.mission.badge}
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-jiwasa-darkteal tracking-tight mt-3 mb-4">
@@ -38,80 +58,134 @@ export default function MissionVisionSection() {
           </p>
         </div>
 
-        {/* Mission and Vision 2-Column Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {/* Mission */}
-          <div className="relative p-8 sm:p-10 rounded-2xl bg-gradient-to-br from-jiwasa-darkteal to-jiwasa-teal text-white shadow-jiwasa overflow-hidden">
-            <div className="absolute top-0 right-0 p-8 opacity-10">
-              <Target className="w-36 h-36" />
-            </div>
-            <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-jiwasa-lime text-xs font-bold uppercase tracking-wider mb-4 border border-white/20">
-                <Target className="w-4 h-4" />
-                {t.mission.missionBadge}
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-bold mb-4">
-                {t.mission.missionTitle}
-              </h3>
-              <p className="text-jiwasa-lightgray text-sm sm:text-base leading-relaxed">
-                {missionText}
-              </p>
-            </div>
-          </div>
+        {/* Unified Mission & Vision Banner with Real Photograph + Dark Overlay (Proposal 2) */}
+        <div className="relative rounded-3xl overflow-hidden shadow-jiwasa mb-14 border border-jiwasa-darkteal/20">
+          <Image
+            src="https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1800&auto=format&fit=crop"
+            alt={lang === "en" ? "Bolivian Cloud Forest" : "Bosque nuboso de Bolivia"}
+            fill
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-jiwasa-darkteal-dark/92 via-jiwasa-darkteal/88 to-jiwasa-forest/85" />
 
-          {/* Vision */}
-          <div className="relative p-8 sm:p-10 rounded-2xl bg-gradient-to-br from-jiwasa-forest to-jiwasa-darkteal text-white shadow-jiwasa overflow-hidden">
-            <div className="absolute top-0 right-0 p-8 opacity-10">
-              <Eye className="w-36 h-36" />
-            </div>
-            <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-jiwasa-lime text-xs font-bold uppercase tracking-wider mb-4 border border-white/20">
-                <Eye className="w-4 h-4" />
-                {t.mission.visionBadge}
+          <div className="relative z-10 p-7 sm:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+            {/* Mission */}
+            <div className="border-l-2 border-jiwasa-lime pl-5 sm:pl-6 flex flex-col justify-between">
+              <div>
+                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-jiwasa-lime mb-2.5">
+                  {t.mission.missionBadge}
+                </span>
+                <h3 className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-white leading-snug mb-3.5">
+                  {t.mission.missionTitle}
+                </h3>
+                <p className="text-white/85 text-sm sm:text-[15px] leading-relaxed">
+                  {missionText}
+                </p>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold mb-4">
-                {t.mission.visionTitle}
-              </h3>
-              <p className="text-jiwasa-lightgray text-sm sm:text-base leading-relaxed">
-                {visionText}
-              </p>
+            </div>
+
+            {/* Vision */}
+            <div className="border-l-2 border-jiwasa-lime pl-5 sm:pl-6 flex flex-col justify-between">
+              <div>
+                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-jiwasa-lime mb-2.5">
+                  {t.mission.visionBadge}
+                </span>
+                <h3 className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-white leading-snug mb-3.5">
+                  {t.mission.visionTitle}
+                </h3>
+                <p className="text-white/85 text-sm sm:text-[15px] leading-relaxed">
+                  {visionText}
+                </p>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* 5 Objectives Header */}
-        <div className="mb-8">
-          <h3 className="text-2xl font-bold text-jiwasa-darkteal">
-            {t.mission.objectivesTitle}
-          </h3>
-          <p className="text-jiwasa-charcoal text-sm mt-1">
-            {t.mission.objectivesSubtitle}
-          </p>
+        {/* 5 Strategic Objectives: Single Row of 5 Interactive Cards (Desktop) / Accordion (Mobile) */}
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h3 className="text-2xl font-extrabold text-jiwasa-darkteal">
+              {t.mission.objectivesTitle}
+            </h3>
+            <p className="text-jiwasa-charcoal text-sm mt-1">
+              {t.mission.objectivesSubtitle}
+            </p>
+          </div>
+          <span className="text-xs text-jiwasa-teal font-semibold">
+            {lang === "en"
+              ? "Click any pillar to read full details"
+              : "Haz clic en cada objetivo para ver el detalle"}
+          </span>
         </div>
 
-        {/* 5 Objectives Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-3.5 items-start">
           {objectives.map((obj, idx) => {
-            const Icon = iconMap[obj.icon] || Compass;
+            const isOpen = activeObjective === idx;
+            const shortTitle = shortTitles[idx] || obj.title;
             return (
               <div
                 key={idx}
-                className="bg-white border border-jiwasa-lightgray/50 rounded-2xl p-7 hover:shadow-jiwasa transition-all group"
+                onClick={() => toggleObjective(idx)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggleObjective(idx);
+                  }
+                }}
+                aria-expanded={isOpen}
+                className={`rounded-2xl p-5 cursor-pointer transition-all duration-300 select-none ${
+                  isOpen
+                    ? "bg-white border-2 border-jiwasa-teal shadow-jiwasa"
+                    : "bg-white/75 hover:bg-white border border-jiwasa-teal/15 hover:border-jiwasa-teal/40 shadow-2xs"
+                }`}
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-jiwasa-lime-soft text-jiwasa-forest group-hover:bg-jiwasa-teal group-hover:text-white transition flex items-center justify-center shrink-0 border border-jiwasa-lime/30">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <span className="text-xs font-bold text-jiwasa-teal uppercase tracking-wider bg-jiwasa-teal-soft px-2.5 py-0.5 rounded-full">
-                    {lang === "en" ? `Objective ${idx + 1}` : `Objetivo ${idx + 1}`}
+                <div className="flex items-center justify-between gap-2 mb-3.5">
+                  <span
+                    className={`w-8 h-8 rounded-lg text-sm font-extrabold flex items-center justify-center transition-colors ${
+                      isOpen
+                        ? "bg-jiwasa-teal text-white shadow-xs"
+                        : "bg-jiwasa-teal-soft text-jiwasa-darkteal"
+                    }`}
+                  >
+                    {idx + 1}
                   </span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-jiwasa-teal transition-transform duration-300 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
                 </div>
-                <h4 className="font-bold text-jiwasa-darkteal text-base mb-2 group-hover:text-jiwasa-teal transition">
-                  {obj.title}
+
+                <h4
+                  className={`font-bold text-[15px] leading-snug transition-colors ${
+                    isOpen ? "text-jiwasa-darkteal" : "text-jiwasa-darkteal/90"
+                  }`}
+                >
+                  {shortTitle}
                 </h4>
-                <p className="text-jiwasa-charcoal text-xs sm:text-sm leading-relaxed">
-                  {obj.desc}
-                </p>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: "easeInOut" }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pt-3 mt-3 border-t border-jiwasa-teal/15 space-y-1.5">
+                        <p className="text-xs font-semibold text-jiwasa-teal leading-snug">
+                          {obj.title}
+                        </p>
+                        <p className="text-xs text-jiwasa-charcoal leading-relaxed">
+                          {obj.desc}
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

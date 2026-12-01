@@ -118,16 +118,16 @@ export const TRANSLATIONS = {
       audioActive: "Sonido Silvestre Activo",
       audioInactive: "Ambiente Forestal",
       focusLabel: "Enfoque de Conservación",
-      ecoFactTitle: "💡 Dato Ecológico Clave:",
+      ecoFactTitle: "Dato Ecológico Clave:",
       seasonLabel: "Temporada Óptima:",
       consultBtn: "Consultar Ruta para esta Especie",
       whatsappMessage: (name: string) =>
         `Hola Jiwasa Travel, me gustaría realizar una expedición para observar: "${name}". ¿Tienen salidas programadas?`,
       tabs: [
-        { id: "mariposas", label: "Mariposas de los Yungas", icon: "🦋" },
-        { id: "abejas", label: "Abejas Nativas Meliponas", icon: "🐝" },
-        { id: "aves", label: "Aves de Bosque Nuboso", icon: "🦜" },
-        { id: "mamiferos", label: "Fauna Silvestre Rescatada", icon: "🐾" },
+        { id: "mariposas", label: "Mariposas de los Yungas", icon: "mariposas" },
+        { id: "abejas", label: "Abejas Nativas Meliponas", icon: "abejas" },
+        { id: "aves", label: "Aves de Bosque Nuboso", icon: "aves" },
+        { id: "mamiferos", label: "Fauna Silvestre Rescatada", icon: "mamiferos" },
       ],
       species: {
         mariposas: {
@@ -269,10 +269,11 @@ export const TRANSLATIONS = {
       objectivesSubtitle: "Pilares de acción que guían el desarrollo de cada producto y alianza turística.",
     },
     reviews: {
-      badge: "Reseñas Verificadas",
+      badge: "Reseñas de TripAdvisor",
       title: "Reseñas de Nuestros Viajeros",
       subtitle:
-        "Testimonios escritos reales de personas que compartieron junto a nosotros el amor por la naturaleza y la montaña boliviana.",
+        "Opiniones publicadas por viajeros en nuestro perfil oficial de TripAdvisor.",
+      readOnTripadvisor: "Leer en TripAdvisor",
       tripadvisorTitle: "Consulta nuestras reseñas oficiales en TripAdvisor",
       tripadvisorSubtitle:
         "Calificación 5 estrellas en La Paz, Bolivia. Lee más opiniones de la comunidad viajera global.",
@@ -485,16 +486,16 @@ export const TRANSLATIONS = {
       audioActive: "Soundscape On",
       audioInactive: "Forest Ambience",
       focusLabel: "Conservation Focus",
-      ecoFactTitle: "💡 Key Ecological Fact:",
+      ecoFactTitle: "Key Ecological Fact:",
       seasonLabel: "Recommended Season:",
       consultBtn: "Book an Expedition for this Species",
       whatsappMessage: (name: string) =>
         `Hello Jiwasa Travel, I am interested in an expedition to observe: "${name}". Do you have available departure dates?`,
       tabs: [
-        { id: "mariposas", label: "Yungas Butterflies", icon: "🦋" },
-        { id: "abejas", label: "Native Stingless Bees", icon: "🐝" },
-        { id: "aves", label: "Cloud Forest Birds", icon: "🦜" },
-        { id: "mamiferos", label: "Rescued Wildlife", icon: "🐾" },
+        { id: "mariposas", label: "Yungas Butterflies", icon: "mariposas" },
+        { id: "abejas", label: "Native Stingless Bees", icon: "abejas" },
+        { id: "aves", label: "Cloud Forest Birds", icon: "aves" },
+        { id: "mamiferos", label: "Rescued Wildlife", icon: "mamiferos" },
       ],
       species: {
         mariposas: {
@@ -636,13 +637,14 @@ export const TRANSLATIONS = {
       objectivesSubtitle: "Action pillars guiding product design, sustainability standards, and community partnerships.",
     },
     reviews: {
-      badge: "Verified Reviews",
-      title: "Highlighted Guest Reviews",
+      badge: "TripAdvisor Reviews",
+      title: "Guest Reviews",
       subtitle:
-        "Real written reviews from travelers who shared our profound love for nature and the Bolivian wilderness.",
+        "Reviews published by travelers on our official TripAdvisor profile.",
+      readOnTripadvisor: "Read on TripAdvisor",
       tripadvisorTitle: "Check our official reviews on TripAdvisor",
       tripadvisorSubtitle:
-        "Consistently rated 5 stars in La Paz, Bolivia. Read verified impressions from international travelers.",
+        "Consistently rated 5 stars in La Paz, Bolivia. Read impressions from international travelers.",
       tripadvisorBtn: "View TripAdvisor Profile",
     },
     faq: {
