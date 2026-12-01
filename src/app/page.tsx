@@ -33,11 +33,6 @@ export default function Home() {
         <PackagesSection />
       )}
 
-      {/* Formulario 'Arma tu Viaje' - REQ-13: inmediatamente después de los tours y en su propia pestaña */}
-      {(activeTab === "inicio" || activeTab === "destinos" || activeTab === "arma-tu-viaje") && (
-        <ContactSection />
-      )}
-
       {/* Credenciales Institucionales con Fotos Reales (REQ-10) */}
       {activeTab === "inicio" && <WhyChooseUs />}
 
@@ -55,6 +50,11 @@ export default function Home() {
 
       {/* Preguntas Frecuentes (FAQ) */}
       {activeTab === "faq" && <FaqSection />}
+
+      {/* Formulario de Contacto / 'Arma tu Viaje' siempre al final */}
+      {(activeTab === "inicio" || activeTab === "destinos" || activeTab === "arma-tu-viaje") && (
+        <ContactSection />
+      )}
     </main>
   );
 }
