@@ -54,13 +54,10 @@ export default function PackagesSection() {
   };
 
   return (
-    <section id="destinos" className="py-24 bg-jiwasa-bg relative overflow-hidden">
+    <section id="destinos" className="py-24 bg-jiwasa-darkteal/40 relative overflow-hidden">
       {/* Anchor alias for old links */}
       <span id="paquetes" className="absolute -top-24" />
       <span id="experiencias" className="absolute -top-24" />
-
-      {/* Atmospheric subtle nature background overlay - REQ-04 */}
-      <div className="absolute inset-0 bg-[radial-gradient(#0c7e7e_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.04] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
@@ -69,7 +66,7 @@ export default function PackagesSection() {
             initial={{ opacity: 0, y: -15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-jiwasa-lime-soft text-jiwasa-forest border border-jiwasa-lime/30 mb-3"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-jiwasa-darkteal/70 backdrop-blur-md text-jiwasa-lime border border-white/25 mb-3 shadow-sm"
           >
             <Sparkles className="w-3.5 h-3.5 text-jiwasa-lime" />
             {t.badge}
@@ -78,7 +75,7 @@ export default function PackagesSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-jiwasa-darkteal tracking-tight mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
           >
             {t.title}
           </motion.h2>
@@ -87,7 +84,7 @@ export default function PackagesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-jiwasa-charcoal text-base sm:text-lg"
+            className="text-white/90 text-base sm:text-lg drop-shadow-sm"
           >
             {t.subtitle}
           </motion.p>
@@ -102,7 +99,7 @@ export default function PackagesSection() {
               className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
                 activeCategory === cat.id
                   ? "text-white"
-                  : "text-jiwasa-charcoal hover:text-jiwasa-darkteal bg-white hover:bg-jiwasa-lime-soft border border-jiwasa-lightgray/60"
+                  : "text-jiwasa-darkteal hover:text-jiwasa-forest bg-white/85 backdrop-blur-md hover:bg-white border border-white/50 shadow-xs"
               }`}
             >
               {activeCategory === cat.id && (
@@ -136,7 +133,7 @@ export default function PackagesSection() {
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.35 }}
                   whileHover={{ y: -6 }}
-                  className="bg-white rounded-2xl overflow-hidden shadow-jiwasa hover:shadow-jiwasa-hover transition-all duration-300 flex flex-col group border border-jiwasa-lightgray/50"
+                  className="bg-white/92 backdrop-blur-md rounded-2xl overflow-hidden shadow-jiwasa hover:shadow-jiwasa-hover transition-all duration-300 flex flex-col group border border-white/60"
                 >
                   {/* Card Image with Interactive Carousel (REQ-07) & Hover Video Badge (REQ-08) */}
                   <div

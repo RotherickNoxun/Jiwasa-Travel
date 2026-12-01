@@ -18,16 +18,16 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="faq" className="py-24 bg-jiwasa-bg">
+    <section id="faq" className="py-24 bg-jiwasa-darkteal/45">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-jiwasa-teal bg-jiwasa-lime-soft px-3 py-1 rounded-full border border-jiwasa-lime/30">
+          <span className="text-xs font-bold uppercase tracking-wider text-jiwasa-lime bg-jiwasa-darkteal/70 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/25 shadow-sm">
             {t.faq.badge}
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-jiwasa-darkteal tracking-tight mt-3 mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mt-3 mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
             {t.faq.title}
           </h2>
-          <p className="text-jiwasa-charcoal text-sm sm:text-base">
+          <p className="text-white/90 text-sm sm:text-base drop-shadow-sm">
             {t.faq.subtitle}
           </p>
         </div>
@@ -38,7 +38,7 @@ export default function FaqSection() {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-jiwasa-lightgray/50 overflow-hidden shadow-sm transition"
+                className="bg-white/92 backdrop-blur-md rounded-2xl border border-white/60 overflow-hidden shadow-sm transition"
               >
                 <button
                   onClick={() => toggle(idx)}

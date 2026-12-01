@@ -42,18 +42,18 @@ export default function MissionVisionSection() {
   return (
     <section
       id="mision"
-      className="py-20 sm:py-24 bg-gradient-to-b from-jiwasa-teal-soft/55 via-[#eef5f3] to-jiwasa-lime-soft/45"
+      className="py-20 sm:py-24 bg-jiwasa-darkteal/45"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-jiwasa-teal bg-white/80 px-3.5 py-1 rounded-full border border-jiwasa-teal/20 shadow-2xs">
+          <span className="text-xs font-bold uppercase tracking-wider text-jiwasa-lime bg-jiwasa-darkteal/70 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/25 shadow-sm">
             {t.mission.badge}
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-jiwasa-darkteal tracking-tight mt-3 mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mt-3 mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
             {t.mission.title}
           </h2>
-          <p className="text-jiwasa-charcoal text-base sm:text-lg">
+          <p className="text-white/90 text-base sm:text-lg drop-shadow-sm">
             {t.mission.subtitle}
           </p>
         </div>
@@ -104,14 +104,14 @@ export default function MissionVisionSection() {
         {/* 5 Strategic Objectives: Single Row of 5 Interactive Cards (Desktop) / Accordion (Mobile) */}
         <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
-            <h3 className="text-2xl font-extrabold text-jiwasa-darkteal">
+            <h3 className="text-2xl font-extrabold text-white drop-shadow-sm">
               {t.mission.objectivesTitle}
             </h3>
-            <p className="text-jiwasa-charcoal text-sm mt-1">
+            <p className="text-white/85 text-sm mt-1 drop-shadow-xs">
               {t.mission.objectivesSubtitle}
             </p>
           </div>
-          <span className="text-xs text-jiwasa-teal font-semibold">
+          <span className="text-xs text-jiwasa-lime font-semibold bg-jiwasa-darkteal/65 backdrop-blur-sm px-3 py-1 rounded-full border border-white/15 self-start sm:self-auto">
             {lang === "en"
               ? "Click any pillar to read full details"
               : "Haz clic en cada objetivo para ver el detalle"}
@@ -135,10 +135,10 @@ export default function MissionVisionSection() {
                   }
                 }}
                 aria-expanded={isOpen}
-                className={`rounded-2xl p-5 cursor-pointer transition-all duration-300 select-none ${
+                className={`rounded-2xl p-5 cursor-pointer transition-all duration-300 select-none backdrop-blur-md ${
                   isOpen
-                    ? "bg-white border-2 border-jiwasa-teal shadow-jiwasa"
-                    : "bg-white/75 hover:bg-white border border-jiwasa-teal/15 hover:border-jiwasa-teal/40 shadow-2xs"
+                    ? "bg-white border-2 border-jiwasa-lime shadow-xl"
+                    : "bg-white/88 hover:bg-white border border-white/60 shadow-sm"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-3.5">

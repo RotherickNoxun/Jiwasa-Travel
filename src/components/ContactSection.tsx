@@ -98,21 +98,21 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="arma-tu-viaje" className="py-24 bg-gradient-to-b from-jiwasa-bg via-white to-jiwasa-bg relative">
+    <section id="arma-tu-viaje" className="py-24 bg-jiwasa-darkteal/50 relative">
       {/* Anchor alias for old links */}
       <span id="contacto" className="absolute -top-24" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header - REQ-13: 'Arma tu Viaje' */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-jiwasa-teal bg-jiwasa-lime-soft px-3.5 py-1 rounded-full border border-jiwasa-lime/30 mb-3">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-jiwasa-lime bg-jiwasa-darkteal/70 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/25 mb-3 shadow-sm">
             <Compass className="w-3.5 h-3.5 text-jiwasa-lime" />
             {t.badge}
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-jiwasa-darkteal tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
             {t.title}
           </h2>
-          <p className="text-jiwasa-charcoal text-base sm:text-lg">
+          <p className="text-white/90 text-base sm:text-lg drop-shadow-sm">
             {t.subtitle}
           </p>
         </div>
@@ -121,7 +121,7 @@ export default function ContactSection() {
           {/* Info Side (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
             {/* Office Card */}
-            <div className="bg-white rounded-3xl p-8 border border-jiwasa-lightgray/50 shadow-jiwasa space-y-6">
+            <div className="bg-white/92 backdrop-blur-md rounded-3xl p-8 border border-white/60 shadow-jiwasa space-y-6">
               <h3 className="text-xl font-bold text-jiwasa-darkteal flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-jiwasa-lime" />
                 {t.infoTitle}
@@ -231,7 +231,7 @@ export default function ContactSection() {
           </div>
 
           {/* Form Side (7 cols) - REQ-14: Dual submission (EmailJS & WhatsApp) */}
-          <div className="lg:col-span-7 bg-white rounded-3xl border border-jiwasa-lightgray/50 p-8 sm:p-10 shadow-jiwasa">
+          <div className="lg:col-span-7 bg-white/92 backdrop-blur-md rounded-3xl border border-white/60 p-8 sm:p-10 shadow-jiwasa">
             <h3 className="text-2xl font-extrabold text-jiwasa-darkteal mb-2">
               {t.formTitle}
             </h3>

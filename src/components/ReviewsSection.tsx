@@ -15,7 +15,7 @@ export default function ReviewsSection() {
   return (
     <section
       id="resenas"
-      className="py-20 sm:py-24 bg-gradient-to-b from-jiwasa-teal-soft/40 via-jiwasa-bg to-jiwasa-lime-soft/30 relative overflow-hidden"
+      className="py-20 sm:py-24 bg-jiwasa-darkteal/45 relative overflow-hidden"
     >
       {/* Anchor alias for old links */}
       <span id="testimonios" className="absolute -top-24" />
@@ -23,14 +23,14 @@ export default function ReviewsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header - Proposal 6 & REQ-12: Clear TripAdvisor provenance */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jiwasa-teal-soft border border-jiwasa-teal/20 text-jiwasa-darkteal text-xs font-bold uppercase tracking-wider mb-4">
-            <SiTripadvisor className="w-4 h-4 text-[#00AA6C]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jiwasa-darkteal/70 backdrop-blur-md border border-white/25 text-white text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
+            <SiTripadvisor className="w-4 h-4 text-[#34E0A1]" />
             <span>{t.reviews.badge}</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-jiwasa-darkteal tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
             {t.reviews.title}
           </h2>
-          <p className="text-jiwasa-charcoal text-base sm:text-lg">
+          <p className="text-white/90 text-base sm:text-lg drop-shadow-sm">
             {t.reviews.subtitle}
           </p>
         </div>
@@ -42,7 +42,7 @@ export default function ReviewsSection() {
             return (
               <div
                 key={item.id}
-                className="bg-white border border-jiwasa-teal/15 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-jiwasa hover:border-jiwasa-teal/40 transition-all duration-300 group"
+                className="bg-white/92 backdrop-blur-md border border-white/60 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:shadow-jiwasa hover:border-jiwasa-lime/60 transition-all duration-300 group"
               >
                 <div>
                   {/* 5 Golden Stars */}

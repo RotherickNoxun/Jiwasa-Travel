@@ -12,7 +12,7 @@ export default function WhyChooseUs() {
   const t = TRANSLATIONS[lang].whyChooseUs;
 
   return (
-    <section className="py-24 bg-gradient-to-b from-white via-jiwasa-bg to-white relative overflow-hidden">
+    <section className="py-24 bg-jiwasa-darkteal/40 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -20,7 +20,7 @@ export default function WhyChooseUs() {
             initial={{ opacity: 0, y: -10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-xs font-bold uppercase tracking-wider text-jiwasa-teal bg-jiwasa-lime-soft px-3.5 py-1 rounded-full border border-jiwasa-lime/30"
+            className="text-xs font-bold uppercase tracking-wider text-jiwasa-lime bg-jiwasa-darkteal/70 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/25 shadow-sm"
           >
             {t.badge}
           </motion.span>
@@ -28,7 +28,7 @@ export default function WhyChooseUs() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-jiwasa-darkteal tracking-tight mt-3 mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mt-3 mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
           >
             {t.title}
           </motion.h2>
@@ -37,7 +37,7 @@ export default function WhyChooseUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-jiwasa-charcoal text-base sm:text-lg"
+            className="text-white/90 text-base sm:text-lg drop-shadow-sm"
           >
             {t.subtitle}
           </motion.p>
@@ -53,7 +53,7 @@ export default function WhyChooseUs() {
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1, duration: 0.4 }}
               whileHover={{ y: -6 }}
-              className="rounded-2xl overflow-hidden bg-white border border-jiwasa-lightgray/50 shadow-jiwasa hover:shadow-jiwasa-hover transition-all duration-300 flex flex-col group"
+              className="rounded-2xl overflow-hidden bg-white/92 backdrop-blur-md border border-white/60 shadow-jiwasa hover:shadow-jiwasa-hover transition-all duration-300 flex flex-col group"
             >
               {/* Photo Header */}
               <div className="relative h-48 w-full overflow-hidden bg-jiwasa-darkteal">

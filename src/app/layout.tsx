@@ -5,6 +5,7 @@ import { NavigationProvider } from "@/context/NavigationContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import ParallaxBackground from "@/components/ParallaxBackground";
 
 export const metadata: Metadata = {
   title: "Jiwasa Travel – Ecoturismo & Conservación en Bolivia | Ecotourism & Conservation",
@@ -48,7 +49,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className="scroll-smooth">
-      <body className="antialiased selection:bg-jiwasa-lime selection:text-jiwasa-darkteal">
+      <body className="antialiased selection:bg-jiwasa-lime selection:text-jiwasa-darkteal bg-transparent relative">
+        <ParallaxBackground />
         <LanguageProvider>
           <NavigationProvider>
             <Header />

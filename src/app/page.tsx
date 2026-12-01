@@ -18,7 +18,7 @@ export default function Home() {
   const { activeTab } = useNavigation();
 
   return (
-    <main className="min-h-screen bg-jiwasa-bg">
+    <main className="min-h-screen bg-transparent relative z-0">
       {/* Vista de Inicio */}
       {activeTab === "inicio" && (
         <>

@@ -31,7 +31,7 @@ export default function HistorySection() {
   return (
     <section
       id="historia"
-      className="py-20 sm:py-24 bg-gradient-to-b from-jiwasa-teal-soft/40 via-jiwasa-bg to-jiwasa-lime-soft/30 relative overflow-hidden"
+      className="py-20 sm:py-24 bg-jiwasa-darkteal/45 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Title */}
@@ -40,7 +40,7 @@ export default function HistorySection() {
             initial={{ opacity: 0, y: -10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-xs font-bold uppercase tracking-wider text-jiwasa-teal bg-white/85 px-3.5 py-1 rounded-full border border-jiwasa-teal/20"
+            className="text-xs font-bold uppercase tracking-wider text-jiwasa-lime bg-jiwasa-darkteal/70 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/25 shadow-sm"
           >
             {t.history.badge}
           </motion.span>
@@ -48,7 +48,7 @@ export default function HistorySection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-jiwasa-darkteal tracking-tight mt-3 mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mt-3 mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
           >
             {t.history.title}
           </motion.h2>
@@ -57,14 +57,14 @@ export default function HistorySection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-jiwasa-charcoal text-base sm:text-lg"
+            className="text-white/90 text-base sm:text-lg drop-shadow-sm"
           >
             {t.history.subtitle}
           </motion.p>
         </div>
 
         {/* Proposal 3 & REQ-11: Connected Timeline (Horizontal on Desktop, Vertical on Mobile) */}
-        <div className="mb-20 bg-white/85 backdrop-blur-sm rounded-3xl p-6 sm:p-10 border border-jiwasa-teal/15 shadow-jiwasa">
+        <div className="mb-16 bg-white/92 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-white/60 shadow-jiwasa">
           {/* Desktop Horizontal Timeline */}
           <div className="hidden lg:block relative">
             {/* Horizontal connecting line through node centers */}
@@ -203,13 +203,13 @@ export default function HistorySection() {
         </div>
 
         {/* Storytelling Grid (Official Institutional Narrative) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-7 space-y-5 text-jiwasa-charcoal leading-relaxed text-sm sm:text-base"
+            className="lg:col-span-7 space-y-5 text-jiwasa-charcoal leading-relaxed text-sm sm:text-base bg-white/92 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-white/60 shadow-jiwasa"
           >
             <p className="font-semibold text-jiwasa-darkteal text-base sm:text-lg border-l-4 border-jiwasa-lime pl-4">
               {historyParagraphs[0]}
