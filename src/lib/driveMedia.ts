@@ -12,7 +12,7 @@ export function driveImage(fileId: string, width = 1400): string {
 }
 
 export function driveVideo(fileId: string): string {
-  return `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`;
+  return `/api/drive-video/${fileId}`;
 }
 
 export function driveVideoPreview(fileId: string): string {

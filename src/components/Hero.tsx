@@ -8,8 +8,6 @@ import {
   Compass,
   MessageCircle,
   Play,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
 import { COMPANY_INFO } from "@/data/jiwasaData";
 import { useLanguage } from "@/context/LanguageContext";
@@ -41,9 +39,6 @@ export default function Hero() {
     }, 7000);
     return () => clearInterval(timer);
   }, [slides.length]);
-
-  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % slides.length);
-  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
 
   // Shortened lead sentence for mobile so the hero photograph gets generous breathing room
   const mobileSubtitle =
@@ -185,42 +180,6 @@ export default function Hero() {
                 <span>{t.whatsappBtn}</span>
               </a>
             </motion.div>
-
-            {/* Slide Navigation Controls */}
-            <div className="flex items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={prevSlide}
-                className="p-1.5 rounded-full bg-white/15 hover:bg-white/30 text-white transition"
-                aria-label="Previous slide"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <div className="flex items-center gap-2">
-                {slides.map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setCurrentSlide(idx)}
-                    className={`h-1.5 rounded-full transition-all ${
-                      currentSlide === idx ? "w-8 bg-jiwasa-lime" : "w-2 bg-white/50"
-                    }`}
-                    aria-label={`Go to slide ${idx + 1}`}
-                  />
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={nextSlide}
-                className="p-1.5 rounded-full bg-white/15 hover:bg-white/30 text-white transition"
-                aria-label="Next slide"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-              <span className="text-xs text-white/90 font-medium ml-2 hidden sm:inline">
-                {slides[currentSlide].caption}
-              </span>
-            </div>
           </div>
         </div>
       </section>

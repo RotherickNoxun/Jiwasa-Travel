@@ -12,8 +12,6 @@ import {
   MessageCircle,
   Play,
   MountainSnow,
-  ChevronLeft,
-  ChevronRight,
   Compass,
   CheckCircle2,
 } from "lucide-react";
@@ -28,7 +26,6 @@ import InlineAutoplayVideo from "./InlineAutoplayVideo";
 export default function PackagesSection() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [selectedExperience, setSelectedExperience] = useState<Experience | null>(null);
-  const [cardImgIndex, setCardImgIndex] = useState<Record<string, number>>({});
   const [activePreviewCardId, setActivePreviewCardId] = useState<string | null>(null);
   const { lang } = useLanguage();
   const { setActiveTab } = useNavigation();
@@ -40,22 +37,6 @@ export default function PackagesSection() {
     activeCategory === "all"
       ? experiencesList
       : experiencesList.filter((exp) => exp.category === activeCategory);
-
-  const handleNextPhoto = (expId: string, total: number, e: React.MouseEvent) => {
-    e.stopPropagation();
-    setCardImgIndex((prev) => ({
-      ...prev,
-      [expId]: ((prev[expId] || 0) + 1) % total,
-    }));
-  };
-
-  const handlePrevPhoto = (expId: string, total: number, e: React.MouseEvent) => {
-    e.stopPropagation();
-    setCardImgIndex((prev) => ({
-      ...prev,
-      [expId]: ((prev[expId] || 0) - 1 + total) % total,
-    }));
-  };
 
   return (
     <section id="destinos" className="py-24 bg-jiwasa-darkteal/40 relative overflow-hidden">
@@ -126,7 +107,6 @@ export default function PackagesSection() {
           <AnimatePresence>
             {filteredExperiences.map((exp) => {
               const images = exp.images && exp.images.length > 0 ? exp.images : [exp.image];
-              const curIdx = cardImgIndex[exp.id] || 0;
 
               return (
                 <motion.div
@@ -139,7 +119,7 @@ export default function PackagesSection() {
                   whileHover={{ y: -6 }}
                   className="bg-white rounded-2xl overflow-hidden shadow-jiwasa hover:shadow-jiwasa-hover transition-all duration-300 flex flex-col group border border-jiwasa-lightgray/50"
                 >
-                  {/* Card Image with Interactive Carousel (REQ-07) & Inline Autoplay Hover Video (REQ-08) */}
+                  {/* Card Image & Inline Autoplay Hover Video (REQ-08) */}
                   <div
                     onClick={() => setSelectedExperience(exp)}
                     onMouseEnter={() => {
@@ -160,7 +140,7 @@ export default function PackagesSection() {
                       />
                     ) : (
                       <Image
-                        src={images[curIdx]}
+                        src={images[0]}
                         alt={exp.title}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -174,38 +154,14 @@ export default function PackagesSection() {
                         {exp.difficulty}
                       </span>
 
-                      {/* Photo counter chip */}
+                      {/* Photo count chip */}
                       {images.length > 1 && (
                         <div className="flex items-center gap-1 text-[11px] font-semibold bg-black/70 text-white px-2.5 py-1 rounded-full border border-white/20">
-                          <span>
-                            {curIdx + 1}/{images.length}
-                          </span>
+                          <span>{images.length}</span>
                           <span className="text-jiwasa-lime text-[10px]">{t.photoBadge}</span>
                         </div>
                       )}
                     </div>
-
-                    {/* Carousel Navigation Arrows */}
-                    {images.length > 1 && activePreviewCardId !== exp.id && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={(e) => handlePrevPhoto(exp.id, images.length, e)}
-                          className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/60 hover:bg-jiwasa-lime hover:text-jiwasa-darkteal text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                          aria-label="Foto anterior"
-                        >
-                          <ChevronLeft className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={(e) => handleNextPhoto(exp.id, images.length, e)}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/60 hover:bg-jiwasa-lime hover:text-jiwasa-darkteal text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                          aria-label="Foto siguiente"
-                        >
-                          <ChevronRight className="w-4 h-4" />
-                        </button>
-                      </>
-                    )}
 
                     {/* REQ-08: Real Video Preview Toggle Badge (only on tours with actual Drive MP4 video) */}
                     {exp.videoDriveId && activePreviewCardId !== exp.id && (

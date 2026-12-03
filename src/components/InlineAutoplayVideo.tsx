@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useCallback } from "react";
 import { Volume2, VolumeX, Play, Pause } from "lucide-react";
 import { driveImage, driveVideo, driveVideoPreview } from "@/lib/driveMedia";
 
@@ -16,9 +16,8 @@ interface InlineAutoplayVideoProps {
 }
 
 /**
- * Streams a Google Drive MP4 video directly inline on the same page with automatic playback
- * when visible in the viewport (muted by default for browser autoplay policy compliance,
- * with a clean one-click unmute button and automatic iframe fallback on error).
+ * Streams a Google Drive MP4 video through the same-origin Edge range route (/api/drive-video/[id])
+ * so browsers allow true native HTML5 inline autoplay without Cross-Origin-Resource-Policy blocks.
  */
 export default function InlineAutoplayVideo({
   driveId,
@@ -32,6 +31,7 @@ export default function InlineAutoplayVideo({
 }: InlineAutoplayVideoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const isVisibleRef = useRef<boolean>(forcePlay);
   const [isMuted, setIsMuted] = useState(startMuted);
   const [isPlaying, setIsPlaying] = useState(false);
   const [useIframeFallback, setUseIframeFallback] = useState(false);
@@ -43,43 +43,65 @@ export default function InlineAutoplayVideo({
     setUseIframeFallback(false);
   }, [driveId]);
 
+  const attemptAutoplay = useCallback(() => {
+    const video = videoRef.current;
+    if (!video || useIframeFallback) return;
+
+    // Fix React 18 muted attribute quirk so Chrome/Safari always allow instant autoplay
+    if (isMuted) {
+      video.defaultMuted = true;
+      video.muted = true;
+    }
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => setIsPlaying(true))
+        .catch(() => {
+          // If unmuted autoplay was rejected by browser policy, mute and autoplay immediately
+          video.defaultMuted = true;
+          video.muted = true;
+          setIsMuted(true);
+          video
+            .play()
+            .then(() => setIsPlaying(true))
+            .catch(() => {});
+        });
+    }
+  }, [isMuted, useIframeFallback]);
+
   useEffect(() => {
     const video = videoRef.current;
     const container = containerRef.current;
     if (!video || !container || useIframeFallback) return;
 
+    video.defaultMuted = true;
+    video.muted = isMuted;
+
     if (forcePlay) {
-      video
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {
-          video.muted = true;
-          setIsMuted(true);
-          video.play().then(() => setIsPlaying(true)).catch(() => {});
-        });
+      isVisibleRef.current = true;
+      attemptAutoplay();
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          isVisibleRef.current = entry.isIntersecting;
           if (entry.isIntersecting) {
-            video
-              .play()
-              .then(() => setIsPlaying(true))
-              .catch(() => {});
+            attemptAutoplay();
           } else {
             video.pause();
             setIsPlaying(false);
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.15 }
     );
 
     observer.observe(container);
     return () => observer.disconnect();
-  }, [driveId, forcePlay, useIframeFallback]);
+  }, [driveId, forcePlay, isMuted, useIframeFallback, attemptAutoplay]);
 
   const toggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -130,7 +152,15 @@ export default function InlineAutoplayVideo({
             loop
             playsInline
             controls={showControls}
-            preload="metadata"
+            preload="auto"
+            onLoadedData={() => {
+              if (isVisibleRef.current || forcePlay) attemptAutoplay();
+            }}
+            onCanPlay={() => {
+              if ((isVisibleRef.current || forcePlay) && videoRef.current?.paused) {
+                attemptAutoplay();
+              }
+            }}
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
             onError={() => setUseIframeFallback(true)}
