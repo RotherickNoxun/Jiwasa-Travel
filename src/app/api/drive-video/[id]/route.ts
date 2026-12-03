@@ -49,7 +49,9 @@ export async function GET(
   const headers = new Headers();
   headers.set("Content-Type", "video/mp4");
   headers.set("Accept-Ranges", "bytes");
-  headers.set("Cache-Control", "public, max-age=3600");
+  // Never let CDN cache a 206 partial-range response across different Range requests
+  headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
+  headers.set("Vary", "Range");
 
   const contentRange = upstream.headers.get("content-range");
   const contentLength = upstream.headers.get("content-length");
