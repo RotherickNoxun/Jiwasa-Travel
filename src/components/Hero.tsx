@@ -18,9 +18,9 @@ import { TRANSLATIONS } from "@/data/translations";
 import VideoModal from "./VideoModal";
 
 const HERO_IMAGES = [
-  "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=2000&auto=format&fit=crop", // Yungas & Cotapata
-  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2000&auto=format&fit=crop", // Cordillera Real
-  "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=2000&auto=format&fit=crop", // Senda Verde Wildlife
+  "https://lh3.googleusercontent.com/d/1_omtGr21f0eSJemnlFQYF7waVeOC1CJG=w2000", // Yungas & Cotapata waterfalls
+  "https://lh3.googleusercontent.com/d/1H0-fDlc3ycQk62MnjKjDmxOgvzrgvfhj=w2000", // Charquini Emerald Lagoon & Cordillera Real
+  "https://lh3.googleusercontent.com/d/1wujeHVS5dyn7CsdpWaKr4zlL_ZG9T4gJ=w2000", // Senda Verde Wildlife Sanctuary Jaguar
 ];
 
 export default function Hero() {

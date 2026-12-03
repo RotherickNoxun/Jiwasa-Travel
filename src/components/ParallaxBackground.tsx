@@ -25,7 +25,7 @@ export default function ParallaxBackground() {
         className="relative w-full h-[140vh] -top-[2vh] will-change-transform"
       >
         <Image
-          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=85&w=2400&auto=format&fit=crop"
+          src="https://lh3.googleusercontent.com/d/1H0-fDlc3ycQk62MnjKjDmxOgvzrgvfhj=w2000"
           alt=""
           fill
           priority

@@ -12,6 +12,7 @@ import MissionVisionSection from "@/components/MissionVisionSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
+import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import { useNavigation } from "@/context/NavigationContext";
 
 export default function Home() {
@@ -33,6 +34,9 @@ export default function Home() {
         <PackagesSection />
       )}
 
+      {/* Testimonios en Video destacados (reproducción automática en la misma página) */}
+      {activeTab === "inicio" && <VideoTestimonialsSection compact />}
+
       {/* Credenciales Institucionales con Fotos Reales (REQ-10) */}
       {activeTab === "inicio" && <WhyChooseUs />}
 
@@ -45,8 +49,13 @@ export default function Home() {
       {/* Misión, Visión y Objetivos Estratégicos */}
       {activeTab === "mision" && <MissionVisionSection />}
 
-      {/* Reseñas de TripAdvisor (REQ-12) */}
-      {activeTab === "resenas" && <ReviewsSection />}
+      {/* Reseñas de TripAdvisor + Galería Completa de Testimonios en Video (REQ-12) */}
+      {activeTab === "resenas" && (
+        <>
+          <VideoTestimonialsSection />
+          <ReviewsSection />
+        </>
+      )}
 
       {/* Preguntas Frecuentes (FAQ) */}
       {activeTab === "faq" && <FaqSection />}

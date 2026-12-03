@@ -1,4 +1,5 @@
 import { Experience, Destination, Testimonial, FAQItem } from "@/types";
+import { driveImage } from "@/lib/driveMedia";
 
 export const COMPANY_INFO = {
   name: "Jiwasa Travel – Ecoturismo",
@@ -12,7 +13,8 @@ export const COMPANY_INFO = {
   phone: "+591 64030065",
   phoneDisplay: "+591 64030065",
   email: "jiwasatravel@gmail.com",
-  whatsappUrl: "https://wa.me/59164030065?text=Hola%20Jiwasa%20Travel%2C%20quisiera%20recibir%20informaci%C3%B3n%20para%20armar%20mi%20experiencia%20ecotur%C3%ADstica.",
+  whatsappUrl:
+    "https://wa.me/59164030065?text=Hola%20Jiwasa%20Travel%2C%20quisiera%20recibir%20informaci%C3%B3n%20para%20armar%20mi%20experiencia%20ecotur%C3%ADstica.",
   socials: {
     facebook: {
       name: "Facebook: Jiwasa Travel - Ecoturismo",
@@ -129,102 +131,274 @@ export const BILINGUAL_OBJECTIVES = {
   ],
 };
 
+// Curated Google Drive photo galleries per official Jiwasa Travel tour (zero flyers, 100% real photography)
+const GALLERY = {
+  sendaVerde: [
+    driveImage("1wujeHVS5dyn7CsdpWaKr4zlL_ZG9T4gJ"), // Jaguar in forest
+    driveImage("1n7alkNEYnb9-vBFZYO5noMq-32TOLTkx"), // Jaguar portrait
+    driveImage("1nVwjuGvbJAcRE1TlILQ4LQj73uEo4E0V"), // Spectacled bear Jucumari
+    driveImage("1_0aOrvjlw7Q_7my5Dxn5ATiWADWsU6WV"), // Blue-and-yellow macaw
+    driveImage("15yS95W0u3W0rPm4syyxBHPKLX5KVuVu0"), // Katari waterfall group
+    driveImage("1SbdBdykU05GS1rhBabLHeUDqCYvf8MW4"), // Jiwasa guide with visitors
+    driveImage("1moz8YTaBzvFINF8KB28qCTXRnSatRA3_"), // Squirrel monkey
+    driveImage("1PsWTBO01KJ_UhleIL885we0KQ84fnkcU"), // 88 Butterfly on hand
+    driveImage("1GhhFKJ9cEU3WUph8hq_SptJ5wmjzQMZW"), // Katari waterfall panoramic
+    driveImage("1PmgOEAKXiPG2JhhJJmKA-GAwh4v5S1wY"), // Ocelot/margay on branch
+  ],
+  vueloMagico: [
+    driveImage("1xxqdjdnr2M0Y5gkHn2wNLt6hghhTncJ9"), // Blue Morpho butterfly
+    driveImage("1H5ifhBcfeQTNi2m7_os7t0HyWpU8JZ4g"), // Orange-black butterfly on leaf
+    driveImage("1C__D-jEgTPQ2hbqfILlisQxkPpDKgG6K"), // Travelers with butterfly on hand
+    driveImage("1qBkwmax-c4v26oKMFvqGcZTm8AazjTQb"), // Owl butterfly
+    driveImage("1U0CNS650tz2iy4MUZUtCtjzSHwTboDbx"), // Monarch on orange flower
+    driveImage("1FdT8qyyYCuwcDQfh0wy-pGlsIk4QgDBt"), // Two butterflies feeding
+    driveImage("1dJGvf1NJBdt2Pv_OEtGOgmPp36eH8ETp"), // Flame butterfly on flower
+    driveImage("1_ahMXqxR5qpZ4UbKNnBtbseiEEGxEckI"), // Two butterflies on hands
+    driveImage("1oCnv26fwllHz7Ayxxx8icHUpFUwQVckb"), // Dark velvet butterfly close-up
+    driveImage("1C85km8a4ArL4x_G_YTyiQaqjXP362-yZ"), // Jiwasa butterfly close-up
+  ],
+  guardaparque: [
+    driveImage("1JGsS71sb7WRHnTtZHg3rghoT98yKVUbS"), // Rangers & visitors with Cotapata badges
+    driveImage("1eCQbQHUi7MBiUbPP6sNOjsgMRjjIWHtR"), // Full team in Cotapata highlands
+    driveImage("1nfWMjqMPgI8dfb-mElxrKJrT-lCtdI66"), // Sillutinkara cloud forest patrol
+    driveImage("13hV6iTXoKk5KXoGNT4a6x7fGlF_X0aMn"), // Wild hummingbird in Cotapata
+    driveImage("1FZ7CDBUiMHGWfWIr5qRXLX16DVtlOS_G"), // Forest group expedition
+    driveImage("1_TWFNiQmqjFRoGS9T0K5SDGdh_rbhEGB"), // Trail walk with rangers
+    driveImage("1JA3vTMvFcYxLYMMenJQLmW96EkwAVrf7"), // Field monitoring & flora inspection
+    driveImage("1rThrYzBpl2p-n7hKLIdozA26fSYgY2_7"), // Patrol 4x4 truck team
+    driveImage("1oV-j4kS3tVNw9miEPszE2n2xCffltLmx"), // Field briefing in highlands
+  ],
+  rutaCafe: [
+    driveImage("1_gLdJqMzntZctnLGfE1bmn3Pto8P7unI"), // Fresh red coffee cherries in hands
+    driveImage("1D0A6qWRouHodPjYHX7AOiBu3GxJndS6G"), // Drying coffee beans in Yungas sun
+    driveImage("1o_lm_lq_lw3v-c_0q_lAHJKd769en0DT"), // Community group at Finca Shanti
+    driveImage("1cN-xDplsCPqi9Refmt5921hEEDOfva4T"), // Professional coffee cupping
+    driveImage("1J1x2bfEZyV_D2oUdjqh5ua29BhSOyKuP"), // Coffee washing process
+    driveImage("1gh-2FhSIeTiedvUOc83iM2AdVwkIFAoT"), // Coffee guide in plantation
+    driveImage("1xaWUcxJislbrFFG_KTCGoQOtZ3u_YHLL"), // Sun-dried cherries macro
+    driveImage("1Ow3GrXSQCBnSc5WNsT4KRoowMqBO6uFO"), // Coffee branch with ripe cherries
+    driveImage("1_ZkJcETevtShfOubwaUPGbnzQzOXo3ei"), // Group at coffee farm
+  ],
+  caminoMuerte: [
+    driveImage("16zEJcjyXUw0H4f6CUuF-E6Vvjtlh90Yn"), // Sea of clouds viewpoint in Yungas
+    driveImage("1_omtGr21f0eSJemnlFQYF7waVeOC1CJG"), // Misty waterfalls & Yungas cliffs
+    driveImage("1fbF-GM4gzIlfOJEmXMOIOKe1Bq6Zl0rD"), // Iconic cross & cliffside road
+    driveImage("10n5U0PBXgrNek6Vg2kLLsJbvHwuX8gyM"), // Trail under cliffside waterfall
+    driveImage("1GHCxBRPNgWMR8MJL2Ga54m79iYhdV1Eb"), // Canyon waterfalls
+    driveImage("1wYxlEog2qXZOBGxJ4AenAVzCacKvyWnF"), // Viewpoint over winding road
+    driveImage("1orAxRmBF9L9f5FExDncqGyZ40muQ-GBM"), // Group beneath waterfall
+  ],
+  charquini: [
+    driveImage("1H0-fDlc3ycQk62MnjKjDmxOgvzrgvfhj"), // Emerald Lagoon & glacier wall
+    driveImage("1kRzgjJj8xS7PH0A7OfJO25VrKRJxs7Hg"), // Bolivian flag at glacier
+    driveImage("169FJlIcc5UQmTbIdY_cLZkhfKYDiHJG4"), // Group jumping at Laguna Esmeralda
+    driveImage("1b9aYyHyUiEzlQ341UaajiJBlADVXB-Kt"), // Silhouette with flag & snow peaks
+    driveImage("1v_qw78XCvh_fuCnhHcAb0HWd5_Otj4iK"), // Group with Bolivian flag
+    driveImage("1cAcehGh3UeY45KaUdrZY9FP_mzFI3s3g"), // Summit viewpoint
+    driveImage("1O_PwX0hkUpBZils8a562i5-ketXWL0cp"), // Flag overlooking turquoise lagoon
+    driveImage("13eTx2-dwQtAnnCB0pMQI_K-LhjFpWKmq"), // Traveler on boulder by glacier
+  ],
+  copacabana: [
+    driveImage("15umsNWULTywO92g5F-AYtNIW9ynZLVRn"), // Aerial Copacabana bay
+    driveImage("1S7XqsgTceucgn1rMJOXTmMCydL46zRk9"), // Pilkokaina Inca Temple overlooking Titicaca
+    driveImage("1-r2UT_6sjGJxlbm_0yeDLAADLz3sDE5W"), // Boat cruising toward Cordillera Real
+    driveImage("1ama2pt1dz74IPRAigF8X6F21EnJW8IUn"), // Boat approaching Sun Island
+    driveImage("12VA2Ij8jAkXLJEukYioxkWsGpR4gGzpz"), // Breakfast overlooking Lake Titicaca
+    driveImage("1L-z4BfKJCLiJqU0kT_0GmssThXsYJJLY"), // Basilica of Copacabana
+    driveImage("186uYPvjMVjEZDw1iSllek8gbgj2ZPbVp"), // Sun Island agricultural terraces
+    driveImage("1vdn-j7J1oWdIvBiMDOfA0h1rzpmnDGQh"), // Inca trail ridge on Sun Island
+    driveImage("1uSzYKWjh5hrAEHluFn-1z-DMqchjhIqX"), // Sacred Fountain of the Inca
+    driveImage("1kldtXn4JamXA-TixaGqhn_0beSuEjZoM"), // Copacabana coastline vista
+  ],
+  tiwanaku: [
+    driveImage("1mFkcBH4SqUpw_TpkeOutsE34ljpHdVil"), // Kalasasaya Temple
+    driveImage("1o0VAu_9F0v-5IngzlSjCcaGtz4Bcne05"), // Gate of the Sun
+    driveImage("1yXen0H4zx511CVa5WfsNGQToxceUcRMg"), // Bennett Monolith in museum
+    driveImage("105h2Bmmw6ofRIePLhTKKIBOg19qi13Ru"), // Puma Punku carved stone blocks
+    driveImage("13l98UrBKC7TtWT1ulMVzOBi7jA5TPt0Z"), // Puma Punku ruins
+    driveImage("1AAFPMWiFZ2WWcYPeKwtOF2Jh9BnHfVp5"), // Ponce Monolith
+    driveImage("181v0oWRJJsfrl0etRUZ-oyOE6XC9Fh44"), // Ceramic museum artifacts
+    driveImage("1dlneieJRiuMM6zaHCzy7LVrklHJmkYTM"), // Gate of the Moon
+    driveImage("1TzV7HGFIKlWdw3YJHJyUo_PxrweuoiUn"), // Travelers at Tiwanaku sign
+  ],
+  valleAnimas: [
+    driveImage("1bcXSHS3OgldAgtlT7KrXHO3Hpm3jrh6a"), // Panoramic spires of Valle de las Ánimas
+    driveImage("1CmpfAUbg_l0FIb5zP2RJaabUqbZyaN37"), // Guide hiking between formations
+    driveImage("1FMRlJwbUPPEhWt8_7VgD21Kru0L9vJur"), // Canyon trail surrounded by spires
+    driveImage("1GHfFOt9JC4-U24ZM7pqiGcDIg5BQ7aun"), // Couple overlooking valley & La Paz
+    driveImage("1U6CbqTnm8t0nnLyZ2u03vrWPJzbatZKw"), // Vertical spire peaks
+  ],
+  huaynaPotosi: [
+    driveImage("1gUWnaLzCdnIpTITCgkIvgb2jgQrHZh6W"), // High-altitude glaciated peaks & alpine lake
+    driveImage("1ODimrMz9r9c6sFOvy4SvFDYTaDv0dIz_"), // Mountaineer facing Cordillera Real snow wall
+    driveImage("1zRmH19oeTJkawm5TzFkMyTG7ghX32kyi"), // Glacier terminus & rocky crest
+    driveImage("1SlphE4ghXawPT-Dt6qfYVjbBhL677x2o"), // High mountain ascent celebration
+  ],
+};
+
 export const BILINGUAL_EXPERIENCES: Record<"es" | "en", Experience[]> = {
   es: [
     {
       id: "senda-verde-conservacion",
-      title: "Santuario Senda Verde & Vida Silvestre",
-      subtitle: "Conexión directa con la fauna rescatada y el ecoturismo regenerativo",
+      title: "Explora Senda Verde + Cascada Katari",
+      subtitle: "Santuario de fauna rescatada (osos, felinos y aves) + sendero de mariposas",
       category: "conservacion",
-      duration: "2 Días / 1 Noche o Full Day",
+      duration: "Full Day (06:00 – 20:30)",
       difficulty: "Para toda la familia",
-      location: "Yungas, Coroico",
+      location: "Yungas, Yolosa & PN-ANMI Cotapata",
       altitude: "1,200 msnm",
-      image: "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1579202673506-ca3ce28943ef?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1535083783855-76ae62b2914e?q=80&w=1200&auto=format&fit=crop",
-      ],
+      image: GALLERY.sendaVerde[0],
+      images: GALLERY.sendaVerde,
+      videoDriveId: "1nUwg27b_FJM86vlne0pD2N4z_u5u1lBL",
       videoTestimonial: {
-        touristName: "Elena Rostova",
-        country: "Suiza",
-        quote: "Ver el cuidado a los osos jukumari y la selva de Senda Verde cambió mi forma de viajar. Jiwasa cuida cada detalle con un compromiso ético absoluto.",
-        videoThumbnail: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop",
+        touristName: "Viajeros Jiwasa Travel",
+        country: "Testimonios Reales",
+        quote:
+          "Conocer de cerca a los osos jukumari, jaguares y mariposas junto a guías tan comprometidos con la conservación transforma por completo la forma de viajar.",
+        videoThumbnail: driveImage("1wujeHVS5dyn7CsdpWaKr4zlL_ZG9T4gJ", 800),
+        videoDriveId: "1nUwg27b_FJM86vlne0pD2N4z_u5u1lBL",
+        videoDriveIds: [
+          "1nUwg27b_FJM86vlne0pD2N4z_u5u1lBL",
+          "1b-PxByrsppo-y9HBCHwS9GWh7iy1ILau",
+          "18BhTQ9GbMhZzTZDbg_n3iEv5EpskeAaO",
+          "11lGrZQK-7o0ulBdAn4HtjFpoIc97P_Zi",
+        ],
       },
-      description: "Una inmersión conmovedora en el principal refugio de fauna silvestre de Bolivia. Conoce de cerca la historia de aves, monos, osos de anteojos y otros animales rescatados del tráfico ilegal, mientras apoyas directamente su alimentación y cuidado.",
+      description:
+        "Una jornada inolvidable en el mayor refugio de vida silvestre de Bolivia. Visitamos las instalaciones del PN-ANMI Cotapata, disfrutamos un desayuno de cacao local, recorremos el sendero de mariposas hasta la Cascada Katari y realizamos el circuito completo de Senda Verde (Recorrido Básico + Osos Jukumari y Felinos) cerrando con una degustación de miel silvestre.",
       highlights: [
-        "Visita guiada por especialistas en conservación de fauna",
-        "Interpretación del impacto del tráfico ilegal de especies",
-        "Aporte económico directo a la manutención del santuario",
-        "Noche en la selva nubosa con sonidos de la naturaleza",
+        "Recorrido Básico + Área de Osos Jukumari y Felinos (jaguares, pumas, ocelotes)",
+        "Sendero de observación de mariposas (Morpho helenor, Diaethria 88) y Cascada Katari",
+        "Desayuno de cacao cultivado localmente y degustación de miel silvestre",
+        "Aporte económico directo a la manutención de animales rescatados del tráfico ilegal",
       ],
-      includes: ["Transporte privado desde La Paz", "Ingreso y pase al santuario", "Guía profesional certificado Jiwasa", "Alimentación completa consciente"],
+      includes: [
+        "Transporte turístico ida y vuelta desde Plaza Isabel la Católica",
+        "Ingreso a Senda Verde (Básico + Osos y Felinos) y Cascada Katari",
+        "Desayuno de cacao local, almuerzo y degustación de miel",
+        "Guía turístico Jiwasa, guía especializado de Senda Verde y souvenir",
+      ],
       featured: true,
     },
     {
-      id: "camino-de-la-muerte",
-      title: "Descenso en Bici: Camino de la Muerte & Yungas",
-      subtitle: "La ruta cicloturística más espectacular desde los Andes hasta la selva",
-      category: "aventura",
-      duration: "Full Day (12 horas)",
+      id: "vuelo-magico-mariposas",
+      title: "Tour de Mariposas: Vuelo Mágico",
+      subtitle: "Ecotrekking, mariposarios de Senda Verde y Cascadas de Cedro Mayo",
+      category: "conservacion",
+      duration: "Full Day (06:20 – 20:00)",
+      difficulty: "Para toda la familia",
+      location: "Yungas, Cedro Mayo & Senda Verde",
+      altitude: "1,200 – 1,800 msnm",
+      image: GALLERY.vueloMagico[0],
+      images: GALLERY.vueloMagico,
+      videoDriveId: "1hafT08hHg5F1Rn5bnCdFxqx36HbtIlIQ",
+      videoTestimonial: {
+        touristName: "Viajeros Vuelo Mágico",
+        country: "Testimonios Reales",
+        quote:
+          "Ver las mariposas Morpho azul posarse cerca de nosotros y aprender a identificarlas con guías de campo fue una experiencia mágica para toda la familia.",
+        videoThumbnail: driveImage("1xxqdjdnr2M0Y5gkHn2wNLt6hghhTncJ9", 800),
+        videoDriveId: "1hafT08hHg5F1Rn5bnCdFxqx36HbtIlIQ",
+        videoDriveIds: [
+          "1hafT08hHg5F1Rn5bnCdFxqx36HbtIlIQ",
+          "1ePPxkZo8IhAdO0vz88jNkGmfxq5Mxki7",
+          "1IojD_gKkqR3oliPzwJM9jUij-33CP0AS",
+        ],
+      },
+      description:
+        "Sumérgete en el fascinante universo de los lepidópteros del bosque nuboso. Visitamos el Mirador Cabeza del Inca, las Cascadas de Cedro Mayo junto a guías comunitarios y el área de resilvestración y mariposarios de Senda Verde, con equipo de campo, registro escrito de especies y fotografía profesional.",
+      highlights: [
+        "Visita a los mariposarios y área de resilvestración de Senda Verde",
+        "Ecotrekking por el sendero de registro de mariposas y Cascadas de Cedro Mayo",
+        "Guía escrita y equipo de observación para mariposas y aves silvestres",
+        "Desayuno con chocolate del lugar, almuerzo, refrigerio y fotografías profesionales",
+      ],
+      includes: [
+        "Transporte turístico desde Plaza del Estudiante",
+        "Ingresos a mariposarios de Senda Verde y sendero de Cedro Mayo",
+        "Guía acreditado, guía especializado y guía comunitario",
+        "Material de observación, guía escrita, comidas y fotos profesionales",
+      ],
+      featured: true,
+    },
+    {
+      id: "guardaparque-por-un-dia",
+      title: "Guardaparque por un Día — PN-ANMI Cotapata",
+      subtitle: "¡Guardianes por un día, defensores para siempre! Con el apoyo de SERNAP",
+      category: "conservacion",
+      duration: "Full Day (06:30 – 19:30)",
       difficulty: "Moderado",
-      location: "Cumbre Andina (4,700m) a Yolosa (1,200m)",
-      altitude: "4,700 a 1,200 msnm",
-      image: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1502680390469-be75c86b636f?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1517649763962-0c623266ddc0?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-      ],
+      location: "Parque Nacional ANMI Cotapata",
+      altitude: "2,200 – 4,600 msnm",
+      image: GALLERY.guardaparque[0],
+      images: GALLERY.guardaparque,
+      videoDriveId: "1Z3h2VfcuK0yCMneN1TBye9AzFuw5z7QQ",
       videoTestimonial: {
-        touristName: "Lucas Mendonça",
-        country: "Brasil",
-        quote: "El descenso más emocionante y seguro de mi vida. Los guías montañistas de Jiwasa te transmiten confianza total en cada curva.",
-        videoThumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop",
+        touristName: "Participantes Guardaparque",
+        country: "Testimonios Reales",
+        quote:
+          "Vestir el uniforme, patrullar las lagunas altas y el camino prehispánico Sillutinkara junto a los guardaparques de Cotapata nos llenó de respeto por quienes protegen nuestros parques.",
+        videoThumbnail: driveImage("1JGsS71sb7WRHnTtZHg3rghoT98yKVUbS", 800),
+        videoDriveId: "1Z3h2VfcuK0yCMneN1TBye9AzFuw5z7QQ",
+        videoDriveIds: [
+          "1Z3h2VfcuK0yCMneN1TBye9AzFuw5z7QQ",
+          "1lNyung0YZRsYGiARsMGgIh8UpvAx1mjz",
+        ],
       },
-      description: "Desciende más de 3,500 metros de desnivel en bicicleta de montaña por una de las calzadas más míticas del mundo. Cruza cascadas, curvas panorámicas y valles nubosos con equipo de protección de primera línea y vehículo de apoyo permanente.",
+      description:
+        "Experiencia única de conservación organizada por Jiwasa Travel con el apoyo oficial de SERNAP y el PN-ANMI Cotapata. Recibe vestimenta e identificación de guardaparque, aprende técnicas básicas de bombero forestal, cabuyería y primeros auxilios, y acompaña patrullajes reales de monitoreo de aves y flora en lagunas altoandinas y el camino prehispánico Sillutinkara.",
       highlights: [
-        "Descenso continuo de 64 km desde la nieve andina hasta el clima tropical",
-        "Bicicletas de doble suspensión de alta gama e indumentaria completa",
-        "Guías líderes con formación en primeros auxilios y rescate",
-        "Almuerzo buffet y descanso con piscina en hotel de Yolosa",
+        "Entrega de vestimenta e identificación oficial de Guardaparque por un Día",
+        "Prácticas básicas de bombero forestal, prevención de incendios y manejo de cuerdas",
+        "Patrullaje y monitoreo de aves en lagunas altas y bofedales de Cotapata",
+        "Recorrido interpretativo por el camino prehispánico Sillutinkara y plantas medicinales",
       ],
-      includes: ["Bicicleta profesional doble suspensión", "Equipo de seguridad (casco integral, rodilleras, guantes)", "Vehículo de apoyo escolta", "Almuerzo y seguro de aventura"],
+      includes: [
+        "Transporte La Paz – PN-ANMI Cotapata – La Paz",
+        "Vestimenta e identificación como guardaparque + equipo de campo (radios, mapas)",
+        "Desayuno en campamento La Cumbre e ingresos al Parque Nacional",
+        "Patrullaje conjunto con guardaparques SERNAP, guía acreditado y souvenir ecológico",
+      ],
       featured: true,
     },
     {
-      id: "copacabana-isla-del-sol",
-      title: "Copacabana, Isla del Sol & Lago Sagrado Titicaca",
-      subtitle: "Cuna mística andina, calzadas de piedra y comunidades lacustres",
+      id: "ruta-del-cafe-yungas",
+      title: "Ruta del Café: Del Cafetal al Corazón",
+      subtitle: "Recorrido por las 8 áreas del café de especialidad en Finca Shanti",
       category: "cultura",
-      duration: "2 Días / 1 Noche o Full Day",
+      duration: "Full Day (06:15 – 21:00)",
       difficulty: "Fácil",
-      location: "Lago Titicaca, Copacabana",
-      altitude: "3,812 msnm",
-      image: "https://images.unsplash.com/photo-1589556264800-08ae9e129a8c?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1589556264800-08ae9e129a8c?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
-      ],
+      location: "Yungas — Finca Shanti & Chuspipata",
+      altitude: "1,400 – 1,800 msnm",
+      image: GALLERY.rutaCafe[0],
+      images: GALLERY.rutaCafe,
+      videoDriveId: "1BmYfyDudHhFHLjS--YCMd9S4qOXpaOpZ",
       videoTestimonial: {
-        touristName: "Marie Dubois",
-        country: "Francia",
-        quote: "Navegar el Titicaca y caminar sobre las terrazas incas de la Isla del Sol al atardecer fue inolvidable. El respeto cultural de Jiwasa es admirable.",
-        videoThumbnail: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600&auto=format&fit=crop",
+        touristName: "Viajeros Ruta del Café",
+        country: "Testimonios Reales",
+        quote:
+          "Desde los viveros hasta el tostado artesanal y la cata profesional en Finca Shanti: un recorrido lleno de aroma, aprendizaje y calidez comunitaria.",
+        videoThumbnail: driveImage("1_gLdJqMzntZctnLGfE1bmn3Pto8P7unI", 800),
+        videoDriveId: "1BmYfyDudHhFHLjS--YCMd9S4qOXpaOpZ",
+        videoDriveIds: [
+          "1BmYfyDudHhFHLjS--YCMd9S4qOXpaOpZ",
+          "14J8hCs_tP6OuLkVkbwDV7kw0GZ-UdK5o",
+        ],
       },
-      description: "Conecta con el lago navegable más alto del planeta. Navega en lancha privada hacia la Isla del Sol, cuna mitológica de los Incas, recorre las terrazas agrícolas ancestrales y convive con comunidades aymaras que conservan sus tradiciones vivas.",
+      description:
+        "Descubre el origen del premiado café de altura boliviano en una jornada todo incluido. Desde el Mirador Cabeza del Inca descendemos a Finca Shanti para recorrer las ocho áreas del proceso cafetero: viveros, cafetales, prebeneficiado, secado solar, tostado, envasado y cata guiada, finalizando en el Mirador de Chuspipata.",
       highlights: [
-        "Navegación lacustre privada hacia la mítica Isla del Sol",
-        "Visita al Templo de Pilkokaina y la Fuente Sagrada del Inca",
-        "Atardecer sobre las aguas azul zafiro del Titicaca",
-        "Apoyo directo a la economía comunitaria de Yumani",
+        "Recorrido guiado por las 8 áreas productivas del café en Finca Shanti",
+        "Participación en el proceso de beneficiado, carpa de secado y tostado",
+        "Sesión profesional de cata y degustación de café de especialidad",
+        "Paradas panorámicas en Mirador Cabeza del Inca y Mirador de Chuspipata",
       ],
-      includes: ["Transporte turístico La Paz - Copacabana", "Lancha privada lacustre", "Hospedaje con vista al lago", "Guía local bilingüe y entradas comunitarias"],
+      includes: [
+        "Transporte turístico ida y vuelta desde Plaza Isabel la Católica",
+        "Ticket de ingreso a Finca Shanti y recorrido por las 8 áreas",
+        "Desayuno, almuerzo, degustación de café y souvenir",
+        "Guía especializado en café, guía turístico y botiquín de primeros auxilios",
+      ],
       featured: true,
     },
     {
@@ -235,533 +409,478 @@ export const BILINGUAL_EXPERIENCES: Record<"es" | "en", Experience[]> = {
       duration: "Full Day (8 horas)",
       difficulty: "Moderado",
       location: "Cordillera Real, La Paz",
-      altitude: "4,700 a 5,000 msnm",
-      image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Carlos Arismendi",
-        country: "Colombia",
-        quote: "Llegar a la Laguna Esmeralda al pie del glaciar con auténticos montañistas me dio total seguridad con la altitud. Un paisaje de otro planeta.",
-        videoThumbnail: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "Una de las joyas glaciares más accesibles de los Andes bolivianos. Camina junto a guías montañistas hasta la deslumbrante Laguna Esmeralda, situada bajo los seracs de hielo del Nevado Charquini (5,390m), con vistas privilegiadas del Huayna Potosí.",
+      altitude: "4,700 – 5,050 msnm",
+      image: GALLERY.charquini[0],
+      images: GALLERY.charquini,
+      description:
+        "Una de las joyas glaciares más espectaculares y accesibles de los Andes bolivianos. Acompañado por nuestros guías montañistas con trayectoria desde 2016, camina hasta la deslumbrante Laguna Esmeralda al pie de las paredes de hielo del Nevado Charquini (5,390 m).",
       highlights: [
-        "Aproximación a pie de glaciar a casi 5,000 metros de altitud",
-        "Vistas panorámicas de 360° del macizo de la Cordillera Real",
-        "Instrucción en aclimatación y ritmo de paso en altura",
-        "Ideal para iniciarse en el trekking de alta montaña",
+        "Aproximación a pie de glaciar a más de 5,000 metros sobre el nivel del mar",
+        "Vistas panorámicas de 360° de la Cordillera Real y el Huayna Potosí",
+        "Ritmo de aclimatación controlado y supervisión de guías montañistas",
+        "Fotografías inolvidables junto a la laguna glaciar turquesa",
       ],
-      includes: ["Transporte 4x4 de montaña", "Guía montañista certificado", "Bastones de trekking y botiquín con oxígeno", "Almuerzo caliente en campamento"],
+      includes: [
+        "Transporte privado de montaña ida y vuelta",
+        "Guía montañista acreditado Jiwasa Travel",
+        "Bastones de trekking, botiquín de alta montaña y oxígeno",
+        "Snack de altura, hidratación y acompañamiento fotográfico",
+      ],
       featured: true,
     },
     {
+      id: "camino-de-la-muerte",
+      title: "Camino de la Muerte & Cascadas de los Yungas",
+      subtitle: "Miradores entre nubes, cascadas de montaña y la ruta más icónica de Bolivia",
+      category: "aventura",
+      duration: "Full Day (12 horas)",
+      difficulty: "Moderado",
+      location: "La Cumbre (4,700 m) a Yolosa (1,200 m)",
+      altitude: "4,700 a 1,200 msnm",
+      image: GALLERY.caminoMuerte[0],
+      images: GALLERY.caminoMuerte,
+      description:
+        "Recorre la legendaria transición ecológica desde las cumbres andinas hasta el bosque nuboso subtropical de los Yungas. Cruza cascadas que caen sobre la pared de roca, miradores sobre un mar de nubes y la mítica carretera de los Yungas con logística de seguridad completa.",
+      highlights: [
+        "Descenso panorámico desde los Andes hasta la exuberante selva de Yungas",
+        "Cruce por cascadas naturales y miradores sobre el mar de nubes",
+        "Guías líderes capacitados en primeros auxilios y seguridad de ruta",
+        "Vehículo de apoyo permanente y paradas fotográficas estratégicas",
+      ],
+      includes: [
+        "Transporte turístico y vehículo de apoyo escolta",
+        "Guía acreditado especializado en aventura",
+        "Equipo de seguridad completo según modalidad (biking o trekking panorámico)",
+        "Alimentación completa y botiquín de primeros auxilios",
+      ],
+    },
+    {
+      id: "copacabana-isla-del-sol",
+      title: "Copacabana + Isla del Sol (Lago Titicaca)",
+      subtitle: "Navegación lacustre, Pilkokaina, Escalinatas del Inca y comunidad Yumani",
+      category: "cultura",
+      duration: "Full Day o 2 Días / 1 Noche",
+      difficulty: "Fácil",
+      location: "Copacabana & Lago Titicaca",
+      altitude: "3,812 msnm",
+      image: GALLERY.copacabana[0],
+      images: GALLERY.copacabana,
+      description:
+        "Conecta con el lago navegable más alto del mundo en modalidad Full Day (07:30 – 21:30) o 2 Días / 1 Noche. Cruzamos el Estrecho de Tiquina, visitamos la Basílica de la Virgen de Copacabana y navegamos hacia la sagrada Isla del Sol para recorrer el Templo de Pilkokaina, las Escalinatas del Inca y la Fuente de la Juventud.",
+      highlights: [
+        "Navegación lacustre hacia las Islas Flotantes y la mítica Isla del Sol",
+        "Visita al Templo de Pilkokaina, Escalinatas del Inca y Fuente de la Juventud",
+        "Recorrido por la Basílica de Copacabana y miradores del Lago Titicaca",
+        "Opción de hospedaje en la Isla del Sol con amanecer frente a la Cordillera Real",
+      ],
+      includes: [
+        "Transporte terrestre (La Paz – Copacabana – La Paz) y paso Estrecho de Tiquina",
+        "Transporte lacustre a Isla del Sol e ingreso comunitario",
+        "Desayuno, almuerzo (y cena + hospedaje en modalidad 2D/1N)",
+        "Guía profesional acreditado, souvenirs, fotografías y videos",
+      ],
+      featured: true,
+    },
+    {
+      id: "tiwanaku-arqueologico",
+      title: "Sitio Arqueológico de Tiwanaku & Puma Punku",
+      subtitle: "Puerta del Sol, Templo de Kalasasaya, Monolito Bennett y museos líticos",
+      category: "cultura",
+      duration: "Full Day (07:30 – 18:00)",
+      difficulty: "Fácil",
+      location: "Tiwanaku, Altiplano de La Paz",
+      altitude: "3,850 msnm",
+      image: GALLERY.tiwanaku[0],
+      images: GALLERY.tiwanaku,
+      description:
+        "Viaja a la capital espiritual y política de una de las civilizaciones preincaicas más avanzadas de América. Recorremos el complejo monumental de Kalasasaya, la Puerta del Sol, la Puerta de la Luna, los misteriosos bloques megalíticos de Puma Punku y los museos Lítico y Cerámico.",
+      highlights: [
+        "Interpretación histórica en el Templo de Kalasasaya y Templete Semisubterráneo",
+        "Visita a la emblemática Puerta del Sol y la Puerta de la Luna",
+        "Exploración de la ingeniería megalítica de Puma Punku",
+        "Recorrido por el Museo Lítico (Monolito Bennett) y Museo Cerámico",
+      ],
+      includes: [
+        "Transporte terrestre ida y vuelta desde La Paz",
+        "Guía de turismo acreditado especialista en arqueología andina",
+        "Desayuno y almuerzo tradicional en Tiwanaku",
+        "Acompañamiento personalizado durante todo el circuito",
+      ],
+    },
+    {
       id: "valle-animas-palca",
-      title: "Valle de las Ánimas & Cañón de Palca",
-      subtitle: "Agujas geológicas colosales y laberintos de arcilla andina",
+      title: "Valle de las Ánimas & Miradores Andinos",
+      subtitle: "Colosales agujas geológicas de arcilla con vistas panorámicas de La Paz",
       category: "naturaleza",
       duration: "Half Day o Full Day",
       difficulty: "Fácil",
       location: "Sur de La Paz / Palca",
-      altitude: "3,600 a 4,000 msnm",
-      image: "https://images.unsplash.com/photo-1589556264800-08ae9e129a8c?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1589556264800-08ae9e129a8c?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Sarah Jenkins",
-        country: "Reino Unido",
-        quote: "Las agujas geológicas parecen castillos de arena gigantes con el Illimani de fondo. La explicación sobre la erosión y la energía del lugar fue brillante.",
-        videoThumbnail: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "Recorre una de las formaciones geológicas más sobrecogedoras del continente. Entre gigantescas torres góticas de arcilla erosionadas por milenios, disfrutarás de la mejor vista del nevado Illimani y descenderás por el impresionante Cañón de Palca.",
+      altitude: "3,600 – 4,000 msnm",
+      image: GALLERY.valleAnimas[0],
+      images: GALLERY.valleAnimas,
+      description:
+        "Adéntrate en un laberinto natural de agujas y farallones erosionados durante milenios a pocos minutos de La Paz. Caminamos por senderos fotográficos entre torres naturales de decenas de metros con miradores privilegiados hacia el Illimani y los valles del sur.",
       highlights: [
-        "Caminata fotográfica entre farallones y agujas de 100m de altura",
-        "Miradores naturales del Nevado Illimani (6,438 msnm)",
-        "Travesía del cañón rojo de Palca con pozas naturales",
-        "A poca distancia del centro de La Paz",
+        "Caminata entre monumentales agujas geológicas y quebradas andinas",
+        "Miradores fotográficos hacia la cuenca de La Paz y el Nevado Illimani",
+        "Interpretación geológica y botánica de la flora nativa de altura",
+        "Ruta ideal para aclimatación previa a montañas más altas",
       ],
-      includes: ["Transporte privado", "Guía profesional Jiwasa", "Snack energizante e hidratación", "Entradas comunitarias locales"],
+      includes: [
+        "Transporte privado ida y vuelta",
+        "Guía acreditado Jiwasa Travel",
+        "Snack energizante e hidratación",
+        "Ingresos locales y registro fotográfico",
+      ],
     },
     {
-      id: "ruta-del-cafe-yungas",
-      title: "Ruta del Café de Altura & Comunidades de Yungas",
-      subtitle: "Ecoturismo comunitario, café bajo sombra y biodiversidad",
-      category: "cultura",
-      duration: "2 Días / 1 Noche",
-      difficulty: "Fácil",
-      location: "Caranavi / Taipiplaya",
-      altitude: "1,200 a 1,600 msnm",
-      image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Joaquín Rivera",
-        country: "Chile",
-        quote: "Dormir en la finca con las familias productoras, cosechar café en la selva y tostarlo en fogón fue una de las mejores experiencias humanas que he tenido.",
-        videoThumbnail: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "Comparte con familias campesinas que cultivan café de especialidad bajo sombra protegiendo el bosque nativo. Aprende sobre el proceso de cosecha, despulpado, tostado artesanal y degusta uno de los cafés más premiados del mundo.",
-      highlights: [
-        "Hospedaje en casas rurales de familias comunitarias",
-        "Cosecha vivencial y tostado en fogón tradicional",
-        "Impacto económico directo en economías locales",
-        "Senderos de agrobiodiversidad y pozas naturales de río",
-      ],
-      includes: ["Alojamiento comunitario", "Todas las comidas tradicionales", "Talleres con caficultores locales", "Guía acompañante Jiwasa"],
-    },
-    {
-      id: "takesi-inca-trail",
-      title: "Camino Precolombino Takesi & Cotapata",
-      subtitle: "Del altiplano andino a la selva subtropical por calzadas incas",
+      id: "huayna-potosi-cumbre",
+      title: "Ascenso al Huayna Potosí (6,088 msnm)",
+      subtitle: "Alta montaña técnica con refugios, equipo completo UIAA y guías montañistas",
       category: "aventura",
-      duration: "2 a 3 Días",
-      difficulty: "Moderado",
-      location: "Cordillera Real a Yungas",
-      altitude: "4,600 a 1,800 msnm",
-      image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Markus Schneider",
-        country: "Alemania",
-        quote: "Cruzar la cordillera a más de 4,600m y terminar en la selva verde sobre caminos incas milenarios fue asombroso. La logística de Jiwasa fue perfecta.",
-        videoThumbnail: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "Una de las rutas de senderismo más icónicas de Sudamérica. Comenzamos sobre los 4,600 msnm cruzando la cordillera por caminos de piedra inca perfectamente conservados y descendemos hasta la exuberante selva de Yungas.",
-      highlights: [
-        "Transición ecológica radical: desde nieves andinas hasta selva nubosa",
-        "Calzadas empedradas precolombinas milenarias",
-        "Campamento bajo las estrellas andinas",
-        "Guiado por montañistas con experiencia desde 2016",
-      ],
-      includes: ["Logística completa y porteadores", "Carpas de alta montaña y equipo de cocina", "Guía de montaña certificado", "Botiquín y oxígeno de seguridad"],
-    },
-    {
-      id: "parque-cotapata-mariposas",
-      title: "Parque Nacional Cotapata: Mariposas & Abejas Nativas",
-      subtitle: "Ecoturismo educativo en el corazón de los bosques de niebla",
-      category: "conservacion",
-      duration: "Full Day (8 horas)",
-      difficulty: "Fácil",
-      location: "Parque Nacional Cotapata",
-      altitude: "1,800 a 2,600 msnm",
-      image: "https://images.unsplash.com/photo-1535083783855-76ae62b2914e?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1535083783855-76ae62b2914e?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Diego Morales",
-        country: "Bolivia",
-        quote: "Llevé a mis hijos y quedaron fascinados con las abejas nativas sin aguijón y las orquídeas silvestres. Una operadora boliviana ejemplar.",
-        videoThumbnail: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "Descubre el microcosmos fascinante de los Yungas paceños. Exploraremos los senderos del Parque Nacional Cotapata en busca de mariposas endémicas, orquídeas silvestres y el increíble universo de las abejas meliponas nativas sin aguijón.",
-      highlights: [
-        "Taller de observación e identificación de mariposas vivas",
-        "Encuentro con meliponicultores locales y cata de miel silvestre",
-        "Caminata suave por senderos ecológicos interpretativos",
-        "Ideal para familias y amantes de la macrofotografía",
-      ],
-      includes: ["Transporte ida y vuelta", "Guía biólogo/naturalista", "Equipo de observación (lupas, guías de campo)", "Snack ecológico y almuerzo campestre"],
-      featured: true,
-    },
-    {
-      id: "birdwatching-yungas",
-      title: "Ruta de Aves de Montaña y Selva Nubosa",
-      subtitle: "Birdwatching especializado con expertos locales en Zongo y Cotapata",
-      category: "naturaleza",
-      duration: "Full Day o 2 Días",
-      difficulty: "Fácil",
-      location: "Yungas y Valle de Zongo",
-      altitude: "1,500 a 3,000 msnm",
-      image: "https://images.unsplash.com/photo-1444464666168-49d633b86797?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1444464666168-49d633b86797?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1535083783855-76ae62b2914e?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "David Miller",
-        country: "Estados Unidos",
-        quote: "Registramos más de 55 especies de aves en un solo día con telescopios de alta gama. El conocimiento ornitológico del equipo de Jiwasa es sobresaliente.",
-        videoThumbnail: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "Bolivia es uno de los países con mayor diversidad de aves del planeta. En esta experiencia recorremos pisos altitudinales específicos para avistar colibríes de montaña, tangaras multicolores, quetzales andinos y tucanes.",
-      highlights: [
-        "Avistamiento de más de 60 especies potenciales en una jornada",
-        "Uso de telescopios de alta definición y playback ético",
-        "Guías ornitológicos con lista de chequeo digital (eBird)",
-        "Puntos estratégicos de observación al amanecer",
-      ],
-      includes: ["Transporte especializado", "Telescopio y binoculares de apoyo", "Desayuno de campo al amanecer", "Lista de aves ilustrada"],
-    },
-    {
-      id: "escalada-aventura-cordillera",
-      title: "Iniciación al Montañismo & Escalada en Roca",
-      subtitle: "Aprende de auténticos montañistas técnicas de progresión en Peñas",
-      category: "aventura",
-      duration: "Full Day (8 horas)",
+      duration: "2 Días / 1 Noche (o 3D/2N)",
       difficulty: "Desafiante",
-      location: "Peñas / Farallones de La Paz",
-      altitude: "3,900 a 4,200 msnm",
-      image: "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Andrés Vaca",
-        country: "Bolivia",
-        quote: "Nacieron como montañistas en 2016 y se nota en la seguridad que transmiten. Me sentí completamente respaldado en cada metro de la pared.",
-        videoThumbnail: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "Nacimos como un equipo de montañistas en 2016 y te compartimos esa pasión. Vive una jornada de escalada en roca en los mejores farallones naturales de La Paz, con instrucción técnica, nudos, rappel y respeto por la roca.",
+      location: "Cordillera Real — Huayna Potosí",
+      altitude: "4,700 a 6,088 msnm",
+      image: GALLERY.huaynaPotosi[0],
+      images: GALLERY.huaynaPotosi,
+      description:
+        "Alcanza la cumbre de uno de los seismiles más emblemáticos de los Andes acompañado por el equipo montañista fundador de Jiwasa Travel. Partimos desde nuestra oficina hacia Campo Base (4,700 m) y ascendemos a Campo Alto (5,130 m) para iniciar el ataque a cumbre a medianoche y contemplar el amanecer a 6,088 metros.",
       highlights: [
-        "Instrucción técnica por guías montañistas certificados",
-        "Equipo homologado de escalada (arnés, casco, cuerdas)",
-        "Vistas panorámicas inigualables de la Cordillera Real",
-        "Superación personal y contacto con la geología andina",
+        "Cumbre de alta montaña a 6,088 msnm al amanecer (aprox. 06:00 AM)",
+        "Pernocte y comidas completas en Refugio Base y Campo Alto",
+        "Equipo técnico completo incluido: grampones, piolet, arnés, botas plásticas y casco",
+        "Protocolo de seguridad con radios UHF-VHF, botiquín de altura y oxígeno",
       ],
-      includes: ["Equipo técnico completo de escalada", "Instructores certificados UIAA", "Transporte privado", "Snack energético y seguro de actividad"],
+      includes: [
+        "Transporte ida y vuelta desde oficina Jiwasa (08:30 AM)",
+        "Todas las comidas en la montaña y hospedaje en Refugio Base y Campo Alto",
+        "Equipo de escalada completo (grampones, arnés, botas, piolet, casco, ropa técnica)",
+        "Guía profesional de alta montaña + equipo de seguridad (radios y oxígeno)",
+      ],
     },
   ],
   en: [
     {
       id: "senda-verde-conservacion",
-      title: "Senda Verde Wildlife Sanctuary & Conservation",
-      subtitle: "Direct encounter with rescued wildlife and regenerative ecotourism",
+      title: "Explore Senda Verde + Katari Waterfall",
+      subtitle: "Rescued wildlife sanctuary (bears, wild cats & birds) + butterfly trail",
       category: "conservacion",
-      duration: "2 Days / 1 Night or Full Day",
+      duration: "Full Day (06:00 – 20:30)",
       difficulty: "Para toda la familia",
-      location: "Yungas, Coroico",
+      location: "Yungas, Yolosa & Cotapata National Park",
       altitude: "1,200m ASL",
-      image: "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1579202673506-ca3ce28943ef?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1535083783855-76ae62b2914e?q=80&w=1200&auto=format&fit=crop",
-      ],
+      image: GALLERY.sendaVerde[0],
+      images: GALLERY.sendaVerde,
+      videoDriveId: "1nUwg27b_FJM86vlne0pD2N4z_u5u1lBL",
       videoTestimonial: {
-        touristName: "Elena Rostova",
-        country: "Switzerland",
-        quote: "Witnessing the care for rescued Andean bears and the lush forest at Senda Verde transformed how I view travel. Jiwasa cares for every detail.",
-        videoThumbnail: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop",
+        touristName: "Jiwasa Travel Guests",
+        country: "Real Video Testimonials",
+        quote:
+          "Meeting rescued Andean bears, jaguars, and cloud forest butterflies alongside guides deeply dedicated to conservation completely transforms how you travel.",
+        videoThumbnail: driveImage("1wujeHVS5dyn7CsdpWaKr4zlL_ZG9T4gJ", 800),
+        videoDriveId: "1nUwg27b_FJM86vlne0pD2N4z_u5u1lBL",
+        videoDriveIds: [
+          "1nUwg27b_FJM86vlne0pD2N4z_u5u1lBL",
+          "1b-PxByrsppo-y9HBCHwS9GWh7iy1ILau",
+          "18BhTQ9GbMhZzTZDbg_n3iEv5EpskeAaO",
+          "11lGrZQK-7o0ulBdAn4HtjFpoIc97P_Zi",
+        ],
       },
-      description: "A profound, heartwarming immersion into Bolivia's premier wildlife sanctuary. Meet rescued Andean bears, spider monkeys, toucans, and wildlife saved from the illegal pet trade, while directly funding their daily veterinary care and food.",
+      description:
+        "An unforgettable day inside Bolivia's premier wildlife refuge. Visit Cotapata National Park headquarters, enjoy a locally grown cacao breakfast, hike the butterfly observation trail to Katari Waterfall, and experience the complete Senda Verde circuit (Basic + Andean Bears & Felines) ending with wild honey tasting.",
       highlights: [
-        "Private tour with certified wildlife conservation specialists",
-        "Educational interpretation on counter-trafficking efforts",
-        "Direct financial contribution to sanctuary animal sustenance",
-        "Overnight stay immersed in cloud forest nature soundscapes",
+        "Basic Tour + Andean Spectacled Bears & Wild Cats circuit (jaguars, pumas, ocelots)",
+        "Guided butterfly trail (Blue Morpho, 88 butterfly) & Katari Waterfall",
+        "Locally harvested cacao breakfast & wild native honey tasting",
+        "Direct funding toward daily care for animals rescued from illegal trafficking",
       ],
-      includes: ["Private transportation from La Paz", "All sanctuary entrance & conservation passes", "Certified Jiwasa expedition guide", "Mindful complete local meals"],
+      includes: [
+        "Round-trip tourist transport from Plaza Isabel la Católica",
+        "Senda Verde entrance (Basic + Bears & Felines) & Katari Waterfall pass",
+        "Local cacao breakfast, lunch & honey tasting",
+        "Certified Jiwasa guide, Senda Verde wildlife specialist & souvenir",
+      ],
+      featured: true,
+    },
+    {
+      id: "vuelo-magico-mariposas",
+      title: "Butterfly Tour: Magical Flight (Vuelo Mágico)",
+      subtitle: "Ecotrekking, Senda Verde butterfly houses & Cedro Mayo waterfalls",
+      category: "conservacion",
+      duration: "Full Day (06:20 – 20:00)",
+      difficulty: "Para toda la familia",
+      location: "Yungas, Cedro Mayo & Senda Verde",
+      altitude: "1,200 – 1,800m ASL",
+      image: GALLERY.vueloMagico[0],
+      images: GALLERY.vueloMagico,
+      videoDriveId: "1hafT08hHg5F1Rn5bnCdFxqx36HbtIlIQ",
+      videoTestimonial: {
+        touristName: "Magical Flight Guests",
+        country: "Real Video Testimonials",
+        quote:
+          "Watching iridescent Blue Morpho butterflies land gently near us and learning to log species with field guides was pure magic for the entire family.",
+        videoThumbnail: driveImage("1xxqdjdnr2M0Y5gkHn2wNLt6hghhTncJ9", 800),
+        videoDriveId: "1hafT08hHg5F1Rn5bnCdFxqx36HbtIlIQ",
+        videoDriveIds: [
+          "1hafT08hHg5F1Rn5bnCdFxqx36HbtIlIQ",
+          "1ePPxkZo8IhAdO0vz88jNkGmfxq5Mxki7",
+          "1IojD_gKkqR3oliPzwJM9jUij-33CP0AS",
+        ],
+      },
+      description:
+        "Step into the colorful microcosm of Bolivia's montane cloud forest. Visit Cabeza del Inca viewpoint, hike to Cedro Mayo Waterfalls with community guides, and explore Senda Verde's rewilding area and butterfly sanctuaries equipped with field checklists and professional photography.",
+      highlights: [
+        "Guided visit to Senda Verde butterfly sanctuaries & rewilding forest",
+        "Ecotrekking along butterfly logging trails & Cedro Mayo waterfalls",
+        "Printed field checklists & observation tools for butterflies and birds",
+        "Local hot chocolate breakfast, lunch, trail snack & professional photos",
+      ],
+      includes: [
+        "Round-trip transport from Plaza del Estudiante",
+        "Senda Verde butterfly sanctuary & Cedro Mayo trail entrance fees",
+        "Accredited guide, Senda Verde specialist & local community guide",
+        "Observation gear, printed species guides, meals & professional photography",
+      ],
+      featured: true,
+    },
+    {
+      id: "guardaparque-por-un-dia",
+      title: "Park Ranger for a Day — Cotapata National Park",
+      subtitle: "Guardians for a day, defenders forever! Supported by SERNAP",
+      category: "conservacion",
+      duration: "Full Day (06:30 – 19:30)",
+      difficulty: "Moderado",
+      location: "Cotapata National Park (PN-ANMI)",
+      altitude: "2,200 – 4,600m ASL",
+      image: GALLERY.guardaparque[0],
+      images: GALLERY.guardaparque,
+      videoDriveId: "1Z3h2VfcuK0yCMneN1TBye9AzFuw5z7QQ",
+      videoTestimonial: {
+        touristName: "Park Ranger Participants",
+        country: "Real Video Testimonials",
+        quote:
+          "Wearing the ranger vest and patrolling the alpine lagoons and Sillutinkara pre-Hispanic trail alongside Cotapata's park rangers gave us profound respect for conservation.",
+        videoThumbnail: driveImage("1JGsS71sb7WRHnTtZHg3rghoT98yKVUbS", 800),
+        videoDriveId: "1Z3h2VfcuK0yCMneN1TBye9AzFuw5z7QQ",
+        videoDriveIds: [
+          "1Z3h2VfcuK0yCMneN1TBye9AzFuw5z7QQ",
+          "1lNyung0YZRsYGiARsMGgIh8UpvAx1mjz",
+        ],
+      },
+      description:
+        "A one-of-a-kind conservation program organized by Jiwasa Travel with official support from SERNAP and Cotapata National Park. Receive ranger apparel and credentials, train in basic forest fire prevention, ropework, and first aid, and join real wildlife monitoring patrols across highland wetlands and the pre-Hispanic Sillutinkara trail.",
+      highlights: [
+        "Official Park Ranger for a Day uniform, credentials & field gear",
+        "Basic forest firefighting, first aid & technical ropework workshops",
+        "Bird & wildlife monitoring patrol across Cotapata alpine lagoons",
+        "Guided medicinal plants & patrol walk along pre-Hispanic Sillutinkara trail",
+      ],
+      includes: [
+        "Round-trip transport La Paz – Cotapata National Park – La Paz",
+        "Park ranger vest, ID & field materials (radios, maps, field logs)",
+        "Breakfast at La Cumbre ranger camp & park entrance passes",
+        "Joint patrol with SERNAP park rangers, accredited guide & eco-souvenir",
+      ],
+      featured: true,
+    },
+    {
+      id: "ruta-del-cafe-yungas",
+      title: "Coffee Route: From Plantation to Heart",
+      subtitle: "8-stage specialty coffee tour at Finca Shanti in the Bolivian Yungas",
+      category: "cultura",
+      duration: "Full Day (06:15 – 21:00)",
+      difficulty: "Fácil",
+      location: "Yungas — Finca Shanti & Chuspipata",
+      altitude: "1,400 – 1,800m ASL",
+      image: GALLERY.rutaCafe[0],
+      images: GALLERY.rutaCafe,
+      videoDriveId: "1BmYfyDudHhFHLjS--YCMd9S4qOXpaOpZ",
+      videoTestimonial: {
+        touristName: "Coffee Route Guests",
+        country: "Real Video Testimonials",
+        quote:
+          "From mountain nurseries to wood-fire roasting and professional cupping at Finca Shanti — an inspiring day rich in aroma, learning, and community warmth.",
+        videoThumbnail: driveImage("1_gLdJqMzntZctnLGfE1bmn3Pto8P7unI", 800),
+        videoDriveId: "1BmYfyDudHhFHLjS--YCMd9S4qOXpaOpZ",
+        videoDriveIds: [
+          "1BmYfyDudHhFHLjS--YCMd9S4qOXpaOpZ",
+          "14J8hCs_tP6OuLkVkbwDV7kw0GZ-UdK5o",
+        ],
+      },
+      description:
+        "Discover the origin of Bolivia's award-winning high-altitude coffee on an all-inclusive day expedition. Descend past Cabeza del Inca viewpoint to Finca Shanti and walk all eight stages of specialty coffee production — nurseries, harvesting, washing, solar drying, roasting, packaging, and cupping — finishing at Chuspipata viewpoint.",
+      highlights: [
+        "Guided walk across all 8 specialty coffee production areas at Finca Shanti",
+        "Hands-on pulping, solar drying beds & artisanal roasting",
+        "Professional coffee cupping & specialty tasting session",
+        "Scenic stops at Cabeza del Inca & Chuspipata cloud forest viewpoints",
+      ],
+      includes: [
+        "Round-trip tourist transport from Plaza Isabel la Católica",
+        "Finca Shanti entrance & full 8-stage guided coffee circuit",
+        "Breakfast, farm lunch, coffee cupping & souvenir",
+        "Specialty coffee guide, accredited tour guide & first-aid kit",
+      ],
+      featured: true,
+    },
+    {
+      id: "charquini-laguna-esmeralda",
+      title: "Mount Charquini & Emerald Glacier Lagoon",
+      subtitle: "Millenary Andean glaciers and turquoise lagoons in Cordillera Real",
+      category: "aventura",
+      duration: "Full Day (8 hours)",
+      difficulty: "Moderado",
+      location: "Cordillera Real, La Paz",
+      altitude: "4,700 – 5,050m ASL",
+      image: GALLERY.charquini[0],
+      images: GALLERY.charquini,
+      description:
+        "One of Bolivia's most awe-inspiring high-altitude glacial hikes. Accompanied by veteran mountaineers guiding since 2016, trek to the striking turquoise Emerald Lagoon right below the hanging glacier walls of Mount Charquini (5,390m).",
+      highlights: [
+        "High-altitude glacier trek reaching over 5,000 meters above sea level",
+        "360° panoramic vistas of the Cordillera Real & Huayna Potosí",
+        "Controlled acclimatization pace led by certified mountain guides",
+        "Unforgettable photography along the turquoise glacial waters",
+      ],
+      includes: [
+        "Private round-trip mountain transportation",
+        "Certified Jiwasa Travel mountain guide",
+        "Trekking poles, wilderness first-aid kit & emergency oxygen",
+        "Trail snack, hydration & expedition photography",
+      ],
       featured: true,
     },
     {
       id: "camino-de-la-muerte",
-      title: "Death Road Mountain Bike Descent & Yungas",
-      subtitle: "The world-famous cycling descent from glaciated Andes to subtropical valleys",
+      title: "Death Road & Yungas Waterfalls",
+      subtitle: "Cloud-sea viewpoints, cliffside waterfalls & Bolivia's iconic descent",
       category: "aventura",
       duration: "Full Day (12 hours)",
       difficulty: "Moderado",
       location: "La Cumbre (4,700m) to Yolosa (1,200m)",
       altitude: "4,700 to 1,200m ASL",
-      image: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1502680390469-be75c86b636f?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1517649763962-0c623266ddc0?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Lucas Mendonça",
-        country: "Brazil",
-        quote: "The most thrilling and safe downhill bike ride of my life. Jiwasa's mountain guides instill total confidence on every switchback.",
-        videoThumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "Descend over 3,500 vertical meters by premium full-suspension mountain bike through dramatic cloud forests, cascading waterfalls, and cliffside vistas with certified wilderness guides and backup vehicle support.",
+      image: GALLERY.caminoMuerte[0],
+      images: GALLERY.caminoMuerte,
+      description:
+        "Experience a dramatic ecological descent from Andean snow passes into the subtropical Yungas cloud forest. Pass beneath cliffside waterfalls and overlooks suspended above a sea of clouds with full safety escort logistics.",
       highlights: [
-        "Continuous 64 km downhill ride from alpine snowfields to lush tropics",
-        "Premium full-suspension mountain bikes & complete body armor",
-        "Guides certified in wilderness first response and mountain rescue",
-        "Buffet lunch & relaxing swimming pool access in Yolosa",
+        "Panoramic descent from glaciated Andes to lush subtropical Yungas",
+        "Cliffside waterfall crossings & breathtaking cloud-sea viewpoints",
+        "Experienced lead guides trained in wilderness first response",
+        "Full-time escort support vehicle & curated photography stops",
       ],
-      includes: ["Professional full suspension bike", "Full protective gear (helmet, knee pads, gloves)", "Private escort support vehicle", "Hot buffet lunch and adventure insurance"],
-      featured: true,
+      includes: [
+        "Tourist transport & dedicated escort support vehicle",
+        "Accredited adventure expedition guide",
+        "Full safety gear tailored to biking or scenic trekking modality",
+        "Complete meals & wilderness first-aid kit",
+      ],
     },
     {
       id: "copacabana-isla-del-sol",
-      title: "Copacabana, Sun Island & Sacred Lake Titicaca",
-      subtitle: "Mystical Inca cradle, stone stairways, and living indigenous heritage",
+      title: "Copacabana + Sun Island (Lake Titicaca)",
+      subtitle: "Private lake cruise, Pilkokaina Temple, Inca Stairs & Yumani community",
       category: "cultura",
-      duration: "2 Days / 1 Night or Full Day",
+      duration: "Full Day or 2 Days / 1 Night",
       difficulty: "Fácil",
-      location: "Lake Titicaca, Copacabana",
+      location: "Copacabana & Lake Titicaca",
       altitude: "3,812m ASL",
-      image: "https://images.unsplash.com/photo-1589556264800-08ae9e129a8c?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1589556264800-08ae9e129a8c?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Marie Dubois",
-        country: "France",
-        quote: "Cruising Lake Titicaca and hiking ancient Inca stone paths on Sun Island at sunset was sheer magic. Jiwasa's cultural respect is unmatched.",
-        videoThumbnail: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "Connect with the highest navigable lake in the world. Sail on private boats to the Island of the Sun, legendary birthplace of the Inca Empire, walking ancient agricultural terraces and staying with traditional Aymara communities.",
+      image: GALLERY.copacabana[0],
+      images: GALLERY.copacabana,
+      description:
+        "Connect with the highest navigable lake in the world as a Full Day trip (07:30 – 21:30) or 2 Days / 1 Night stay. Cross the Strait of Tiquina, visit the Basilica of Copacabana, and cruise to sacred Sun Island to explore Pilkokaina Temple, the Inca Stairs, and the Fountain of Youth.",
       highlights: [
-        "Private boat cruise across sapphire-blue Lake Titicaca",
-        "Exploration of the ancient Pilkokaina Inca Temple & Sacred Fountain",
-        "Mesmerizing sunset panoramas over snow-capped Cordillera Real",
-        "Direct financial contribution to local island host families",
+        "Lake navigation past Floating Islands to legendary Sun Island",
+        "Guided walk at Pilkokaina Temple, Inca Stairs & Sacred Fountain",
+        "Visit to Copacabana Basilica & panoramic Lake Titicaca viewpoints",
+        "Optional overnight Sun Island stay with Cordillera Real sunrise views",
       ],
-      includes: ["Private transfer La Paz - Copacabana", "Private lake motorboat", "Overnight stay with lake views", "Bilingual certified guide & community fees"],
+      includes: [
+        "Round-trip land transport (La Paz – Copacabana) & Tiquina Strait ferry",
+        "Lake boat transport to Sun Island & community entrance pass",
+        "Breakfast & lunch (plus dinner & island lodging on 2D/1N)",
+        "Accredited bilingual guide, souvenirs, photos & videos",
+      ],
       featured: true,
     },
     {
-      id: "charquini-laguna-esmeralda",
-      title: "Mount Charquini Glacier & Emerald Lagoon",
-      subtitle: "Millenary Andean glaciers and turquoise lakes in the Cordillera Real",
-      category: "aventura",
-      duration: "Full Day (8 hours)",
-      difficulty: "Moderado",
-      location: "Cordillera Real, La Paz",
-      altitude: "4,700 to 5,000m ASL",
-      image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Carlos Arismendi",
-        country: "Colombia",
-        quote: "Reaching the Emerald Glacier Lagoon at almost 5,000 meters accompanied by certified mountaineers gave me total peace of mind with altitude.",
-        videoThumbnail: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "One of the most awe-inspiring high-altitude alpine excursions in Bolivia. Trek alongside veteran mountaineers to the pristine Emerald Lagoon directly beneath the hanging ice seracs of Mount Charquini (5,390m).",
+      id: "tiwanaku-arqueologico",
+      title: "Tiwanaku Archaeological Site & Puma Punku",
+      subtitle: "Gate of the Sun, Kalasasaya Temple, Bennett Monolith & stone museums",
+      category: "cultura",
+      duration: "Full Day (07:30 – 18:00)",
+      difficulty: "Fácil",
+      location: "Tiwanaku, La Paz Altiplano",
+      altitude: "3,850m ASL",
+      image: GALLERY.tiwanaku[0],
+      images: GALLERY.tiwanaku,
+      description:
+        "Journey into the spiritual capital of one of South America's most advanced pre-Inca civilizations. Explore the monumental Kalasasaya Temple, the Gate of the Sun, the Gate of the Moon, the enigmatic megaliths of Puma Punku, and the Lithic and Ceramic Museums.",
       highlights: [
-        "High-altitude hike to pristine glacier terminus at nearly 5,000 meters",
-        "360-degree vistas across the glaciated peaks of Cordillera Real",
-        "Certified pacing and altitude acclimatization techniques",
-        "Perfect introduction to high Andean wilderness trekking",
+        "Historical interpretation at Kalasasaya Temple & Semi-Subterranean Courtyard",
+        "Close-up visit to the iconic Gate of the Sun & Gate of the Moon",
+        "Exploration of precision megalithic stonework at Puma Punku",
+        "Guided tour of the Lithic (Bennett Monolith) & Ceramic Museums",
       ],
-      includes: ["Private 4x4 mountain transport", "Certified mountain guide", "Trekking poles & wilderness medical kit with oxygen", "Warm mountain lunch"],
-      featured: true,
+      includes: [
+        "Round-trip land transportation from La Paz",
+        "Accredited guide specializing in Andean archaeology",
+        "Traditional breakfast & lunch in Tiwanaku",
+        "Personalized guidance throughout the archaeological complex",
+      ],
     },
     {
       id: "valle-animas-palca",
-      title: "Valley of the Spirits (Ánimas) & Palca Canyon",
-      subtitle: "Colossal eroded sandstone spires and subterranean red canyon labyrinths",
+      title: "Valley of the Spirits (Valle de las Ánimas)",
+      subtitle: "Towering eroded clay spires & sweeping Andean panoramas",
       category: "naturaleza",
       duration: "Half Day or Full Day",
       difficulty: "Fácil",
       location: "Southern La Paz / Palca",
-      altitude: "3,600 to 4,000m ASL",
-      image: "https://images.unsplash.com/photo-1589556264800-08ae9e129a8c?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1589556264800-08ae9e129a8c?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Sarah Jenkins",
-        country: "United Kingdom",
-        quote: "Looks like another planet entirely. The towering clay needles with Illimani in the background and the guide's geology storytelling were brilliant.",
-        videoThumbnail: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "Hike through surreal geological spires carved by millions of years of wind and rain. Gaze at the towering face of Mount Illimani (6,438m) and descend into the towering red walls of Palca Canyon.",
+      altitude: "3,600 – 4,000m ASL",
+      image: GALLERY.valleAnimas[0],
+      images: GALLERY.valleAnimas,
+      description:
+        "Walk through a surreal labyrinth of towering spires carved by millennia of wind and rain just outside La Paz. Follow scenic trails surrounded by dramatic sandstone formations with commanding views of Mount Illimani.",
       highlights: [
-        "Photographic walk amidst 100-meter-tall eroded sandstone pinnacles",
-        "Unobstructed vistas of glaciated Mount Illimani",
-        "Descent through the sheer red cliffs of Palca Canyon",
-        "Conveniently located near downtown La Paz",
+        "Scenic hike amidst monumental geological spires & Andean canyons",
+        "Sweeping viewpoints overlooking La Paz valley & Mount Illimani",
+        "Geological & native high-altitude flora interpretation",
+        "Ideal acclimatization hike before high Cordillera Real ascents",
       ],
-      includes: ["Private transportation", "Certified Jiwasa natural interpretation guide", "Energizing trail snack & hydration", "Local community permits"],
+      includes: [
+        "Private round-trip transportation",
+        "Accredited Jiwasa Travel guide",
+        "Energizing trail snack & hydration",
+        "Local access permits & trip photography",
+      ],
     },
     {
-      id: "ruta-del-cafe-yungas",
-      title: "High-Altitude Coffee Route & Yungas Communities",
-      subtitle: "Shade-grown organic coffee, forest conservation, and local homestays",
-      category: "cultura",
-      duration: "2 Days / 1 Night",
-      difficulty: "Fácil",
-      location: "Caranavi / Taipiplaya",
-      altitude: "1,200 to 1,600m ASL",
-      image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Joaquín Rivera",
-        country: "Chile",
-        quote: "Staying with coffee-growing families in the cloud forest, picking fresh cherries, and roasting over a wood fire was a heart-opening experience.",
-        videoThumbnail: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "Stay with indigenous farming families cultivating shade-grown organic coffee beneath native cloud forest canopies. Participate in handpicking, washing, sun-drying, traditional wood-fire roasting, and taste award-winning specialty coffee.",
-      highlights: [
-        "Overnight stay in warm community-hosted rural homestays",
-        "Hands-on coffee harvesting and traditional fire roasting",
-        "Direct economic impact supporting local family economies",
-        "Agrobiodiversity forest walks and pristine river swimming holes",
-      ],
-      includes: ["Community homestay lodging", "All home-cooked traditional meals", "Workshops with local coffee growers", "Dedicated Jiwasa bilingual companion guide"],
-    },
-    {
-      id: "takesi-inca-trail",
-      title: "Takesi Pre-Columbian Inca Trail & Cloud Forest",
-      subtitle: "From alpine glaciated passes to subtropical cloud forest by Inca stone paved trails",
+      id: "huayna-potosi-cumbre",
+      title: "Mount Huayna Potosí Summit (6,088m)",
+      subtitle: "High-altitude alpine ascent with mountain refuges & full UIAA gear",
       category: "aventura",
-      duration: "2 to 3 Days",
-      difficulty: "Moderado",
-      location: "Cordillera Real to Yungas",
-      altitude: "4,600 to 1,800m ASL",
-      image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Markus Schneider",
-        country: "Germany",
-        quote: "Crossing the 4,600m pass and ending up in dense tropical jungle walking along original Inca stonework was unforgettable. Jiwasa's camp setup was top class.",
-        videoThumbnail: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "One of South America's most legendary historical treks. Beginning above 4,600m crossing the Andes on intact ancient Inca stone causeways, descend into the lush valleys of the Yungas.",
-      highlights: [
-        "Radical ecological transition: glaciated tundra to subtropical rainforest",
-        "Centuries-old original pre-Columbian paved stone stairs",
-        "Camp beneath pristine Andean constellations",
-        "Guided by certified high-altitude mountaineers since 2016",
-      ],
-      includes: ["Full expedition logistics & porters", "Four-season mountain tents & camp cook", "Certified UIAGM/local mountain guide", "First aid & high altitude oxygen kit"],
-    },
-    {
-      id: "parque-cotapata-mariposas",
-      title: "Cotapata National Park: Wild Butterflies & Native Bees",
-      subtitle: "Educational ecotourism in the heart of cloud forests and mist canopies",
-      category: "conservacion",
-      duration: "Full Day (8 hours)",
-      difficulty: "Fácil",
-      location: "Cotapata National Park",
-      altitude: "1,800 to 2,600m ASL",
-      image: "https://images.unsplash.com/photo-1535083783855-76ae62b2914e?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1535083783855-76ae62b2914e?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Diego Morales",
-        country: "Bolivia",
-        quote: "I took my children and they were mesmerized by stingless bees and giant blue morpho butterflies. Authentic conservation travel at its best.",
-        videoThumbnail: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "Discover the delicate microcosm of the Yungas cloud forest. Follow interpretive trails through Cotapata National Park observing endemic butterflies, wild orchids, and ancient native stingless bees (Meliponini).",
-      highlights: [
-        "Live butterfly observation and biology identification workshop",
-        "Encounter with local meliponiculture beekeepers & wild honey tasting",
-        "Gentle nature walk through interpretive biological corridors",
-        "Ideal for families, photographers, and nature enthusiasts",
-      ],
-      includes: ["Round-trip private transport", "Biologist/naturalist certified guide", "Field observation gear (magnifiers, field guides)", "Organic trail snack & country lunch"],
-      featured: true,
-    },
-    {
-      id: "birdwatching-yungas",
-      title: "Cloud Forest & Mountain Birdwatching",
-      subtitle: "Specialized ornithology birding with expert local guides in Zongo & Cotapata",
-      category: "naturaleza",
-      duration: "Full Day or 2 Days",
-      difficulty: "Fácil",
-      location: "Yungas & Zongo Valley",
-      altitude: "1,500 to 3,000m ASL",
-      image: "https://images.unsplash.com/photo-1444464666168-49d633b86797?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1444464666168-49d633b86797?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1535083783855-76ae62b2914e?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "David Miller",
-        country: "United States",
-        quote: "We logged over 55 bird species in one morning with high-definition scopes. Jiwasa's ornithology expertise is genuinely world class.",
-        videoThumbnail: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "Bolivia ranks as one of the top five richest birding nations on Earth. Explore specialized altitudinal gradients to spot Andean quetzals, multi-colored tanagers, mountain hummingbirds, and toucanets.",
-      highlights: [
-        "Spot over 50 potential bird species during a single dawn-to-dusk outing",
-        "Professional spotting scopes & ethical playback techniques",
-        "Guides with digital eBird checklists and field references",
-        "Strategic viewpoints at first morning light",
-      ],
-      includes: ["Specialized private transport", "Field binoculars & high-definition spotting scope", "Dawn field breakfast & refreshments", "Illustrated regional bird checklist"],
-    },
-    {
-      id: "escalada-aventura-cordillera",
-      title: "Alpine Mountaineering Initiation & Rock Climbing",
-      subtitle: "Learn progression, ropework, and safety from seasoned mountaineers in Peñas",
-      category: "aventura",
-      duration: "Full Day (8 hours)",
+      duration: "2 Days / 1 Night (or 3D/2N)",
       difficulty: "Desafiante",
-      location: "Peñas Crags / Cordillera Real",
-      altitude: "3,900 to 4,200m ASL",
-      image: "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1200&auto=format&fit=crop",
-      images: [
-        "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1200&auto=format&fit=crop",
-      ],
-      videoTestimonial: {
-        touristName: "Andrés Vaca",
-        country: "Bolivia",
-        quote: "They started as mountaineers in 2016 and it shows in every safety protocol. I felt completely supported on every meter of the granite wall.",
-        videoThumbnail: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=600&auto=format&fit=crop",
-      },
-      description: "We were born as a mountaineering team in 2016 and we share that fire with you. Experience a day of outdoor granite rock climbing on the best natural crags in La Paz, learning technical rope skills, knots, rappelling, and ethics.",
+      location: "Cordillera Real — Huayna Potosí",
+      altitude: "4,700 to 6,088m ASL",
+      image: GALLERY.huaynaPotosi[0],
+      images: GALLERY.huaynaPotosi,
+      description:
+        "Summit one of the Andes' most iconic 6,000-meter peaks alongside Jiwasa Travel's founding mountaineering team. Depart from our La Paz office to Base Camp (4,700m), climb to High Camp (5,130m), and launch your midnight summit bid to witness sunrise at 6,088 meters.",
       highlights: [
-        "Technical instruction by certified mountaineering guides",
-        "Certified UIAA climbing equipment (harness, helmet, dynamic ropes)",
-        "Panoramic views of glaciated Andean peaks",
-        "Personal empowerment and contact with Andean granite geology",
+        "6,088m Andean summit arrival at sunrise (approx. 06:00 AM)",
+        "Overnight stays & hot mountain meals at Base & High Camp refuges",
+        "Complete technical gear provided: crampons, ice axe, harness, boots & helmet",
+        "High-altitude safety protocol with UHF/VHF radios, medical kit & oxygen",
       ],
-      includes: ["Full certified technical climbing gear", "UIAA certified mountaineering instructors", "Private transportation", "Energy snack, hydration & activity insurance"],
+      includes: [
+        "Round-trip mountain transfer from Jiwasa Office (08:30 AM)",
+        "All mountain meals & lodging at Base Camp and High Camp refuges",
+        "Full technical climbing gear (crampons, boots, harness, ice axe, shell, helmet)",
+        "Certified high-altitude mountain guide + safety equipment (radios & oxygen)",
+      ],
     },
   ],
 };
@@ -775,8 +894,10 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       rating: 5,
       date: "Octubre 2024",
       experience: "Santuario Senda Verde & Cotapata",
-      quote: "Viajar con Jiwasa no es solo hacer turismo; es aprender a ver la naturaleza con otros ojos. Su respeto por los animales y la pasión del guía al explicarnos sobre las mariposas y aves fue extraordinaria. Totalmente recomendados.",
-      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
+      quote:
+        "Viajar con Jiwasa no es solo hacer turismo; es aprender a ver la naturaleza con otros ojos. Su respeto por los animales y la pasión del guía al explicarnos sobre las mariposas y aves fue extraordinaria. Totalmente recomendados.",
+      reviewUrl:
+        "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
     {
       id: "2",
@@ -784,9 +905,11 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       country: "Alemania",
       rating: 5,
       date: "Agosto 2024",
-      experience: "Trekking Takesi & Aventura",
-      quote: "Conocimos a Jiwasa en su oficina de la calle Sagárnaga. Desde el primer minuto nos transmitieron una seguridad impecable gracias a su trayectoria como montañistas. La comida, la logística y la calidez humana fueron insuperables.",
-      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
+      experience: "Nevado Charquini & Montaña",
+      quote:
+        "Conocimos a Jiwasa en su oficina de la calle Sagárnaga. Desde el primer minuto nos transmitieron una seguridad impecable gracias a su trayectoria como montañistas. La comida, la logística y la calidez humana fueron insuperables.",
+      reviewUrl:
+        "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
     {
       id: "3",
@@ -794,9 +917,11 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       country: "Bolivia",
       rating: 5,
       date: "Diciembre 2024",
-      experience: "Ruta de Mariposas y Abejas Nativas",
-      quote: "Llevé a mi familia y a mis hijos. Ver a los niños fascinados con las abejas nativas sin aguijón y las orquídeas fue el mejor regalo. Es un orgullo ver una operadora boliviana con tanto compromiso de conservación.",
-      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
+      experience: "Tour de Mariposas: Vuelo Mágico",
+      quote:
+        "Llevé a mi familia y a mis hijos. Ver a los niños fascinados con las mariposas y el bosque nuboso fue el mejor regalo. Es un orgullo ver una operadora boliviana con tanto compromiso de conservación.",
+      reviewUrl:
+        "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
     {
       id: "4",
@@ -805,8 +930,10 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       rating: 5,
       date: "Enero 2025",
       experience: "Copacabana & Isla del Sol",
-      quote: "Un servicio de primer nivel. El respeto por las comunidades locales y el conocimiento histórico de nuestro guía en la Isla del Sol hicieron del viaje algo mágico. Gracias Jiwasa.",
-      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
+      quote:
+        "Un servicio de primer nivel. El respeto por las comunidades locales y el conocimiento histórico de nuestro guía en la Isla del Sol hicieron del viaje algo mágico. Gracias Jiwasa.",
+      reviewUrl:
+        "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
   ],
   en: [
@@ -817,8 +944,10 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       rating: 5,
       date: "October 2024",
       experience: "Senda Verde Sanctuary & Cotapata",
-      quote: "Traveling with Jiwasa is not just sightseeing; it is learning to see nature through completely different eyes. Their genuine respect for animals and the guide's passion when explaining cloud forest butterflies was unmatched. Highly recommended.",
-      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
+      quote:
+        "Traveling with Jiwasa is not just sightseeing; it is learning to see nature through completely different eyes. Their genuine respect for animals and the guide's passion when explaining cloud forest butterflies was unmatched. Highly recommended.",
+      reviewUrl:
+        "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
     {
       id: "2",
@@ -826,9 +955,11 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       country: "Germany",
       rating: 5,
       date: "August 2024",
-      experience: "Takesi Inca Trail & Trekking",
-      quote: "We met Jiwasa in their office on Sagárnaga Street. From minute one, they transmitted total safety thanks to their background as certified mountaineers. The food, camp logistics, and human warmth were second to none.",
-      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
+      experience: "Mount Charquini & High Andes",
+      quote:
+        "We met Jiwasa in their office on Sagárnaga Street. From minute one, they transmitted total safety thanks to their background as certified mountaineers. The food, camp logistics, and human warmth were second to none.",
+      reviewUrl:
+        "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
     {
       id: "3",
@@ -836,9 +967,11 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       country: "Bolivia",
       rating: 5,
       date: "December 2024",
-      experience: "Butterflies & Native Stingless Bees",
-      quote: "I took my wife and young children. Watching the kids fascinated by native stingless bees and wild orchids was priceless. It is truly inspiring to see a Bolivian operator with such serious conservation ethics.",
-      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
+      experience: "Butterfly Tour: Magical Flight",
+      quote:
+        "I took my wife and young children. Watching the kids fascinated by live butterflies and the cloud forest was priceless. It is truly inspiring to see a Bolivian operator with such serious conservation ethics.",
+      reviewUrl:
+        "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
     {
       id: "4",
@@ -847,8 +980,10 @@ export const BILINGUAL_REVIEWS: Record<"es" | "en", Testimonial[]> = {
       rating: 5,
       date: "January 2025",
       experience: "Copacabana & Sun Island",
-      quote: "A truly first-rate experience. Their deep respect for local indigenous communities and our guide's historical knowledge made Lake Titicaca come alive. Thank you Jiwasa Travel.",
-      reviewUrl: "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
+      quote:
+        "A truly first-rate experience. Their deep respect for local indigenous communities and our guide's historical knowledge made Lake Titicaca come alive. Thank you Jiwasa Travel.",
+      reviewUrl:
+        "https://www.tripadvisor.es/Attraction_Review-g294072-d26325135-Reviews-Jiwasa_Travel-La_Paz_La_Paz_Department.html",
     },
   ],
 };
@@ -858,54 +993,64 @@ export const BILINGUAL_FAQS: Record<"es" | "en", FAQItem[]> = {
     {
       category: "Reservas",
       question: "¿Con cuánta anticipación debo reservar mi experiencia?",
-      answer: "Recomendamos reservar con al menos 48 a 72 horas de anticipación para tours de un día, y al menos 1 a 2 semanas para expediciones de varios días (como Takesi o programas completos en Senda Verde), para asegurar los permisos en áreas protegidas y transporte.",
+      answer:
+        "Recomendamos reservar con al menos 48 a 72 horas de anticipación para tours de un día, y al menos 1 a 2 semanas para expediciones de varios días (como Huayna Potosí o programas completos en Copacabana e Isla del Sol), para asegurar los permisos en áreas protegidas y transporte.",
     },
     {
       category: "Preparación",
       question: "¿Qué condición física se requiere para los tours?",
-      answer: "Contamos con actividades para todos los perfiles: desde paseos familiares suaves y aptos para niños y adultos mayores en Cotapata o Senda Verde, hasta trekkings y escaladas de aventura que requieren buen estado físico. En cada ficha de experiencia indicamos el nivel de exigencia.",
+      answer:
+        "Contamos con actividades para todos los perfiles: desde paseos familiares suaves y aptos para niños y adultos mayores en Senda Verde, Vuelo Mágico, Ruta del Café o Tiwanaku, hasta ascensos de alta montaña como Charquini y Huayna Potosí. En cada ficha indicamos el nivel de exigencia.",
     },
     {
       category: "Ética y Conservación",
       question: "¿Cuál es la política de Jiwasa Travel respecto a la fauna silvestre?",
-      answer: "Tenemos una estricta política de bienestar animal: nunca permitimos contacto físico perjudicial, alimentación no autorizada ni persecución de fauna. Trabajamos de la mano con santuarios autorizados y áreas protegidas, fomentando la observación respetuosa y apoyando la lucha contra el tráfico ilegal de especies.",
+      answer:
+        "Tenemos una estricta política de bienestar animal: nunca permitimos contacto físico perjudicial, alimentación no autorizada ni persecución de fauna. Trabajamos de la mano con SERNAP, el PN-ANMI Cotapata y Senda Verde, fomentando la observación respetuosa y luchando contra el tráfico ilegal de especies.",
     },
     {
       category: "Ubicación",
       question: "¿Dónde puedo visitarlos personalmente en La Paz?",
-      answer: "Nuestra oficina principal está ubicada en la histórica y céntrica calle Sagárnaga #380, Oficina 2, en el corazón turístico de La Paz, a pasos de la Iglesia de San Francisco.",
+      answer:
+        "Nuestra oficina principal está ubicada en la histórica y céntrica calle Sagárnaga #380, Oficina 2, en el corazón turístico de La Paz, a pasos de la Iglesia de San Francisco.",
     },
     {
       category: "Pagos",
       question: "¿Qué métodos de pago aceptan?",
-      answer: "Aceptamos transferencias bancarias locales (código QR / transferencia directa en Bolivia), pagos con tarjeta de crédito/débito internacional, PayPal y efectivo en nuestra oficina.",
+      answer:
+        "Aceptamos transferencias bancarias locales (código QR / transferencia directa en Bolivia), pagos con tarjeta de crédito/débito internacional, PayPal y efectivo en nuestra oficina.",
     },
   ],
   en: [
     {
       category: "Bookings",
       question: "How far in advance should I book my expedition?",
-      answer: "We recommend booking at least 48 to 72 hours in advance for day excursions, and 1 to 2 weeks for multi-day expeditions (such as the Takesi Inca Trail or extended stays in Senda Verde), to coordinate protected area permits, certified guides, and private transport.",
+      answer:
+        "We recommend booking at least 48 to 72 hours in advance for day excursions, and 1 to 2 weeks for multi-day expeditions (such as Huayna Potosí or overnight Copacabana & Sun Island stays), to coordinate protected area permits, certified guides, and private transport.",
     },
     {
       category: "Fitness & Gear",
       question: "What physical fitness level is required for your tours?",
-      answer: "We offer routes suitable for every fitness profile: from gentle, family-friendly walks in Cotapata or Senda Verde suitable for children and seniors, to demanding multi-day alpine treks and rock climbing. Every tour card displays its exact difficulty level.",
+      answer:
+        "We offer routes suitable for every fitness profile: from gentle, family-friendly outings at Senda Verde, Magical Flight, Coffee Route, or Tiwanaku, to high-altitude alpine climbs on Mount Charquini and Huayna Potosí. Every tour card displays its exact difficulty level.",
     },
     {
       category: "Conservation Ethics",
       question: "What is Jiwasa Travel's policy regarding wildlife encounters?",
-      answer: "We adhere to strict animal welfare standards: zero harmful physical contact, no unauthorized feeding, and no harassment of wild fauna. We work exclusively alongside accredited sanctuaries and protected reserves, fostering non-intrusive observation and combating wildlife trafficking.",
+      answer:
+        "We adhere to strict animal welfare standards: zero harmful physical contact, no unauthorized feeding, and no harassment of wild fauna. We work exclusively alongside SERNAP, Cotapata National Park, and Senda Verde Sanctuary, fostering non-intrusive observation and combating wildlife trafficking.",
     },
     {
       category: "Location",
       question: "Where can I visit your office in La Paz?",
-      answer: "Our main office is located on the historic and central Sagárnaga Street #380, Office 2, in the tourist heart of La Paz, just steps away from San Francisco Church.",
+      answer:
+        "Our main office is located on the historic and central Sagárnaga Street #380, Office 2, in the tourist heart of La Paz, just steps away from San Francisco Church.",
     },
     {
       category: "Payments",
       question: "What payment methods do you accept?",
-      answer: "We accept international credit/debit cards, PayPal, bank wire transfers, local QR payments in Bolivia, and cash in both Bolivianos (BOB) and US Dollars (USD) at our office.",
+      answer:
+        "We accept international credit/debit cards, PayPal, bank wire transfers, local QR payments in Bolivia, and cash in both Bolivianos (BOB) and US Dollars (USD) at our office.",
     },
   ],
 };
@@ -924,41 +1069,43 @@ export const BILINGUAL_DESTINATIONS: Record<"es" | "en", Destination[]> = {
   es: [
     {
       id: "parque-cotapata",
-      name: "Parque Nacional Cotapata",
+      name: "Parque Nacional ANMI Cotapata",
       region: "La Paz / Yungas",
-      altitude: "1,100 - 5,600 msnm",
-      image: "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1000&auto=format&fit=crop",
-      description: "Un corredor biológico excepcional que conecta las nieves eternas de la Cordillera Real con la selva de montaña.",
-      attractions: ["Choro Trek", "Senderos de Niebla", "Bosques de Polylepis"],
+      altitude: "1,100 – 5,600 msnm",
+      image: driveImage("1JGsS71sb7WRHnTtZHg3rghoT98yKVUbS"),
+      description:
+        "Un corredor biológico excepcional que conecta las nieves eternas de la Cordillera Real con la selva de montaña.",
+      attractions: ["Guardaparque por un Día", "Sillutinkara", "Aves de Bosque Nuboso"],
     },
     {
       id: "senda-verde",
       name: "Santuario Senda Verde",
       region: "Yolosa, Coroico",
       altitude: "1,200 msnm",
-      image: "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1000&auto=format&fit=crop",
+      image: driveImage("1wujeHVS5dyn7CsdpWaKr4zlL_ZG9T4gJ"),
       description: "El mayor referente de rescate y bienestar animal en Bolivia.",
-      attractions: ["Centro de Rescate", "Área de Osos de Anteojos"],
+      attractions: ["Osos Jukumari y Felinos", "Mariposarios", "Cascada Katari"],
     },
   ],
   en: [
     {
       id: "parque-cotapata",
-      name: "Cotapata National Park",
+      name: "Cotapata National Park (PN-ANMI)",
       region: "La Paz / Yungas Corridor",
-      altitude: "1,100 - 5,600 meters",
-      image: "https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1000&auto=format&fit=crop",
-      description: "An extraordinary biological corridor connecting glaciated Andean crests with sub-tropical mountain rainforests.",
-      attractions: ["Choro Inca Trek", "Cloud Forest Mist Trails"],
+      altitude: "1,100 – 5,600 meters",
+      image: driveImage("1JGsS71sb7WRHnTtZHg3rghoT98yKVUbS"),
+      description:
+        "An extraordinary biological corridor connecting glaciated Andean crests with sub-tropical mountain rainforests.",
+      attractions: ["Park Ranger for a Day", "Sillutinkara Trail", "Cloud Forest Birding"],
     },
     {
       id: "senda-verde",
       name: "Senda Verde Wildlife Sanctuary",
       region: "Yolosa, Coroico",
       altitude: "1,200 meters",
-      image: "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1000&auto=format&fit=crop",
+      image: driveImage("1wujeHVS5dyn7CsdpWaKr4zlL_ZG9T4gJ"),
       description: "Bolivia's leading pioneer in animal rescue, rehabilitation, and wildlife welfare.",
-      attractions: ["Primate & Aviary Rescue Center", "Spectacled Bear Habitat"],
+      attractions: ["Andean Bears & Wild Cats", "Butterfly Houses", "Katari Waterfall"],
     },
   ],
 };

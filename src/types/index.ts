@@ -8,12 +8,15 @@ export interface Experience {
   location: string;
   image: string;
   images: string[]; // Carousel of high-res photos
+  videoDriveId?: string; // Primary inline autoplay preview MP4 ID from Google Drive
   videoUrl?: string; // Video preview on hover
   videoTestimonial?: {
     touristName: string;
     country: string;
     quote: string;
     videoThumbnail: string;
+    videoDriveId?: string;
+    videoDriveIds?: string[];
     videoUrl?: string;
   };
   altitude?: string;

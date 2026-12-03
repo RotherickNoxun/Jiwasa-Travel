@@ -61,7 +61,7 @@ export default function MissionVisionSection() {
         {/* Unified Mission & Vision Banner with Real Photograph + Dark Overlay (Proposal 2) */}
         <div className="relative rounded-3xl overflow-hidden shadow-jiwasa mb-14 border border-jiwasa-darkteal/20">
           <Image
-            src="https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?q=80&w=1800&auto=format&fit=crop"
+            src="https://lh3.googleusercontent.com/d/16zEJcjyXUw0H4f6CUuF-E6Vvjtlh90Yn=w1800"
             alt={lang === "en" ? "Bolivian Cloud Forest" : "Bosque nuboso de Bolivia"}
             fill
             className="object-cover object-center"

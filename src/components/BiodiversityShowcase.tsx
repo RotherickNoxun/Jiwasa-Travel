@@ -8,17 +8,17 @@ import { useLanguage } from "@/context/LanguageContext";
 import { TRANSLATIONS } from "@/data/translations";
 
 const SPECIES_IMAGES: Record<string, string> = {
-  mariposas: "https://images.unsplash.com/photo-1551893478-d726eaf0442c?q=80&w=1200&auto=format&fit=crop",
-  abejas: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?q=80&w=1200&auto=format&fit=crop",
-  aves: "https://images.unsplash.com/photo-1444464666168-49d633b86797?q=80&w=1200&auto=format&fit=crop",
-  mamiferos: "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1200&auto=format&fit=crop",
+  mariposas: "https://lh3.googleusercontent.com/d/1xxqdjdnr2M0Y5gkHn2wNLt6hghhTncJ9=w1400", // Blue Morpho (Vuelo Mágico)
+  abejas: "https://lh3.googleusercontent.com/d/1U0CNS650tz2iy4MUZUtCtjzSHwTboDbx=w1400", // Pollinator & native Yungas flora
+  aves: "https://lh3.googleusercontent.com/d/13hV6iTXoKk5KXoGNT4a6x7fGlF_X0aMn=w1400", // Wild Hummingbird (Cotapata)
+  mamiferos: "https://lh3.googleusercontent.com/d/1n7alkNEYnb9-vBFZYO5noMq-32TOLTkx=w1400", // Rescued Jaguar (Senda Verde)
 };
 
 const SPECIES_THUMBS: Record<string, string> = {
-  mariposas: "https://images.unsplash.com/photo-1551893478-d726eaf0442c?q=80&w=160&auto=format&fit=crop",
-  abejas: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?q=80&w=160&auto=format&fit=crop",
-  aves: "https://images.unsplash.com/photo-1444464666168-49d633b86797?q=80&w=160&auto=format&fit=crop",
-  mamiferos: "https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=160&auto=format&fit=crop",
+  mariposas: "https://lh3.googleusercontent.com/d/1xxqdjdnr2M0Y5gkHn2wNLt6hghhTncJ9=w200",
+  abejas: "https://lh3.googleusercontent.com/d/1U0CNS650tz2iy4MUZUtCtjzSHwTboDbx=w200",
+  aves: "https://lh3.googleusercontent.com/d/13hV6iTXoKk5KXoGNT4a6x7fGlF_X0aMn=w200",
+  mamiferos: "https://lh3.googleusercontent.com/d/1nVwjuGvbJAcRE1TlILQ4LQj73uEo4E0V=w200", // Spectacled Bear Jucumari thumb
 };
 
 export default function BiodiversityShowcase() {

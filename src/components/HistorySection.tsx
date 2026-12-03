@@ -232,7 +232,7 @@ export default function HistorySection() {
           >
             <div className="relative h-96 w-full rounded-2xl overflow-hidden shadow-jiwasa border-4 border-white group">
               <Image
-                src="https://images.unsplash.com/photo-1544979590-37e9b47eb705?q=80&w=1000&auto=format&fit=crop"
+                src="https://lh3.googleusercontent.com/d/1_0aOrvjlw7Q_7my5Dxn5ATiWADWsU6WV=w1200"
                 alt={lang === "en" ? "Bolivian wildlife and biodiversity" : "Fauna silvestre y biodiversidad de Bolivia"}
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"

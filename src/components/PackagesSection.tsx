@@ -20,14 +20,18 @@ import {
 import { BILINGUAL_EXPERIENCES } from "@/data/jiwasaData";
 import { Experience } from "@/types";
 import { useLanguage } from "@/context/LanguageContext";
+import { useNavigation } from "@/context/NavigationContext";
 import { TRANSLATIONS } from "@/data/translations";
 import ExperienceModal from "./ExperienceModal";
+import InlineAutoplayVideo from "./InlineAutoplayVideo";
 
 export default function PackagesSection() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [selectedExperience, setSelectedExperience] = useState<Experience | null>(null);
   const [cardImgIndex, setCardImgIndex] = useState<Record<string, number>>({});
+  const [activePreviewCardId, setActivePreviewCardId] = useState<string | null>(null);
   const { lang } = useLanguage();
+  const { setActiveTab } = useNavigation();
   const t = TRANSLATIONS[lang].packages;
 
   const experiencesList = BILINGUAL_EXPERIENCES[lang];
@@ -135,47 +139,67 @@ export default function PackagesSection() {
                   whileHover={{ y: -6 }}
                   className="bg-white rounded-2xl overflow-hidden shadow-jiwasa hover:shadow-jiwasa-hover transition-all duration-300 flex flex-col group border border-jiwasa-lightgray/50"
                 >
-                  {/* Card Image with Interactive Carousel (REQ-07) & Hover Video Badge (REQ-08) */}
+                  {/* Card Image with Interactive Carousel (REQ-07) & Inline Autoplay Hover Video (REQ-08) */}
                   <div
                     onClick={() => setSelectedExperience(exp)}
+                    onMouseEnter={() => {
+                      if (exp.videoDriveId) setActivePreviewCardId(exp.id);
+                    }}
+                    onMouseLeave={() => {
+                      if (activePreviewCardId === exp.id) setActivePreviewCardId(null);
+                    }}
                     className="relative h-60 w-full overflow-hidden bg-jiwasa-darkteal cursor-pointer"
                   >
-                    <Image
-                      src={images[curIdx]}
-                      alt={exp.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80" />
+                    {exp.videoDriveId && activePreviewCardId === exp.id ? (
+                      <InlineAutoplayVideo
+                        driveId={exp.videoDriveId}
+                        aspectClass="w-full h-full"
+                        forcePlay
+                        startMuted
+                        title={exp.title}
+                      />
+                    ) : (
+                      <Image
+                        src={images[curIdx]}
+                        alt={exp.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 pointer-events-none" />
 
                     {/* Top Tags */}
-                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-                      <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-jiwasa-darkteal/85 backdrop-blur-md text-white border border-white/20 shadow-xs">
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
+                      <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-jiwasa-darkteal text-white border border-white/20 shadow-xs">
                         {exp.difficulty}
                       </span>
 
                       {/* Photo counter chip */}
                       {images.length > 1 && (
-                        <div className="flex items-center gap-1 text-[11px] font-semibold bg-black/60 backdrop-blur-md text-white px-2.5 py-1 rounded-full border border-white/20">
-                          <span>{curIdx + 1}/{images.length}</span>
+                        <div className="flex items-center gap-1 text-[11px] font-semibold bg-black/70 text-white px-2.5 py-1 rounded-full border border-white/20">
+                          <span>
+                            {curIdx + 1}/{images.length}
+                          </span>
                           <span className="text-jiwasa-lime text-[10px]">{t.photoBadge}</span>
                         </div>
                       )}
                     </div>
 
                     {/* Carousel Navigation Arrows */}
-                    {images.length > 1 && (
+                    {images.length > 1 && activePreviewCardId !== exp.id && (
                       <>
                         <button
+                          type="button"
                           onClick={(e) => handlePrevPhoto(exp.id, images.length, e)}
-                          className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/50 hover:bg-jiwasa-lime hover:text-jiwasa-darkteal text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm"
+                          className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/60 hover:bg-jiwasa-lime hover:text-jiwasa-darkteal text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                           aria-label="Foto anterior"
                         >
                           <ChevronLeft className="w-4 h-4" />
                         </button>
                         <button
+                          type="button"
                           onClick={(e) => handleNextPhoto(exp.id, images.length, e)}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/50 hover:bg-jiwasa-lime hover:text-jiwasa-darkteal text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/60 hover:bg-jiwasa-lime hover:text-jiwasa-darkteal text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                           aria-label="Foto siguiente"
                         >
                           <ChevronRight className="w-4 h-4" />
@@ -183,14 +207,23 @@ export default function PackagesSection() {
                       </>
                     )}
 
-                    {/* REQ-08: Hover Video Preview Badge */}
-                    <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1.5 bg-jiwasa-lime/90 hover:bg-jiwasa-lime text-jiwasa-darkteal text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md backdrop-blur-xs opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all">
-                      <Play className="w-3 h-3 fill-jiwasa-darkteal" />
-                      <span>{t.hoverVideoBadge}</span>
-                    </div>
+                    {/* REQ-08: Real Video Preview Toggle Badge (only on tours with actual Drive MP4 video) */}
+                    {exp.videoDriveId && activePreviewCardId !== exp.id && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActivePreviewCardId(exp.id);
+                        }}
+                        className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 bg-jiwasa-lime hover:bg-jiwasa-lime-hover text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md transition-all"
+                      >
+                        <Play className="w-3 h-3 fill-white" />
+                        <span>{t.hoverVideoBadge}</span>
+                      </button>
+                    )}
 
                     {/* Location Badge */}
-                    <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 text-white text-xs font-semibold drop-shadow">
+                    <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 text-white text-xs font-semibold drop-shadow pointer-events-none">
                       <MapPin className="w-3.5 h-3.5 text-jiwasa-lime" />
                       <span>{exp.location}</span>
                     </div>
@@ -292,7 +325,11 @@ export default function PackagesSection() {
 
           <Link
             href="#arma-tu-viaje"
-            className="inline-flex items-center gap-2 bg-jiwasa-lime hover:bg-jiwasa-lime-hover text-jiwasa-darkteal font-bold px-7 py-3.5 rounded-full text-sm shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 whitespace-nowrap"
+            onClick={(e) => {
+              e.preventDefault();
+              setActiveTab("arma-tu-viaje");
+            }}
+            className="inline-flex items-center gap-2 bg-jiwasa-lime hover:bg-jiwasa-lime-hover text-white font-bold px-7 py-3.5 rounded-full text-sm shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 whitespace-nowrap"
           >
             <span>{lang === "en" ? "Customize My Trip" : "Armar Mi Viaje Ahora"}</span>
             <ArrowRight className="w-4 h-4" />
