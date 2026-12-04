@@ -36,3 +36,16 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #045363;
 }
+
+.thin-scrollbar::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: #e7f2f2;
+  border-radius: 9999px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: #0c7e7e;
+  border-radius: 9999px;
+}

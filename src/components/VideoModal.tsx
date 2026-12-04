@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { X, Shield } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { DRIVE_VIDEOS } from "@/lib/driveMedia";
@@ -29,6 +30,11 @@ export default function VideoModal({
 }: VideoModalProps) {
   const { lang } = useLanguage();
   const [selectedId, setSelectedId] = useState(initialDriveId);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     setSelectedId(initialDriveId);
@@ -54,14 +60,16 @@ export default function VideoModal({
 
   const activeVideo = DRIVE_VIDEOS.find((v) => v.id === selectedId) || DRIVE_VIDEOS[0];
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85"
           onClick={onClose}
         >
           <motion.div
@@ -143,6 +151,7 @@ export default function VideoModal({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

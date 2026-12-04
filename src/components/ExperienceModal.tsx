@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
   X,
@@ -30,6 +31,11 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
   const [currentImgIdx, setCurrentImgIdx] = useState(0);
   const [activeVideoIdx, setActiveVideoIdx] = useState(0);
   const [showFullGallery, setShowFullGallery] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     setCurrentImgIdx(0);
@@ -37,7 +43,22 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
     setShowFullGallery(false);
   }, [experience?.id]);
 
-  if (!experience) return null;
+  // Lock background scroll & close on ESC while modal is open
+  useEffect(() => {
+    if (!experience) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [experience, onClose]);
+
+  if (!experience || !mounted) return null;
 
   const images =
     experience.images && experience.images.length > 0 ? experience.images : [experience.image];
@@ -57,38 +78,41 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
     window.open(`https://wa.me/59164030065?text=${encodeURIComponent(text)}`, "_blank");
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-jiwasa-darkteal-dark/85 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/75 animate-in fade-in duration-200"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={experience.title}
     >
       <div
-        className="relative bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-jiwasa-lightgray/50 text-jiwasa-charcoal"
+        className="relative bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-jiwasa-lightgray/50 text-jiwasa-charcoal"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-white hover:bg-jiwasa-lime-soft text-jiwasa-darkteal shadow-md hover:scale-105 transition"
+          className="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-white hover:bg-jiwasa-lime-soft text-jiwasa-darkteal shadow-lg hover:scale-105 transition"
           aria-label="Cerrar ventana"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Modal Hero Image Header */}
-        <div className="relative h-72 sm:h-96 w-full bg-jiwasa-darkteal overflow-hidden">
+        <div className="relative h-64 sm:h-80 md:h-96 w-full bg-jiwasa-darkteal overflow-hidden">
           <Image
             src={images[currentImgIdx]}
             alt={`${experience.title} - foto ${currentImgIdx + 1}`}
             fill
-            className="object-cover transition-all duration-300"
+            className="object-cover object-[50%_25%] transition-all duration-300"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-jiwasa-darkteal/95 via-jiwasa-darkteal/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-jiwasa-darkteal/95 via-jiwasa-darkteal/25 to-black/15" />
 
           {/* Photo index badge */}
           {images.length > 1 && (
-            <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 bg-black/65 px-3 py-1 rounded-full text-white text-xs font-semibold">
+            <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 bg-black/65 px-3 py-1.5 rounded-full text-white text-xs font-semibold">
               <Images className="w-3.5 h-3.5 text-jiwasa-lime" />
               <span>
                 {currentImgIdx + 1} / {images.length}
@@ -103,7 +127,7 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
                 {experience.difficulty}
               </span>
               {experience.altitude && (
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-jiwasa-darkteal/80 text-white border border-white/30">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-jiwasa-darkteal/85 text-white border border-white/30">
                   {experience.altitude}
                 </span>
               )}
@@ -165,7 +189,7 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
                 ))}
               </div>
             ) : (
-              <div className="flex items-center gap-2 overflow-x-auto pb-1">
+              <div className="flex items-center gap-2 overflow-x-auto pb-1.5 thin-scrollbar">
                 {images.map((imgUrl, idx) => (
                   <button
                     key={idx}
@@ -355,6 +379,7 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
