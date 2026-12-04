@@ -1,5 +1,6 @@
 import { Experience, Destination, Testimonial, FAQItem } from "@/types";
 import { driveImage } from "@/lib/driveMedia";
+import { DRIVE_GALLERIES as GALLERY } from "@/lib/driveGalleries";
 
 export const COMPANY_INFO = {
   name: "Jiwasa Travel – Ecoturismo",
@@ -128,111 +129,6 @@ export const BILINGUAL_OBJECTIVES = {
       desc: "Provide certified technical guidance, customized care, and certified mountain gear, ensuring travelers feel secure and well-accompanied throughout every route.",
       icon: "shield-check",
     },
-  ],
-};
-
-// Curated Google Drive photo galleries per official Jiwasa Travel tour (zero flyers, 100% real photography)
-const GALLERY = {
-  sendaVerde: [
-    driveImage("1wujeHVS5dyn7CsdpWaKr4zlL_ZG9T4gJ"), // Jaguar in forest
-    driveImage("1n7alkNEYnb9-vBFZYO5noMq-32TOLTkx"), // Jaguar portrait
-    driveImage("1nVwjuGvbJAcRE1TlILQ4LQj73uEo4E0V"), // Spectacled bear Jucumari
-    driveImage("1_0aOrvjlw7Q_7my5Dxn5ATiWADWsU6WV"), // Blue-and-yellow macaw
-    driveImage("15yS95W0u3W0rPm4syyxBHPKLX5KVuVu0"), // Katari waterfall group
-    driveImage("1SbdBdykU05GS1rhBabLHeUDqCYvf8MW4"), // Jiwasa guide with visitors
-    driveImage("1moz8YTaBzvFINF8KB28qCTXRnSatRA3_"), // Squirrel monkey
-    driveImage("1PsWTBO01KJ_UhleIL885we0KQ84fnkcU"), // 88 Butterfly on hand
-    driveImage("1GhhFKJ9cEU3WUph8hq_SptJ5wmjzQMZW"), // Katari waterfall panoramic
-    driveImage("1PmgOEAKXiPG2JhhJJmKA-GAwh4v5S1wY"), // Ocelot/margay on branch
-  ],
-  vueloMagico: [
-    driveImage("1xxqdjdnr2M0Y5gkHn2wNLt6hghhTncJ9"), // Blue Morpho butterfly
-    driveImage("1H5ifhBcfeQTNi2m7_os7t0HyWpU8JZ4g"), // Orange-black butterfly on leaf
-    driveImage("1C__D-jEgTPQ2hbqfILlisQxkPpDKgG6K"), // Travelers with butterfly on hand
-    driveImage("1qBkwmax-c4v26oKMFvqGcZTm8AazjTQb"), // Owl butterfly
-    driveImage("1U0CNS650tz2iy4MUZUtCtjzSHwTboDbx"), // Monarch on orange flower
-    driveImage("1FdT8qyyYCuwcDQfh0wy-pGlsIk4QgDBt"), // Two butterflies feeding
-    driveImage("1dJGvf1NJBdt2Pv_OEtGOgmPp36eH8ETp"), // Flame butterfly on flower
-    driveImage("1_ahMXqxR5qpZ4UbKNnBtbseiEEGxEckI"), // Two butterflies on hands
-    driveImage("1oCnv26fwllHz7Ayxxx8icHUpFUwQVckb"), // Dark velvet butterfly close-up
-    driveImage("1C85km8a4ArL4x_G_YTyiQaqjXP362-yZ"), // Jiwasa butterfly close-up
-  ],
-  guardaparque: [
-    driveImage("1JGsS71sb7WRHnTtZHg3rghoT98yKVUbS"), // Rangers & visitors with Cotapata badges
-    driveImage("1eCQbQHUi7MBiUbPP6sNOjsgMRjjIWHtR"), // Full team in Cotapata highlands
-    driveImage("1nfWMjqMPgI8dfb-mElxrKJrT-lCtdI66"), // Sillutinkara cloud forest patrol
-    driveImage("13hV6iTXoKk5KXoGNT4a6x7fGlF_X0aMn"), // Wild hummingbird in Cotapata
-    driveImage("1FZ7CDBUiMHGWfWIr5qRXLX16DVtlOS_G"), // Forest group expedition
-    driveImage("1_TWFNiQmqjFRoGS9T0K5SDGdh_rbhEGB"), // Trail walk with rangers
-    driveImage("1JA3vTMvFcYxLYMMenJQLmW96EkwAVrf7"), // Field monitoring & flora inspection
-    driveImage("1rThrYzBpl2p-n7hKLIdozA26fSYgY2_7"), // Patrol 4x4 truck team
-    driveImage("1oV-j4kS3tVNw9miEPszE2n2xCffltLmx"), // Field briefing in highlands
-  ],
-  rutaCafe: [
-    driveImage("1_gLdJqMzntZctnLGfE1bmn3Pto8P7unI"), // Fresh red coffee cherries in hands
-    driveImage("1D0A6qWRouHodPjYHX7AOiBu3GxJndS6G"), // Drying coffee beans in Yungas sun
-    driveImage("1o_lm_lq_lw3v-c_0q_lAHJKd769en0DT"), // Community group at Finca Shanti
-    driveImage("1cN-xDplsCPqi9Refmt5921hEEDOfva4T"), // Professional coffee cupping
-    driveImage("1J1x2bfEZyV_D2oUdjqh5ua29BhSOyKuP"), // Coffee washing process
-    driveImage("1gh-2FhSIeTiedvUOc83iM2AdVwkIFAoT"), // Coffee guide in plantation
-    driveImage("1xaWUcxJislbrFFG_KTCGoQOtZ3u_YHLL"), // Sun-dried cherries macro
-    driveImage("1Ow3GrXSQCBnSc5WNsT4KRoowMqBO6uFO"), // Coffee branch with ripe cherries
-    driveImage("1_ZkJcETevtShfOubwaUPGbnzQzOXo3ei"), // Group at coffee farm
-  ],
-  caminoMuerte: [
-    driveImage("16zEJcjyXUw0H4f6CUuF-E6Vvjtlh90Yn"), // Sea of clouds viewpoint in Yungas
-    driveImage("1_omtGr21f0eSJemnlFQYF7waVeOC1CJG"), // Misty waterfalls & Yungas cliffs
-    driveImage("1fbF-GM4gzIlfOJEmXMOIOKe1Bq6Zl0rD"), // Iconic cross & cliffside road
-    driveImage("10n5U0PBXgrNek6Vg2kLLsJbvHwuX8gyM"), // Trail under cliffside waterfall
-    driveImage("1GHCxBRPNgWMR8MJL2Ga54m79iYhdV1Eb"), // Canyon waterfalls
-    driveImage("1wYxlEog2qXZOBGxJ4AenAVzCacKvyWnF"), // Viewpoint over winding road
-    driveImage("1orAxRmBF9L9f5FExDncqGyZ40muQ-GBM"), // Group beneath waterfall
-  ],
-  charquini: [
-    driveImage("1H0-fDlc3ycQk62MnjKjDmxOgvzrgvfhj"), // Emerald Lagoon & glacier wall
-    driveImage("1kRzgjJj8xS7PH0A7OfJO25VrKRJxs7Hg"), // Bolivian flag at glacier
-    driveImage("169FJlIcc5UQmTbIdY_cLZkhfKYDiHJG4"), // Group jumping at Laguna Esmeralda
-    driveImage("1b9aYyHyUiEzlQ341UaajiJBlADVXB-Kt"), // Silhouette with flag & snow peaks
-    driveImage("1v_qw78XCvh_fuCnhHcAb0HWd5_Otj4iK"), // Group with Bolivian flag
-    driveImage("1cAcehGh3UeY45KaUdrZY9FP_mzFI3s3g"), // Summit viewpoint
-    driveImage("1O_PwX0hkUpBZils8a562i5-ketXWL0cp"), // Flag overlooking turquoise lagoon
-    driveImage("13eTx2-dwQtAnnCB0pMQI_K-LhjFpWKmq"), // Traveler on boulder by glacier
-  ],
-  copacabana: [
-    driveImage("15umsNWULTywO92g5F-AYtNIW9ynZLVRn"), // Aerial Copacabana bay
-    driveImage("1S7XqsgTceucgn1rMJOXTmMCydL46zRk9"), // Pilkokaina Inca Temple overlooking Titicaca
-    driveImage("1-r2UT_6sjGJxlbm_0yeDLAADLz3sDE5W"), // Boat cruising toward Cordillera Real
-    driveImage("1ama2pt1dz74IPRAigF8X6F21EnJW8IUn"), // Boat approaching Sun Island
-    driveImage("12VA2Ij8jAkXLJEukYioxkWsGpR4gGzpz"), // Breakfast overlooking Lake Titicaca
-    driveImage("1L-z4BfKJCLiJqU0kT_0GmssThXsYJJLY"), // Basilica of Copacabana
-    driveImage("186uYPvjMVjEZDw1iSllek8gbgj2ZPbVp"), // Sun Island agricultural terraces
-    driveImage("1vdn-j7J1oWdIvBiMDOfA0h1rzpmnDGQh"), // Inca trail ridge on Sun Island
-    driveImage("1uSzYKWjh5hrAEHluFn-1z-DMqchjhIqX"), // Sacred Fountain of the Inca
-    driveImage("1kldtXn4JamXA-TixaGqhn_0beSuEjZoM"), // Copacabana coastline vista
-  ],
-  tiwanaku: [
-    driveImage("1mFkcBH4SqUpw_TpkeOutsE34ljpHdVil"), // Kalasasaya Temple
-    driveImage("1o0VAu_9F0v-5IngzlSjCcaGtz4Bcne05"), // Gate of the Sun
-    driveImage("1yXen0H4zx511CVa5WfsNGQToxceUcRMg"), // Bennett Monolith in museum
-    driveImage("105h2Bmmw6ofRIePLhTKKIBOg19qi13Ru"), // Puma Punku carved stone blocks
-    driveImage("13l98UrBKC7TtWT1ulMVzOBi7jA5TPt0Z"), // Puma Punku ruins
-    driveImage("1AAFPMWiFZ2WWcYPeKwtOF2Jh9BnHfVp5"), // Ponce Monolith
-    driveImage("181v0oWRJJsfrl0etRUZ-oyOE6XC9Fh44"), // Ceramic museum artifacts
-    driveImage("1dlneieJRiuMM6zaHCzy7LVrklHJmkYTM"), // Gate of the Moon
-    driveImage("1TzV7HGFIKlWdw3YJHJyUo_PxrweuoiUn"), // Travelers at Tiwanaku sign
-  ],
-  valleAnimas: [
-    driveImage("1bcXSHS3OgldAgtlT7KrXHO3Hpm3jrh6a"), // Panoramic spires of Valle de las Ánimas
-    driveImage("1CmpfAUbg_l0FIb5zP2RJaabUqbZyaN37"), // Guide hiking between formations
-    driveImage("1FMRlJwbUPPEhWt8_7VgD21Kru0L9vJur"), // Canyon trail surrounded by spires
-    driveImage("1GHfFOt9JC4-U24ZM7pqiGcDIg5BQ7aun"), // Couple overlooking valley & La Paz
-    driveImage("1U6CbqTnm8t0nnLyZ2u03vrWPJzbatZKw"), // Vertical spire peaks
-  ],
-  huaynaPotosi: [
-    driveImage("1gUWnaLzCdnIpTITCgkIvgb2jgQrHZh6W"), // High-altitude glaciated peaks & alpine lake
-    driveImage("1ODimrMz9r9c6sFOvy4SvFDYTaDv0dIz_"), // Mountaineer facing Cordillera Real snow wall
-    driveImage("1zRmH19oeTJkawm5TzFkMyTG7ghX32kyi"), // Glacier terminus & rocky crest
-    driveImage("1SlphE4ghXawPT-Dt6qfYVjbBhL677x2o"), // High mountain ascent celebration
   ],
 };
 

@@ -1,37 +1,41 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, ShieldCheck, Volume2, MessageCircle, MapPin, Lightbulb } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { TRANSLATIONS } from "@/data/translations";
-
-const SPECIES_IMAGES: Record<string, string> = {
-  mariposas: "https://lh3.googleusercontent.com/d/1xxqdjdnr2M0Y5gkHn2wNLt6hghhTncJ9=w1400", // Blue Morpho (Vuelo Mágico)
-  abejas: "https://lh3.googleusercontent.com/d/1U0CNS650tz2iy4MUZUtCtjzSHwTboDbx=w1400", // Pollinator & native Yungas flora
-  aves: "https://lh3.googleusercontent.com/d/13hV6iTXoKk5KXoGNT4a6x7fGlF_X0aMn=w1400", // Wild Hummingbird (Cotapata)
-  mamiferos: "https://lh3.googleusercontent.com/d/1n7alkNEYnb9-vBFZYO5noMq-32TOLTkx=w1400", // Rescued Jaguar (Senda Verde)
-};
+import { BIODIVERSITY_GALLERY_IDS } from "@/lib/driveGalleries";
+import { driveImage } from "@/lib/driveMedia";
 
 const SPECIES_THUMBS: Record<string, string> = {
-  mariposas: "https://lh3.googleusercontent.com/d/1xxqdjdnr2M0Y5gkHn2wNLt6hghhTncJ9=w200",
-  abejas: "https://lh3.googleusercontent.com/d/1U0CNS650tz2iy4MUZUtCtjzSHwTboDbx=w200",
-  aves: "https://lh3.googleusercontent.com/d/13hV6iTXoKk5KXoGNT4a6x7fGlF_X0aMn=w200",
-  mamiferos: "https://lh3.googleusercontent.com/d/1nVwjuGvbJAcRE1TlILQ4LQj73uEo4E0V=w200", // Spectacled Bear Jucumari thumb
+  mariposas: driveImage("1xxqdjdnr2M0Y5gkHn2wNLt6hghhTncJ9", 200),
+  abejas: driveImage("1U0CNS650tz2iy4MUZUtCtjzSHwTboDbx", 200),
+  aves: driveImage("13hV6iTXoKk5KXoGNT4a6x7fGlF_X0aMn", 200),
+  mamiferos: driveImage("1nVwjuGvbJAcRE1TlILQ4LQj73uEo4E0V", 200),
 };
 
 export default function BiodiversityShowcase() {
   const [activeTab, setActiveTab] = useState<string>("mariposas");
+  const [activePhotoIdx, setActivePhotoIdx] = useState<number>(0);
   const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
   const { lang } = useLanguage();
   const t = TRANSLATIONS[lang].biodiversity;
 
+  useEffect(() => {
+    setActivePhotoIdx(0);
+  }, [activeTab]);
+
   const current = (t.species as Record<string, any>)[activeTab];
-  const currentImage = SPECIES_IMAGES[activeTab];
+  const photoIds = BIODIVERSITY_GALLERY_IDS[activeTab] || BIODIVERSITY_GALLERY_IDS.mariposas;
+  const currentImage = driveImage(photoIds[activePhotoIdx] || photoIds[0], 1400);
 
   return (
-    <section id="biodiversidad" className="py-20 sm:py-24 bg-jiwasa-darkteal-dark/70 text-white relative overflow-hidden">
+    <section
+      id="biodiversidad"
+      className="py-20 sm:py-24 bg-jiwasa-darkteal-dark/70 text-white relative overflow-hidden"
+    >
       {/* Background ambient lighting */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-jiwasa-teal/20 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-jiwasa-lime/15 rounded-full blur-[120px] pointer-events-none" />
@@ -67,11 +71,11 @@ export default function BiodiversityShowcase() {
           </motion.p>
         </div>
 
-        {/* Proposal 4: Round species photo thumbnails instead of emojis */}
+        {/* Round species photo thumbnails */}
         <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
           {t.tabs.map((tab) => {
             const isActive = activeTab === tab.id;
-            const thumbSrc = SPECIES_THUMBS[tab.id] || SPECIES_IMAGES[tab.id];
+            const thumbSrc = SPECIES_THUMBS[tab.id];
             return (
               <button
                 key={tab.id}
@@ -109,7 +113,7 @@ export default function BiodiversityShowcase() {
           })}
         </div>
 
-        {/* Main Interactive Showcase Card */}
+        {/* Main Interactive Showcase Card (Solid Opaque) */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab + "_" + lang}
@@ -120,8 +124,8 @@ export default function BiodiversityShowcase() {
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-jiwasa-darkteal border border-jiwasa-teal/40 rounded-3xl p-6 sm:p-10 shadow-jiwasa"
           >
             {/* Visual media preview (7 cols) */}
-            <div className="lg:col-span-7 relative group">
-              <div className="relative h-80 sm:h-96 lg:h-[420px] w-full rounded-2xl overflow-hidden shadow-2xl border border-white/15">
+            <div className="lg:col-span-7 space-y-3">
+              <div className="relative h-80 sm:h-96 lg:h-[420px] w-full rounded-2xl overflow-hidden shadow-2xl border border-white/15 group">
                 <Image
                   src={currentImage}
                   alt={current.name}
@@ -131,7 +135,7 @@ export default function BiodiversityShowcase() {
                 <div className="absolute inset-0 bg-gradient-to-t from-jiwasa-darkteal/90 via-transparent to-black/20" />
 
                 {/* Status pill */}
-                <span className="absolute top-4 left-4 bg-jiwasa-darkteal/85 backdrop-blur-md text-jiwasa-lime text-xs font-bold px-3 py-1.5 rounded-full border border-jiwasa-lime/30 flex items-center gap-1.5">
+                <span className="absolute top-4 left-4 bg-jiwasa-darkteal text-jiwasa-lime text-xs font-bold px-3 py-1.5 rounded-full border border-jiwasa-lime/30 flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-jiwasa-lime" />
                   {current.status}
                 </span>
@@ -140,7 +144,7 @@ export default function BiodiversityShowcase() {
                 <button
                   type="button"
                   onClick={() => setIsPlayingAudio(!isPlayingAudio)}
-                  className="absolute top-4 right-4 bg-white/15 backdrop-blur-md hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20 flex items-center gap-2 cursor-pointer transition select-none"
+                  className="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20 flex items-center gap-2 cursor-pointer transition select-none"
                   title="Habitat soundscape simulation"
                 >
                   <Volume2 className={`w-4 h-4 ${isPlayingAudio ? "text-jiwasa-lime animate-bounce" : ""}`} />
@@ -167,6 +171,32 @@ export default function BiodiversityShowcase() {
                   </p>
                 </div>
               </div>
+
+              {/* Clickable Species Photo Strip */}
+              {photoIds.length > 1 && (
+                <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                  {photoIds.map((pid, idx) => (
+                    <button
+                      key={pid}
+                      type="button"
+                      onClick={() => setActivePhotoIdx(idx)}
+                      className={`relative w-16 h-12 sm:w-20 sm:h-14 rounded-xl overflow-hidden shrink-0 border-2 transition ${
+                        activePhotoIdx === idx
+                          ? "border-jiwasa-lime ring-2 ring-jiwasa-lime/40"
+                          : "border-white/15 opacity-70 hover:opacity-100"
+                      }`}
+                    >
+                      <Image
+                        src={driveImage(pid, 240)}
+                        alt={`${current.name} ${idx + 1}`}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Info and action side (5 cols) */}

@@ -9,11 +9,10 @@ import {
   CheckCircle2,
   MessageCircle,
   AlertCircle,
-  ChevronLeft,
-  ChevronRight,
   Play,
   Star,
   MountainSnow,
+  Images,
 } from "lucide-react";
 import { Experience } from "@/types";
 import { useLanguage } from "@/context/LanguageContext";
@@ -30,10 +29,12 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
   const t = TRANSLATIONS[lang].packages.modal;
   const [currentImgIdx, setCurrentImgIdx] = useState(0);
   const [activeVideoIdx, setActiveVideoIdx] = useState(0);
+  const [showFullGallery, setShowFullGallery] = useState(false);
 
   useEffect(() => {
     setCurrentImgIdx(0);
     setActiveVideoIdx(0);
+    setShowFullGallery(false);
   }, [experience?.id]);
 
   if (!experience) return null;
@@ -51,16 +52,6 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
       ? [experience.videoDriveId]
       : [];
 
-  const nextImg = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setCurrentImgIdx((prev) => (prev + 1) % images.length);
-  };
-
-  const prevImg = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setCurrentImgIdx((prev) => (prev - 1 + images.length) % images.length);
-  };
-
   const handleBooking = () => {
     const text = t.whatsappMessage(experience.title);
     window.open(`https://wa.me/59164030065?text=${encodeURIComponent(text)}`, "_blank");
@@ -72,7 +63,7 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
       onClick={onClose}
     >
       <div
-        className="relative bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-jiwasa-lightgray/50 text-jiwasa-charcoal"
+        className="relative bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-jiwasa-lightgray/50 text-jiwasa-charcoal"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
@@ -85,42 +76,24 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
           <X className="w-5 h-5" />
         </button>
 
-        {/* Modal Image Carousel Header - REQ-07 */}
-        <div className="relative h-72 sm:h-80 w-full bg-jiwasa-darkteal overflow-hidden group">
+        {/* Modal Hero Image Header */}
+        <div className="relative h-72 sm:h-96 w-full bg-jiwasa-darkteal overflow-hidden">
           <Image
             src={images[currentImgIdx]}
             alt={`${experience.title} - foto ${currentImgIdx + 1}`}
             fill
-            className="object-cover transition-all duration-500"
+            className="object-cover transition-all duration-300"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-jiwasa-darkteal/95 via-jiwasa-darkteal/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-jiwasa-darkteal/95 via-jiwasa-darkteal/30 to-transparent" />
 
-          {/* Carousel Arrows */}
+          {/* Photo index badge */}
           {images.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={prevImg}
-                className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/55 hover:bg-jiwasa-lime hover:text-jiwasa-darkteal text-white flex items-center justify-center transition"
-                aria-label="Foto anterior"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                type="button"
-                onClick={nextImg}
-                className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/55 hover:bg-jiwasa-lime hover:text-jiwasa-darkteal text-white flex items-center justify-center transition"
-                aria-label="Foto siguiente"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-
-              <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 bg-black/60 px-3 py-1 rounded-full text-white text-xs font-semibold">
-                <span>
-                  {currentImgIdx + 1} / {images.length}
-                </span>
-              </div>
-            </>
+            <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 bg-black/65 px-3 py-1 rounded-full text-white text-xs font-semibold">
+              <Images className="w-3.5 h-3.5 text-jiwasa-lime" />
+              <span>
+                {currentImgIdx + 1} / {images.length}
+              </span>
+            </div>
           )}
 
           {/* Bottom Title Bar */}
@@ -143,6 +116,80 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
             </p>
           </div>
         </div>
+
+        {/* Clickable Thumbnail Filmstrip + Toggle Complete Photo Grid */}
+        {images.length > 1 && (
+          <div className="bg-jiwasa-bg border-b border-jiwasa-lightgray/50 px-5 py-3">
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-jiwasa-darkteal">
+                {lang === "en"
+                  ? `Expedition Gallery (${images.length} photos)`
+                  : `Galería de la Expedición (${images.length} fotos)`}
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowFullGallery((prev) => !prev)}
+                className="text-xs font-bold text-jiwasa-teal hover:text-jiwasa-darkteal transition"
+              >
+                {showFullGallery
+                  ? lang === "en"
+                    ? "Compact strip"
+                    : "Vista compacta"
+                  : lang === "en"
+                  ? "View all photos"
+                  : "Ver todas en cuadrícula"}
+              </button>
+            </div>
+
+            {showFullGallery ? (
+              <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2 max-h-60 overflow-y-auto pr-1">
+                {images.map((imgUrl, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setCurrentImgIdx(idx)}
+                    className={`relative aspect-square rounded-lg overflow-hidden border-2 transition ${
+                      currentImgIdx === idx
+                        ? "border-jiwasa-lime ring-2 ring-jiwasa-lime/40"
+                        : "border-transparent opacity-80 hover:opacity-100"
+                    }`}
+                  >
+                    <Image
+                      src={imgUrl.replace("=w1400", "=w300")}
+                      alt={`${experience.title} ${idx + 1}`}
+                      fill
+                      sizes="90px"
+                      className="object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                {images.map((imgUrl, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setCurrentImgIdx(idx)}
+                    className={`relative w-16 h-12 sm:w-20 sm:h-14 rounded-lg overflow-hidden shrink-0 border-2 transition ${
+                      currentImgIdx === idx
+                        ? "border-jiwasa-lime ring-2 ring-jiwasa-lime/40"
+                        : "border-transparent opacity-75 hover:opacity-100"
+                    }`}
+                  >
+                    <Image
+                      src={imgUrl.replace("=w1400", "=w240")}
+                      alt={`${experience.title} ${idx + 1}`}
+                      fill
+                      sizes="80px"
+                      className="object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Modal Body */}
         <div className="p-6 sm:p-8 space-y-6">
@@ -230,13 +277,12 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
                     </h4>
                     <p className="text-[11px] text-jiwasa-charcoal">
                       {lang === "en"
-                        ? "Playing directly from our expedition archive"
+                        ? "Playing automatically right here"
                         : "Reproducción automática directa en esta ventana"}
                     </p>
                   </div>
                 </div>
 
-                {/* Multiple video switcher when tour has 2-4 real testimonials */}
                 {videoIds.length > 1 && (
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {videoIds.map((_, idx) => (
