@@ -66,34 +66,35 @@ export default function MissionVisionSection() {
             fill
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-jiwasa-darkteal-dark/92 via-jiwasa-darkteal/88 to-jiwasa-forest/85" />
+          <div className="absolute inset-0 bg-jiwasa-darkteal-dark/75" />
+          <div className="absolute inset-0 bg-gradient-to-br from-jiwasa-darkteal-dark/90 via-jiwasa-darkteal/80 to-jiwasa-forest/85" />
 
           <div className="relative z-10 p-7 sm:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
             {/* Mission */}
-            <div className="border-l-2 border-jiwasa-lime pl-5 sm:pl-6 flex flex-col justify-between">
+            <div className="border-l-4 border-jiwasa-lime pl-5 sm:pl-6 flex flex-col justify-between">
               <div>
-                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-jiwasa-lime mb-2.5">
+                <span className="inline-block text-xs font-extrabold uppercase tracking-[0.18em] text-jiwasa-lime mb-2.5 drop-shadow-sm">
                   {t.mission.missionBadge}
                 </span>
-                <h3 className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-white leading-snug mb-3.5">
+                <h3 className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-white leading-snug mb-3.5 drop-shadow-sm">
                   {t.mission.missionTitle}
                 </h3>
-                <p className="text-white/85 text-sm sm:text-[15px] leading-relaxed">
+                <p className="text-white/95 text-sm sm:text-[15px] leading-relaxed">
                   {missionText}
                 </p>
               </div>
             </div>
 
             {/* Vision */}
-            <div className="border-l-2 border-jiwasa-lime pl-5 sm:pl-6 flex flex-col justify-between">
+            <div className="border-l-4 border-jiwasa-lime pl-5 sm:pl-6 flex flex-col justify-between">
               <div>
-                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-jiwasa-lime mb-2.5">
+                <span className="inline-block text-xs font-extrabold uppercase tracking-[0.18em] text-jiwasa-lime mb-2.5 drop-shadow-sm">
                   {t.mission.visionBadge}
                 </span>
-                <h3 className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-white leading-snug mb-3.5">
+                <h3 className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-white leading-snug mb-3.5 drop-shadow-sm">
                   {t.mission.visionTitle}
                 </h3>
-                <p className="text-white/85 text-sm sm:text-[15px] leading-relaxed">
+                <p className="text-white/95 text-sm sm:text-[15px] leading-relaxed">
                   {visionText}
                 </p>
               </div>
