@@ -100,45 +100,25 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
           <X className="w-5 h-5" />
         </button>
 
-        {/* Modal Hero Image Header */}
-        <div className="relative h-64 sm:h-80 md:h-96 w-full bg-jiwasa-darkteal overflow-hidden">
+        {/* Modal Hero Image Viewer — object-contain so NO photo (vertical, square or wide) is ever cropped */}
+        <div className="relative h-72 sm:h-[400px] md:h-[460px] w-full bg-jiwasa-darkteal-dark overflow-hidden flex items-center justify-center">
           <Image
             src={images[currentImgIdx]}
             alt={`${experience.title} - foto ${currentImgIdx + 1}`}
             fill
-            className="object-cover object-[50%_25%] transition-all duration-300"
+            sizes="(max-width: 896px) 100vw, 896px"
+            className="object-contain p-2 sm:p-3 transition-all duration-300"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-jiwasa-darkteal/95 via-jiwasa-darkteal/25 to-black/15" />
 
           {/* Photo index badge */}
           {images.length > 1 && (
-            <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 bg-black/65 px-3 py-1.5 rounded-full text-white text-xs font-semibold">
+            <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 bg-black/70 px-3 py-1.5 rounded-full text-white text-xs font-semibold">
               <Images className="w-3.5 h-3.5 text-jiwasa-lime" />
               <span>
                 {currentImgIdx + 1} / {images.length}
               </span>
             </div>
           )}
-
-          {/* Bottom Title Bar */}
-          <div className="absolute bottom-4 left-6 right-6 text-white z-10">
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-jiwasa-lime text-white shadow-sm">
-                {experience.difficulty}
-              </span>
-              {experience.altitude && (
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-jiwasa-darkteal/85 text-white border border-white/30">
-                  {experience.altitude}
-                </span>
-              )}
-            </div>
-            <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold leading-tight drop-shadow-md">
-              {experience.title}
-            </h3>
-            <p className="text-xs sm:text-sm text-jiwasa-lightgray font-light mt-1">
-              {experience.subtitle}
-            </p>
-          </div>
         </div>
 
         {/* Clickable Thumbnail Filmstrip + Toggle Complete Photo Grid */}
@@ -217,6 +197,26 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
 
         {/* Modal Body */}
         <div className="p-6 sm:p-8 space-y-6">
+          {/* Title & Badges cleanly placed below photo so text never covers the image */}
+          <div>
+            <div className="flex flex-wrap items-center gap-2 mb-2.5">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-jiwasa-lime text-white shadow-xs">
+                {experience.difficulty}
+              </span>
+              {experience.altitude && (
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-jiwasa-teal-soft text-jiwasa-darkteal border border-jiwasa-teal/20">
+                  {experience.altitude}
+                </span>
+              )}
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-jiwasa-darkteal leading-tight">
+              {experience.title}
+            </h3>
+            <p className="text-xs sm:text-sm text-jiwasa-charcoal mt-1.5">
+              {experience.subtitle}
+            </p>
+          </div>
+
           {/* Metadata bar */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pb-4 border-b border-jiwasa-lightgray/40 text-xs sm:text-sm">
             <div className="flex items-center gap-2 bg-jiwasa-bg p-3 rounded-xl border border-jiwasa-lightgray/40">
