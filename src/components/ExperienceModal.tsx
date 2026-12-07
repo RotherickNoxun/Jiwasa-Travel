@@ -14,6 +14,8 @@ import {
   MountainSnow,
   Images,
   ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { Experience } from "@/types";
 import { useLanguage } from "@/context/LanguageContext";
@@ -43,11 +45,24 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
     setShowAllGrid(false);
   }, [experience?.id]);
 
-  // Lock background scroll & close on ESC
+  const images =
+    experience?.images && experience.images.length > 0
+      ? experience.images
+      : experience
+      ? [experience.image]
+      : [];
+
+  // Lock background scroll & support ESC / Left / Right keyboard navigation
   useEffect(() => {
     if (!experience) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight" && images.length > 1) {
+        setCurrentImgIdx((prev) => (prev + 1) % images.length);
+      }
+      if (e.key === "ArrowLeft" && images.length > 1) {
+        setCurrentImgIdx((prev) => (prev - 1 + images.length) % images.length);
+      }
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -56,12 +71,14 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [experience, onClose]);
+  }, [experience, onClose, images.length]);
 
   if (!experience || !mounted) return null;
 
-  const images =
-    experience.images && experience.images.length > 0 ? experience.images : [experience.image];
+  const handlePrevPhoto = () =>
+    setCurrentImgIdx((prev) => (prev - 1 + images.length) % images.length);
+  const handleNextPhoto = () =>
+    setCurrentImgIdx((prev) => (prev + 1) % images.length);
 
   const videoIds =
     experience.videoTestimonial?.videoDriveIds &&
@@ -181,6 +198,28 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
                       {currentImgIdx + 1} / {images.length}
                     </span>
                   </div>
+                )}
+
+                {/* Left / Right Navigation Arrows */}
+                {images.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handlePrevPhoto}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-jiwasa-teal text-white border border-white/25 flex items-center justify-center shadow-lg transition hover:scale-105"
+                      aria-label={lang === "en" ? "Previous photo" : "Foto anterior"}
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextPhoto}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-jiwasa-teal text-white border border-white/25 flex items-center justify-center shadow-lg transition hover:scale-105"
+                      aria-label={lang === "en" ? "Next photo" : "Foto siguiente"}
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </>
                 )}
               </div>
 
