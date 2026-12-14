@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
@@ -8,6 +8,7 @@ import {
   Clock,
   MapPin,
   CheckCircle2,
+  Check,
   MessageCircle,
   Play,
   Star,
@@ -16,6 +17,7 @@ import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
+  Loader2,
 } from "lucide-react";
 import { Experience } from "@/types";
 import { useLanguage } from "@/context/LanguageContext";
@@ -27,10 +29,33 @@ interface ExperienceModalProps {
   onClose: () => void;
 }
 
+// Module-level cache of already-fetched CDN URLs so reopening a tour or revisiting photos is 0ms
+const preloadedImageUrls = new Set<string>();
+
+function resizeDriveUrl(url: string, width: number): string {
+  if (!url.includes("googleusercontent.com")) return url;
+  return /=w\d+$/.test(url) ? url.replace(/=w\d+$/, `=w${width}`) : `${url}=w${width}`;
+}
+
+function warmImage(url: string): Promise<void> {
+  if (preloadedImageUrls.has(url)) return Promise.resolve();
+  return new Promise((resolve) => {
+    const img = new window.Image();
+    img.decoding = "async";
+    img.onload = () => {
+      preloadedImageUrls.add(url);
+      resolve();
+    };
+    img.onerror = () => resolve();
+    img.src = url;
+  });
+}
+
 export default function ExperienceModal({ experience, onClose }: ExperienceModalProps) {
   const { lang } = useLanguage();
   const t = TRANSLATIONS[lang].packages.modal;
   const [currentImgIdx, setCurrentImgIdx] = useState(0);
+  const [displayedImgIdx, setDisplayedImgIdx] = useState(0);
   const [activeVideoIdx, setActiveVideoIdx] = useState(0);
   const [showAllGrid, setShowAllGrid] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -39,18 +64,62 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
     setMounted(true);
   }, []);
 
+  const images = useMemo(
+    () =>
+      experience?.images && experience.images.length > 0
+        ? experience.images
+        : experience
+        ? [experience.image]
+        : [],
+    [experience]
+  );
+
   useEffect(() => {
     setCurrentImgIdx(0);
+    setDisplayedImgIdx(0);
     setActiveVideoIdx(0);
     setShowAllGrid(false);
   }, [experience?.id]);
 
-  const images =
-    experience?.images && experience.images.length > 0
-      ? experience.images
-      : experience
-      ? [experience.image]
-      : [];
+  // Swap displayed image only once the target image is ready (zero blank frames) + preload neighbors
+  useEffect(() => {
+    if (!experience || images.length === 0) return;
+    let cancelled = false;
+
+    const targetUrl = images[currentImgIdx];
+    if (preloadedImageUrls.has(targetUrl)) {
+      setDisplayedImgIdx(currentImgIdx);
+    } else {
+      warmImage(targetUrl).then(() => {
+        if (!cancelled) setDisplayedImgIdx(currentImgIdx);
+      });
+    }
+
+    // Immediately preload adjacent photos (+1, -1, +2, -2) for instant arrow navigation
+    if (images.length > 1) {
+      const neighborOffsets = [1, -1, 2, -2];
+      neighborOffsets.forEach((offset) => {
+        const idx = (currentImgIdx + offset + images.length) % images.length;
+        warmImage(images[idx]);
+      });
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [experience, images, currentImgIdx]);
+
+  // Background-warm the remaining gallery photos (max 15) right after modal opens
+  useEffect(() => {
+    if (!experience || images.length <= 1) return;
+    const timer = window.setTimeout(() => {
+      images.forEach((url) => {
+        warmImage(url);
+        warmImage(resizeDriveUrl(url, 240));
+      });
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [experience, images]);
 
   // Lock background scroll & support ESC / Left / Right keyboard navigation
   useEffect(() => {
@@ -74,6 +143,10 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
   }, [experience, onClose, images.length]);
 
   if (!experience || !mounted) return null;
+
+  const safeDisplayedIdx = displayedImgIdx < images.length ? displayedImgIdx : 0;
+  const displayedUrl = images[safeDisplayedIdx];
+  const isImgLoading = displayedImgIdx !== currentImgIdx;
 
   const handlePrevPhoto = () =>
     setCurrentImgIdx((prev) => (prev - 1 + images.length) % images.length);
@@ -157,9 +230,10 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
                     }`}
                   >
                     <Image
-                      src={imgUrl.replace("=w1400", "=w360")}
+                      src={resizeDriveUrl(imgUrl, 300)}
                       alt={`${experience.title} ${idx + 1}`}
                       fill
+                      unoptimized
                       sizes="150px"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
@@ -173,27 +247,34 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
               <div className="relative flex-1 min-h-[240px] sm:min-h-[340px] lg:min-h-0 w-full rounded-2xl overflow-hidden bg-jiwasa-darkteal-dark shadow-md">
                 {/* Ambient zoomed backdrop derived from the exact photo so margins harmonize seamlessly */}
                 <Image
-                  src={images[currentImgIdx].replace("=w1400", "=w400")}
+                  src={resizeDriveUrl(displayedUrl, 240)}
                   alt=""
                   fill
+                  unoptimized
                   aria-hidden="true"
                   className="object-cover scale-125 opacity-35 blur-2xl pointer-events-none select-none"
                 />
                 <div className="absolute inset-0 bg-jiwasa-darkteal-dark/35 pointer-events-none" />
 
-                {/* Sharp 100% Uncropped Foreground Photograph */}
+                {/* Sharp 100% Uncropped Foreground Photograph (instant direct CDN swap) */}
                 <Image
-                  src={images[currentImgIdx]}
-                  alt={`${experience.title} - foto ${currentImgIdx + 1}`}
+                  src={displayedUrl}
+                  alt={`${experience.title} - foto ${safeDisplayedIdx + 1}`}
                   fill
+                  unoptimized
+                  priority
                   sizes="(max-width: 1024px) 100vw, 560px"
-                  className="object-contain p-2 sm:p-3 transition-all duration-300 drop-shadow-[0_10px_25px_rgba(0,0,0,0.45)]"
+                  className="object-contain p-2 sm:p-3 transition-opacity duration-200 drop-shadow-[0_10px_25px_rgba(0,0,0,0.45)]"
                 />
 
                 {/* Minimal top-left counter pill */}
                 {images.length > 1 && (
                   <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 bg-black/65 text-white text-[11px] font-semibold px-3 py-1 rounded-full border border-white/15">
-                    <Images className="w-3.5 h-3.5 text-jiwasa-lime" />
+                    {isImgLoading ? (
+                      <Loader2 className="w-3.5 h-3.5 text-jiwasa-lime animate-spin" />
+                    ) : (
+                      <Images className="w-3.5 h-3.5 text-jiwasa-lime" />
+                    )}
                     <span>
                       {currentImgIdx + 1} / {images.length}
                     </span>
@@ -248,9 +329,10 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
                         }`}
                       >
                         <Image
-                          src={images[idx].replace("=w1400", "=w300")}
+                          src={resizeDriveUrl(images[idx], 240)}
                           alt={`${experience.title} ${idx + 1}`}
                           fill
+                          unoptimized
                           sizes="110px"
                           className={`object-cover transition-transform duration-300 group-hover:scale-105 ${
                             isLastTileWithMore ? "brightness-50" : ""
@@ -360,22 +442,28 @@ export default function ExperienceModal({ experience, onClose }: ExperienceModal
               </ul>
             </div>
 
-            {/* What's included */}
+            {/* What's included — complete itemized checklist */}
             <div>
-              <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-jiwasa-teal mb-2">
-                {t.includesTitle}
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {experience.includes.map((inc, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-start gap-2 text-xs text-jiwasa-charcoal bg-[#f7faf9] p-2.5 rounded-xl border border-slate-200/70"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-jiwasa-teal shrink-0 mt-1.5" />
-                    <span>{inc}</span>
-                  </div>
-                ))}
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-jiwasa-teal">
+                  {t.includesTitle}
+                </h4>
+                <span className="text-[10px] font-bold text-jiwasa-darkteal bg-jiwasa-teal-soft px-2 py-0.5 rounded-full border border-jiwasa-teal/20">
+                  {experience.includes.length}{" "}
+                  {lang === "en" ? "items" : "incluidos"}
+                </span>
               </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {experience.includes.map((inc, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2 text-xs text-jiwasa-charcoal bg-[#f7faf9] px-3 py-2 rounded-xl border border-slate-200/80 leading-snug"
+                  >
+                    <Check className="w-3.5 h-3.5 text-jiwasa-teal shrink-0 mt-0.5 stroke-[2.5]" />
+                    <span>{inc}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* Inline Autoplay Video Testimonials */}

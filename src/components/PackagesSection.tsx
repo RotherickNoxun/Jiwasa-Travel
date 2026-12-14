@@ -130,23 +130,28 @@ export default function PackagesSection() {
                     }}
                     className="relative h-60 w-full overflow-hidden bg-jiwasa-darkteal cursor-pointer"
                   >
-                    {exp.videoDriveId && activePreviewCardId === exp.id ? (
-                      <InlineAutoplayVideo
-                        driveId={exp.videoDriveId}
-                        aspectClass="w-full h-full"
-                        forcePlay
-                        startMuted
-                        title={exp.title}
-                      />
-                    ) : (
-                      <Image
-                        src={images[0]}
-                        alt={exp.title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
+                    {/* Keep cover photo always mounted underneath so hover video never flashes blank dark teal */}
+                    <Image
+                      src={images[0].replace(/=w\d+$/, "=w720")}
+                      alt={exp.title}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    {exp.videoDriveId && activePreviewCardId === exp.id && (
+                      <div className="absolute inset-0 z-[5]">
+                        <InlineAutoplayVideo
+                          driveId={exp.videoDriveId}
+                          transparentUntilReady
+                          aspectClass="w-full h-full"
+                          forcePlay
+                          startMuted
+                          title={exp.title}
+                        />
+                      </div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 pointer-events-none" />
+                    <div className="absolute inset-0 z-[6] bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 pointer-events-none" />
 
                     {/* Top Tags */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">

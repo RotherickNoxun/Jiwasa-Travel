@@ -7,6 +7,8 @@ import { driveImage, driveVideo, driveVideoPreview } from "@/lib/driveMedia";
 interface InlineAutoplayVideoProps {
   driveId: string;
   posterImageId?: string;
+  posterUrl?: string;
+  transparentUntilReady?: boolean;
   className?: string;
   aspectClass?: string;
   showControls?: boolean;
@@ -22,6 +24,8 @@ interface InlineAutoplayVideoProps {
 export default function InlineAutoplayVideo({
   driveId,
   posterImageId,
+  posterUrl,
+  transparentUntilReady = false,
   className = "",
   aspectClass = "aspect-[9/16]",
   showControls = false,
@@ -34,13 +38,15 @@ export default function InlineAutoplayVideo({
   const isVisibleRef = useRef<boolean>(forcePlay);
   const [isMuted, setIsMuted] = useState(startMuted);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasFirstFrame, setHasFirstFrame] = useState(false);
   const [useIframeFallback, setUseIframeFallback] = useState(false);
 
   const src = driveVideo(driveId);
-  const poster = posterImageId ? driveImage(posterImageId, 800) : undefined;
+  const poster = posterUrl || (posterImageId ? driveImage(posterImageId, 800) : undefined);
 
   useEffect(() => {
     setUseIframeFallback(false);
+    setHasFirstFrame(false);
   }, [driveId]);
 
   const attemptAutoplay = useCallback(() => {
@@ -130,7 +136,9 @@ export default function InlineAutoplayVideo({
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden bg-jiwasa-darkteal-dark ${aspectClass} ${className}`}
+      className={`relative overflow-hidden ${
+        transparentUntilReady ? "bg-transparent" : "bg-jiwasa-darkteal-dark"
+      } ${aspectClass} ${className}`}
     >
       {useIframeFallback ? (
         <iframe
@@ -146,7 +154,7 @@ export default function InlineAutoplayVideo({
             ref={videoRef}
             key={driveId}
             src={src}
-            poster={poster}
+            poster={transparentUntilReady ? undefined : poster}
             autoPlay
             muted={isMuted}
             loop
@@ -161,10 +169,16 @@ export default function InlineAutoplayVideo({
                 attemptAutoplay();
               }
             }}
+            onPlaying={() => {
+              setIsPlaying(true);
+              setHasFirstFrame(true);
+            }}
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
             onError={() => setUseIframeFallback(true)}
-            className="w-full h-full object-cover"
+            className={`w-full h-full object-cover transition-opacity duration-300 ${
+              transparentUntilReady && !hasFirstFrame ? "opacity-0" : "opacity-100"
+            }`}
           />
 
           {/* Compact overlay controls when native controls are hidden */}
